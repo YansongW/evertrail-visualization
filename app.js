@@ -3,7 +3,7 @@ import { setupSeedEditor, climateLabel, formatArea } from './seed-editor.js';
 import { Mission, world } from './model.js';
 import { Atlas, ObservedMap } from './maps.js';
 const $ = (id) => document.getElementById(id);
-const mission = new Mission({ frontOnly: document.documentElement.dataset.edition === 'public' });
+const mission = new Mission();
 const atlas = new Atlas($('atlas'), world),
   observed = new ObservedMap($('observed'), world);
 setupAtlasControls(atlas, mission, () => atlas.draw(mission));

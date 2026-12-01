@@ -1,13 +1,13 @@
 // Horizontal coordinates are local metres. Positive X is east and positive Z is south.
 // Roads, trees, robot and observations are synthetic in both terrain presets.
+import { lidar } from './front-lidar.js';
 import { makeSeedMap } from './seed-map.js';
 const terrainParams = new URLSearchParams(globalThis.location?.search || '');
 const seedMap = terrainParams.get('terrain') === 'seeded' ? makeSeedMap(terrainParams) : null;
 const WIDTH = seedMap?.width || 480;
 const HALF = WIDTH / 2;
-const TAU = 2 * Math.PI;
-const BEAMS = 240;
-const RANGE = 24;
+const RANGE = lidar.rangeM;
+const ANGLE_STEP = (lidar.maxYawRad - lidar.minYawRad) / (lidar.beams - 1);
 const HALF_LENGTH = 0.652;
 const HALF_WIDTH = 0.438;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -186,43 +186,51 @@ export const world = {
   surfaces,
   footprint: { length: 2 * HALF_LENGTH, width: 2 * HALF_WIDTH },
   lidarRange: RANGE,
-  beams: BEAMS,
+  lidar,
+  lidarOrigin,
+  beams: lidar.beams,
 };
 
-// Idealized horizontal trunk returns plus three downward terrain samples per azimuth.
-// The simulator alone reads the scene. The navigator consumes estimated pose and observed cells.
-function measure(pose, frontOnly) {
+export function lidarOrigin(pose) {
+  const { x, z, yaw } = pose, c = Math.cos(yaw), s = Math.sin(yaw);
+  // Same YXZ body rotation and ground support as the chassis mesh.
+  const gx = height(x + 0.5, z) - height(x - 0.5, z);
+  const gz = height(x, z + 0.5) - height(x, z - 0.5);
+  const roll = -Math.atan(-gx * s + gz * c), pitch = Math.atan(gx * c + gz * s);
+  const u = lidar.forwardM * Math.cos(pitch) - lidar.heightM * Math.sin(pitch);
+  const up = lidar.forwardM * Math.sin(pitch) + lidar.heightM * Math.cos(pitch);
+  const v = up * Math.sin(roll) + lidar.rightM * Math.cos(roll);
+  return { x: x + u * c - v * s, z: z + u * s + v * c,
+    y: height(x, z) + up * Math.cos(roll) - lidar.rightM * Math.sin(roll), yaw };
+}
+
+// Returns are expressed in the scanner frame, with +u forward and +v right.
+// Explicit tree lists permit a reproducible visibility check with isolated targets.
+export function measureLidar(pose, obstacles) {
+  const origin = lidarOrigin(pose);
   const steepReturns = [];
-  const ranges = new Float32Array(BEAMS).fill(RANGE);
-  const originY = height(pose.x, pose.z) + 0.82;
+  const ranges = new Float64Array(lidar.beams).fill(RANGE);
+  const originY = origin.y;
   const slopeX = (height(pose.x + 0.65, pose.z) - height(pose.x - 0.65, pose.z)) / 1.3;
   const slopeZ = (height(pose.x, pose.z + 0.45) - height(pose.x, pose.z - 0.45)) / 0.9;
-  for (const tree of nearby(pose.x, pose.z, RANGE + 0.5)) {
-    const dx = tree.x - pose.x,
-      dz = tree.z - pose.z,
-      d = Math.hypot(dx, dz);
-    const beamY = originY + dx * slopeX + dz * slopeZ,
-      base = height(tree.x, tree.z);
+  for (const tree of obstacles ?? nearby(origin.x, origin.z, RANGE + 0.5)) {
+    const dx = tree.x - origin.x, dz = tree.z - origin.z, d = Math.hypot(dx, dz);
+    const beamY = originY + dx * slopeX + dz * slopeZ, base = height(tree.x, tree.z);
     if (base > beamY || base + tree.h < beamY) continue;
-    const angle = wrap(Math.atan2(dz, dx) - pose.yaw),
-      span = Math.asin(Math.min(1, tree.r / d));
-    for (
-      let n = Math.ceil(((angle - span) * BEAMS) / TAU);
-      n <= Math.floor(((angle + span) * BEAMS) / TAU);
-      n++
-    ) {
-      const delta = (n * TAU) / BEAMS - angle,
-        cross = d * Math.sin(delta);
-      const hit = d * Math.cos(delta) - Math.sqrt(Math.max(0, tree.r * tree.r - cross * cross));
-      const beam = ((n % BEAMS) + BEAMS) % BEAMS;
-      ranges[beam] = Math.min(ranges[beam], hit);
+    const angle = wrap(Math.atan2(dz, dx) - pose.yaw);
+    const span = Math.asin(Math.min(1, tree.r / d));
+    const first = Math.max(0, Math.ceil((angle - span - lidar.minYawRad) / ANGLE_STEP));
+    const last = Math.min(lidar.beams - 1, Math.floor((angle + span - lidar.minYawRad) / ANGLE_STEP));
+    for (let n = first; n <= last; n++) {
+      const delta = lidar.minYawRad + n * ANGLE_STEP - angle;
+      const cross = d * Math.sin(delta);
+      const entry = d * Math.cos(delta) - Math.sqrt(Math.max(0, tree.r * tree.r - cross * cross));
+      ranges[n] = Math.min(ranges[n], Math.max(0, entry));
     }
   }
-  const hits = [],
-    rays = [];
-  for (let n = 0; n < BEAMS; n++) {
-    if (frontOnly && n > BEAMS / 4 && n < (3 * BEAMS) / 4) continue;
-    const local = (n * TAU) / BEAMS,
+  const hits = [], rays = [];
+  for (let n = 0; n < lidar.beams; n++) {
+    const local = lidar.minYawRad + n * ANGLE_STEP,
       lx = Math.cos(local),
       lz = Math.sin(local);
     const wx = Math.cos(local + pose.yaw),
@@ -234,7 +242,7 @@ function measure(pose, frontOnly) {
       groundRing = 0;
     const slopes = [0.42, 0.15, 0.055];
     let previousRange = 0,
-      previousHeight = -0.82;
+      previousHeight = height(origin.x, origin.z) - originY;
     // Compare successive observed ground returns, starting at the known scanner
     // mounting offset. Only their endpoints can become grade observations.
     function observeGrade(range, dy) {
@@ -244,8 +252,8 @@ function measure(pose, frontOnly) {
       previousHeight = dy;
     }
     for (let d = 0.6; d <= limit; d += 0.6) {
-      const x = pose.x + d * wx,
-        z = pose.z + d * wz;
+      const x = origin.x + d * wx,
+        z = origin.z + d * wz;
       if (!inside(x, z)) {
         end = d - 0.6;
         kind = null;
@@ -268,26 +276,26 @@ function measure(pose, frontOnly) {
     if (kind) {
       const dy =
         (dem || seedMap) && kind === 'ground'
-          ? height(pose.x + end * wx, pose.z + end * wz) - originY
+          ? height(origin.x + end * wx, origin.z + end * wz) - originY
           : end * incline;
       hits.push({ u: end * lx, v: end * lz, dy, kind });
     }
     rays.push({ u: end * lx, v: end * lz, trunk: kind === 'trunk' });
   }
-  return { hits, rays, steepReturns, tiltGrade: Math.hypot(slopeX, slopeZ) };
+  return { origin, hits, rays, steepReturns, tiltGrade: Math.hypot(slopeX, slopeZ) };
 }
 
 // Small correlative scan-to-map translation search around an inertial prediction.
 const MATCH_SCALE = 5; // 20 cm reference buckets retain distinct trunk surfaces.
 const MATCH_WIDTH = WIDTH * MATCH_SCALE;
 const matchIndex = (v) => Math.floor((v + HALF) * MATCH_SCALE);
-function mapCorrection(estimate, hits, reference) {
+function mapCorrection(estimate, origin, hits, reference) {
   if (!reference.size) return;
   const c = Math.cos(estimate.yaw),
     s = Math.sin(estimate.yaw);
   const trunks = hits
     .filter((p) => p.kind === 'trunk')
-    .map((p) => ({ x: estimate.x + p.u * c - p.v * s, z: estimate.z + p.u * s + p.v * c }));
+    .map((p) => ({ x: origin.x + p.u * c - p.v * s, z: origin.z + p.u * s + p.v * c }));
   if (trunks.length < 5) return;
   let best = Infinity,
     shiftX = 0,
@@ -351,8 +359,7 @@ function landmarkFrom(text) {
   return matches.length === 1 ? matches[0] : null;
 }
 export class Mission {
-  constructor({ frontOnly = false } = {}) {
-    this.frontOnly = frontOnly;
+  constructor() {
     this.a = { ...landmarks[0] };
     this.b = { ...landmarks[1] };
     this.reset();
@@ -448,16 +455,22 @@ export class Mission {
     return result(true, this.message);
   }
   observe() {
-    const measured = measure(this.pose, this.frontOnly);
+    const measured = measureLidar(this.pose);
     this.imu.tiltGrade = measured.tiltGrade;
-    mapCorrection(this.estimate, measured.hits, this.reference);
+    // Rotate the measured mount offset into estimated yaw. The mapper never
+    // ray-clears from the body centre or queries terrain at its estimated pose.
+    const dx = measured.origin.x - this.pose.x, dz = measured.origin.z - this.pose.z;
+    const c = Math.cos(this.pose.yaw), s = Math.sin(this.pose.yaw);
+    const lever = { u: dx * c + dz * s, v: -dx * s + dz * c };
+    const est = this.estimate;
+    mapCorrection(est, project(lever, est), measured.hits, this.reference);
+    const origin = { ...project(lever, est), y: measured.origin.y, yaw: est.yaw };
+    this.scanOrigin = origin;
     for (const hit of measured.steepReturns) {
-      const p = project(hit, this.estimate);
+      const p = project(hit, origin);
       if (inside(p.x, p.z)) this.inflated.add(cell(p.x, p.z));
     }
-    const est = this.estimate,
-      scannerY = height(this.pose.x, this.pose.z) + 0.82;
-    this.scan = measured.hits.map((p) => ({ ...project(p, est), y: scannerY + p.dy, kind: p.kind }));
+    this.scan = measured.hits.map((p) => ({ ...project(p, origin), y: origin.y + p.dy, kind: p.kind }));
     for (const p of this.scan)
       if (p.kind === 'trunk' && inside(p.x, p.z)) {
         const id = cell(p.x, p.z);
@@ -470,13 +483,13 @@ export class Mission {
         if (!this.reference.has(matchId)) this.reference.set(matchId, { x: p.x, z: p.z });
       }
     for (const ray of measured.rays) {
-      const end = project(ray, est),
-        dx = end.x - est.x,
-        dz = end.z - est.z;
+      const end = project(ray, origin),
+        dx = end.x - origin.x,
+        dz = end.z - origin.z;
       const steps = Math.ceil(Math.hypot(dx, dz) / 0.65);
       for (let k = 0; k < steps; k++) {
-        const x = est.x + (dx * k) / steps,
-          z = est.z + (dz * k) / steps;
+        const x = origin.x + (dx * k) / steps,
+          z = origin.z + (dz * k) / steps;
         if (!inside(x, z)) break;
         const id = cell(x, z);
         if (!this.occupied.has(id)) this.free.add(id);

@@ -1,7 +1,7 @@
 import * as THREE from './assets/three.module.min.js';
 import {asset, makeEnvironment} from './environment.js';
 
-async function loadRanger(group) {
+async function loadRanger(group, lidar) {
   const [parts, bytes] = await Promise.all([
     fetch(asset('ranger.json')).then(r=>{if(!r.ok)throw Error('Ranger 网格清单读取失败');return r.json();}),
     fetch(asset('ranger.bin')).then(r=>{if(!r.ok)throw Error('Ranger 网格读取失败');return r.arrayBuffer();})
@@ -28,15 +28,22 @@ async function loadRanger(group) {
     geom.setAttribute('position',new THREE.BufferAttribute(xyz,3));
     geom.setAttribute('color',new THREE.BufferAttribute(colors,3));
     geom.setIndex(new THREE.BufferAttribute(indices,1)); geom.computeVertexNormals();
-    group.add(new THREE.Mesh(geom,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.66,metalness:.16})));
+    const mesh=new THREE.Mesh(geom,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.66,metalness:.16}));
+    mesh.name=part.name;
+    group.add(mesh);
   }
-  // The rig represents the browser model's synthetic scanner, above the official chassis.
-  const mast=new THREE.Mesh(new THREE.CylinderGeometry(.032,.047,.18,12),new THREE.MeshStandardMaterial({color:0x394642}));
-  mast.position.y=.64;group.add(mast);
-  const sensor=new THREE.Mesh(new THREE.CylinderGeometry(.075,.074,.11,20),new THREE.MeshStandardMaterial({color:0x323b3d,metalness:.35,roughness:.4}));
-  sensor.position.y=.76;group.add(sensor);
-  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.077,.077,.013,20),new THREE.MeshStandardMaterial({color:0xc0d6b4}));
-  cap.position.y=.821;group.add(cap);
+  // A flat marker at the browser ray origin. The WLR-750H housing and mounting
+  // transform have not been measured. The nine chassis meshes are the AgileX assembly.
+  const face=new THREE.Mesh(new THREE.BoxGeometry(.018,.058,.155),
+    new THREE.MeshStandardMaterial({color:0x293b3d,metalness:.12,roughness:.58}));
+  face.name='illustrative_front_lidar_marker';
+  face.position.set(lidar.forwardM-.009,lidar.heightM,lidar.rightM);
+  const aperture=new THREE.Mesh(new THREE.PlaneGeometry(.117,.012),
+    new THREE.MeshBasicMaterial({color:0x9cd4c5}));
+  aperture.rotation.y=Math.PI/2;
+  aperture.position.x=.0092;
+  face.add(aperture);
+  group.add(face);
 }
 
 function marker(letter,color) {
@@ -97,7 +104,7 @@ export class ForestScene {
     if(cl){sun.position.copy(cl.sun);sun.intensity*=cl.light*(1-.5*cl.overcast);}
     this.scene.add(sun);
     this.ranger=new THREE.Group();this.ranger.rotation.order='YXZ';this.scene.add(this.ranger);
-    this.ready=loadRanger(this.ranger);
+    this.ready=loadRanger(this.ranger,world.lidar);
     this.ready.catch(err=>{canvas.setAttribute('aria-label','三维森林 · '+err.message);console.error(err);});
     this.places=world.landmarks.map(p=>placeLabel(p,world));
     this.scene.add(...this.places);
@@ -151,7 +158,7 @@ export class ForestScene {
 
   setView(view) {
     this.view=view;this.camera.fov=view==='vehicle'?72:54;
-    const presets={orbit:[-2.84,.22,4.35], follow:[Math.PI,.35,6.2], vehicle:[0,0,2.5], overview:[2.2,.96,this.world.seedMap?this.world.width*1.42:465]};
+    const presets={orbit:[.79,.25,3.5], follow:[Math.PI,.35,6.2], vehicle:[0,0,2.5], overview:[2.2,.96,this.world.seedMap?this.world.width*1.42:465]};
     [this.azimuth,this.elevation,this.distance]=presets[view]||presets.orbit;
     this.camera.updateProjectionMatrix();
   }

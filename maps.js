@@ -24,20 +24,43 @@ function path(ctx, points, px, pz, color, width, dash = []) {
   ctx.stroke();
   ctx.setLineDash([]);
 }
-function vehicle(ctx, x, z, yaw, color) {
+// A readable minimum size at regional scale, then the Ranger's footprint at
+// close zoom. The chevron is vehicle heading and the line is its front edge.
+function vehicle(ctx, x, z, yaw, color, pixelsPerMeter) {
   ctx.save();
   ctx.translate(x, z);
   ctx.rotate(yaw);
+  const scale = Math.max(1, pixelsPerMeter * 1.304 / 17);
+  ctx.scale(scale, scale);
+  ctx.fillStyle = '#1c2826';
+  ctx.strokeStyle = '#c5d0c9';
+  ctx.lineWidth = 0.65;
+  for (const axle of [-5.8, 5.8]) {
+    for (const side of [-4.5, 4.5]) {
+      ctx.beginPath();
+      ctx.roundRect(axle - 2.2, side - 1.35, 4.4, 2.7, 0.75);
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
   ctx.beginPath();
-  ctx.moveTo(7, 0);
-  ctx.lineTo(-5, 4.5);
-  ctx.lineTo(-3, 0);
-  ctx.lineTo(-5, -4.5);
-  ctx.closePath();
+  ctx.roundRect(-8.5, -4.1, 17, 8.2, 1.6);
   ctx.fillStyle = color;
-  ctx.strokeStyle = '#142419';
-  ctx.lineWidth = 1.4;
+  ctx.strokeStyle = '#23332b';
+  ctx.lineWidth = 1;
   ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#294642';
+  ctx.fillRect(6.1, -2.3, 1.4, 4.6);
+  ctx.beginPath();
+  ctx.moveTo(10.2, -2);
+  ctx.lineTo(12.7, 0);
+  ctx.lineTo(10.2, 2);
+  ctx.strokeStyle = '#142419';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.strokeStyle = '#e2efe8';
+  ctx.lineWidth = 1.2;
   ctx.stroke();
   ctx.restore();
 }
@@ -280,7 +303,7 @@ export class Atlas {
       c.font = 'bold 12px monospace';
       c.fillText(symbol, px(p.x) - 3.6, pz(p.z) + 4);
     }
-    vehicle(c, px(m.pose.x), pz(m.pose.z), m.pose.yaw, 'white');
+    vehicle(c, px(m.pose.x), pz(m.pose.z), m.pose.yaw, 'white', s);
     tag(
       c,
       Math.max(6, px(-w.width / 2) + 5),
@@ -359,7 +382,7 @@ export class ObservedMap {
     path(c, m.estimateTrail, px, pz, '#8dc8fc', 1.3, [3, 3]);
     c.fillStyle = '#a2f5ca';
     for (const p of m.scan) c.fillRect(px(p.x) - 1, pz(p.z) - 1, 2, 2);
-    vehicle(c, px(e.x), pz(e.z), e.yaw, '#dfefa9');
+    vehicle(c, px(e.x), pz(e.z), e.yaw, '#dfefa9', s);
     const scale = document.getElementById('mapscale');
     scale.style.width = s * 10 + 'px';
     scale.textContent = '10 m';
@@ -458,7 +481,7 @@ export class RosTelemetryMap {
     c.fillStyle = '#9deac7';
     for (const p of points) c.fillRect(px(p.x) - 1, pz(p.z) - 1, 2, 2);
     path(c, this.trail, px, pz, '#91c9ff', 2);
-    if (position) vehicle(c, px(position.x), pz(-position.y), -position.yaw, '#dfefa9');
+    if (position) vehicle(c, px(position.x), pz(-position.y), -position.yaw, '#dfefa9', scale);
     tag(c, 5, 15, frame + '  ·  ROS XY 投影');
   }
 }

@@ -2,8 +2,8 @@
   "edition": "browser-front180",
   "files": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "app.js": "d3009843d9d6d0b531fe54b4b578d22fc59f295d03e275be7f7a0a677357ebe4",
-    "assets/SOURCES.md": "7d01595cd3d3b06ffd883c369c69a4a84aeff9011877d3e3086ae1ca3a5a60c2",
+    "app.js": "323dde75230fe282149d72fc9f20bfb3369292c2aaa78151c71ee135536c3f1d",
+    "assets/SOURCES.md": "767ec55fd4f61eeb4bf60cedb7d7944a62693329022359fbb029534d69f32033",
     "assets/fern_02-0.webp": "14af85a18a04a2ac8adc2311db68a67777702f4c64355b641bdc8cfdc4018691",
     "assets/fir_tree_01-0.webp": "a03adcb35f8a4fc9d63d361a9255e7285730ddcfd893e340d2f0db70adfeee18",
     "assets/fir_tree_01-1.webp": "85b73518efc2112e663ca45ce62675ced7010920f67e522f5e3a7f1d19a070f2",
@@ -23,13 +23,14 @@
     "atlas-controls.css": "77780ea30df042a92a04e3a977b3ad42e8855f6409322385f2b72de648bf2161",
     "atlas-controls.js": "16eae34d5259f847ba7c7505c7f5db774b588b5930324ad98b04e748d35db412",
     "environment.js": "2b3fd7912a702f95c9044177804637efb333f510ddd737c7d90d190644fa93a3",
-    "index.html": "556143ce7bac93f9a0c29fb5c8577c5f7f25ef6f9293dff55cf4c774e81be189",
-    "maps.js": "ab34de3923b347cc05421f7cdd28509a287fd3d8f49319bec393eb7a5457617d",
-    "model.js": "cd0d182319c25b0b670dbc7f53658b348ed16ab7525143cbbeb9b29fd152e4dc",
+    "front-lidar.js": "3d943a2c0d37bb00e59060a21f749639a381c18b2e09707505ff7b7a00db9542",
+    "index.html": "a6cf6d347db621d74e04d2d57351c51ceb0ecf48d55c48dd5a0e0d0324194b72",
+    "maps.js": "071d841f09e4339e90ef5df17b146ad86b10fb61b9e3c8788c5452d9830e8739",
+    "model.js": "0146deb0f81e8c419e458efb0b12a20400c5c93896a09b986c048ae6bab29909",
     "ranger-nav2.mp4": "768d2a1be2fdaec84db62ec48c1aa58af435b00bd78a44ed91d8bca105798afa",
     "regional-terrain.js": "4d6631939963537611f1396e08f5a37e280dfa1f8b90a988c84e1a02d2e4af0b",
-    "replay.html": "6bc2526cb04e818b3f31b25a89d2123da418b82669419576cd136cb8436dbfd6",
-    "scene.js": "f39d8bc3c8ce015ec53c7756b1a655f2506ea67c755b7f271859334a120b8c5a",
+    "replay.html": "64506a8806685c5b31e2bc219a0301c0f6650b3379b51c2b254126607bede9d5",
+    "scene.js": "43348c94f69e58914d3bf96c737086c31c94f3ff49aa82ca05c313a6831aee99",
     "seed-editor.js": "1372f5a59e33a7ded9f376e07204e925e6d6b4d6a2d1b8adb8b4b56f8a8c15e6",
     "seed-map.js": "240ff7c30fc2ba24bc33466b38e7a085b0cd9761f4538c7fdc17d18ad88a52bb",
     "seeded-relief-samples.js": "4deb63810256cb3eff3f407f3c359b7ec82e8a33450717e178d7502b3dfaf820",
@@ -37,6 +38,13 @@
     "seeded-render.js": "83df408f78dd7194bf19e44e9394b04e7cbdc78ad4a8336260c33c3e3f3df8cf",
     "style.css": "8c645ea35c1733548ef5e1d788785671ae4bc2d8931ecff28ed4aeb9b52372da",
     "woraksan-terrain.js": "b9c0a38ba24d30fbfba2576e90e1a8471f5c13ba587eaf33c3dfec0eb9b99246"
+  },
+  "browser_lidar": {
+    "forward_m": 0.636,
+    "right_m": 0,
+    "height_above_ground_m": 0.45,
+    "horizontal_fov_deg": 180.0,
+    "mount_source": "illustrative_unmeasured"
   },
   "native_replay": {
     "session": "ranger-20261121T132128.015285Z",
@@ -538,6 +546,16 @@
         "5cc31ca3046b93f20a7c1b6d468a33b3deeee79c6574d9bf681dbcd75e0f1a07"
       ]
     ],
-    "video": "ranger-nav2.mp4"
+    "video": "ranger-nav2.mp4",
+    "lidar_configuration": {
+      "profile": "Example_Rotary",
+      "mount_base_link_m": [
+        0.0,
+        0.0,
+        0.85
+      ],
+      "horizontal_fov_deg": 360,
+      "legacy": true
+    }
   }
 }
