@@ -28,6 +28,13 @@ main{max-width:1060px}main>section{margin:18px 0;padding:clamp(16px,3vw,30px)}h1
 <p><a class="download" id="downloadNative">读取原生运行包</a>　<a href="./native/run.json">运行清单</a>　<a href="./native/config.json">配置</a>　<a href="./native/events.jsonl">事件日志</a>　<a href="https://github.com/YansongW/evertrail/releases/download/artifacts-stereo-drive-2026-11-29/front180-visual-clear-180-102-r01.tar.gz">项目完整原包（需仓库权限）</a></p>
 <p id="digest" class="digest">加载公开包校验值…</p>
 </section>
+<section class="panel" aria-labelledby="browser-batch-title">
+<span class="label">浏览器模型批跑 · 独立于 ROS 整车试验</span>
+<h2 id="browser-batch-title">三种种子、三种尺寸与林下作业</h2>
+<p>批跑对浏览器控制器逐步求解。默认巨无霸地图参考线长 13.497 km，模型错过投递点，驶至地图边界才停下，最终离目标 524.090 m。每个运行包提供该趟的模拟 IMU、扫描、轨迹、指令与终态，使用模型时钟。</p>
+<table><thead><tr><th>种子 / 任务</th><th>地图边长</th><th>模型实走</th><th>独立终点误差</th><th>模型终态</th><th>下载</th></tr></thead><tbody id="batchRows"></tbody></table>
+<p><a id="batchArchives" href="https://github.com/YansongW/evertrail-visualization/releases/tag/browser-model-expedition-2026-12-01">按运行编号下载浏览器模型批跑包</a></p>
+</section>
 <p><a href="https://github.com/YansongW/evertrail/blob/feature/workstation-visualization/docs/native-run-archives.md">项目历次原包 · 逐趟下载目录（需仓库权限）</a> · <a href="./replay.html#red-path">其他整车实测结果</a></p>
 </main>
 <script type="module">
@@ -39,4 +46,17 @@ try {
 } catch {
   button.removeAttribute('href');button.textContent='公开包清单暂不可用';note.textContent='可从项目完整原包核对该次运行。';
 }
+try {
+  const r=await fetch('./batch-runs.json'); if(!r.ok) throw Error('缺少批跑清单');
+  const runs=await r.json(),body=document.querySelector('#batchRows');
+  for(const run of runs) {
+    const row=document.createElement('tr');
+    for(const value of [run.seed+' · '+run.task,(run.mapM/1000).toFixed(3)+' km',run.actualM.toFixed(1)+' m',run.truthRemainingM.toFixed(3)+' m',run.status==='arrived'?'估计到达':'受阻停车']) {
+      const td=document.createElement('td');td.textContent=value;row.append(td);
+    }
+    const cell=document.createElement('td'),link=document.createElement('a');link.href=run.url;
+    link.textContent='下载 · '+(run.bytes/1e6).toFixed(1)+' MB';link.title=run.id+' · SHA-256 '+run.sha256;
+    cell.append(link);row.append(cell);body.append(row);
+  }
+} catch { document.querySelector('#batchRows').closest('table').hidden=true; }
 </script></html>
