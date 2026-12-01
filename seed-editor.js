@@ -1,3 +1,4 @@
+import { makeExpedition } from './expedition.js';
 import { makeSeedMap, sizes } from './seed-map.js';
 
 const $ = (id) => document.getElementById(id);
@@ -91,19 +92,20 @@ function drawPreview(map) {
     }
   }
 }
-export function setupSeedEditor(current) {
+export function setupSeedEditor(current, initialMode = 'seeded') {
+  let mode = initialMode;
   const modal = $('seedModal'),
     input = $('seedText'),
     size = $('seedSize'),
     relief = $('seedRelief');
-  input.value = current?.profile.seed || '林区-001';
+  input.value = current?.profile.seed || '月岳山-长线41';
   const query = new URLSearchParams(location.search);
-  size.value = current && Object.hasOwn(sizes, query.get('size')) ? query.get('size') : 'auto';
+  size.value = current && Object.hasOwn(sizes, query.get('size')) ? query.get('size') : (mode === 'expedition' ? (current?.profile.size || 'giant') : 'auto');
   relief.value = current?.profile.reliefSource || 'valley';
   let timer;
   const params = () => {
-    const value = new URLSearchParams({ terrain: 'seeded', seed: input.value.trim(), size: size.value });
-    if (relief.value === 'woraksan') value.set('relief', 'woraksan');
+    const value = new URLSearchParams({ terrain: mode, seed: input.value.trim(), size: size.value });
+    if (mode === 'expedition' || relief.value === 'woraksan') value.set('relief', relief.value);
     return value;
   };
   function preview() {
@@ -116,7 +118,7 @@ export function setupSeedEditor(current) {
       canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
       return;
     }
-    const map = makeSeedMap(params()),
+    const map = mode === 'expedition' ? makeExpedition(params()) : makeSeedMap(params()),
       p = map.profile,
       [a, b] = map.landmarks;
     let roadLength = 0,
@@ -144,7 +146,7 @@ export function setupSeedEditor(current) {
       ['树距 / 针叶比例', p.treeSpacing + ' m · ' + Math.round(p.pineRatio * 100) + '%'],
       [
         '站点 / 营地至补给点',
-        map.landmarks.length + ' 处 · 沿主路 ' + (roadLength / 1000).toFixed(2) + ' km',
+        map.landmarks.length + ' 处 · 沿主路 ' + ((map.routeLengthM ?? roadLength) / 1000).toFixed(2) + ' km',
       ],
     ];
     $('seedProfile').replaceChildren(
@@ -184,7 +186,9 @@ export function setupSeedEditor(current) {
     e.preventDefault();
     if (input.value.trim()) location.assign(location.pathname + '?' + params());
   };
-  return () => {
+  return (choice = initialMode) => {
+    mode = choice;
+    $('seedTitle').textContent = mode === 'expedition' ? '生成长里程地图' : '生成种子森林';
     preview();
     modal.showModal();
   };

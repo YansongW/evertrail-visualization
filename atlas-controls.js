@@ -30,7 +30,7 @@ export function setupAtlasControls(atlas, mission, redraw) {
   const plus = button('atlasPlus', '+', '放大地图', () => atlas.zoomAt(1.7));
   bar.append(level);
   button('atlasLocate', '车旁', '定位到车辆周边', () =>
-    atlas.move(mission.pose.x, mission.pose.z, atlas.world.width / 90),
+    atlas.move(mission.pose.x, mission.pose.z, Math.max(atlas.zoom, 2, atlas.world.width / 90)),
   );
   button('atlasReset', '全图', '还原完整地图', () => atlas.move(0, 0, 1));
   level.textContent = '1×';

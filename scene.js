@@ -1,4 +1,5 @@
 import * as THREE from './assets/three.module.min.js';
+import {makeWalker} from './campsite-render.js';
 import {asset, makeEnvironment} from './environment.js';
 
 async function loadRanger(group, lidar) {
@@ -106,9 +107,13 @@ export class ForestScene {
     this.ranger=new THREE.Group();this.ranger.rotation.order='YXZ';this.scene.add(this.ranger);
     this.ready=loadRanger(this.ranger,world.lidar);
     this.ready.catch(err=>{canvas.setAttribute('aria-label','三维森林 · '+err.message);console.error(err);});
+    if(world.campPath || world.expedition){
+      this.walker=makeWalker();this.walker.group.visible=false;this.scene.add(this.walker.group);
+    }
     this.places=world.landmarks.map(p=>placeLabel(p,world));
     this.scene.add(...this.places);
     this.markA=marker('A',0xe1ef9a);this.markB=marker('B',0xf6b47d);this.scene.add(this.markA,this.markB);
+    if(world.campPath||world.expedition)this.markA.visible=false;
     this.trail=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xf1db75}));
     this.trail.frustumCulled=false;this.scene.add(this.trail);
     this.cloud=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({
@@ -158,14 +163,18 @@ export class ForestScene {
 
   setView(view) {
     this.view=view;this.camera.fov=view==='vehicle'?72:54;
-    const presets={orbit:[.79,.25,3.5], follow:[Math.PI,.35,6.2], vehicle:[0,0,2.5], overview:[2.2,.96,this.world.seedMap?this.world.width*1.42:465]};
+    const presets={orbit:this.world.expedition?[2.57,.34,4.8]:this.world.campPath?[2.53,.36,4.7]:[.79,.25,3.5], follow:[Math.PI,.35,6.2], vehicle:[0,0,2.5], overview:[this.world.expedition?Math.PI/2:2.2,this.world.expedition?1.18:.96,this.world.seedMap?this.world.width*(this.world.expedition?1.07:1.42):this.world.campPath?36:465]};
     [this.azimuth,this.elevation,this.distance]=presets[view]||presets.orbit;
     this.camera.updateProjectionMatrix();
   }
   setPointCloud(show){this.cloud.visible=!!show;}
   updateCamera(pose) {
     const {x,z,yaw}=pose;const ground=this.world.height(x,z);
-    const absolute=this.azimuth+(this.view==='follow'||this.view==='vehicle'?yaw:0);
+    if(this.world.expedition){
+      if(this.orbitYaw===undefined || Math.hypot(x-this.viewX,z-this.viewZ)>30)this.orbitYaw=yaw;
+      this.viewX=x;this.viewZ=z;
+    }
+    const absolute=this.azimuth+(this.view==='follow'||this.view==='vehicle'?yaw:this.view==='orbit'?(this.orbitYaw??0):0);
     if(this.view==='vehicle'){
       this.eye.set(x+.34*Math.cos(yaw),ground+.87,z+.34*Math.sin(yaw));
       const dx=Math.cos(absolute), dz=Math.sin(absolute);
@@ -182,7 +191,7 @@ export class ForestScene {
       if(this.view!=='overview'){
         const forward=Math.min(this.distance*.19,1.3);
         this.look.x-=Math.cos(absolute)*forward;this.look.z-=Math.sin(absolute)*forward;
-        this.look.y+=.34;
+        this.look.y+=(this.world.campPath||this.world.expedition) ? .16 : .34;
       }
     }
     this.camera.position.copy(this.eye);this.camera.lookAt(this.look);
@@ -191,7 +200,7 @@ export class ForestScene {
     if(overview)this.camera.updateMatrixWorld();
     for(const label of this.places){
       const distance=this.eye.distanceTo(label.position);
-      label.visible=this.view==='overview' || distance<115;
+      label.visible=this.view==='overview' || (!this.world.campPath && distance<115 && (!this.world.expedition || distance>12));
       const w=overview?distance*.15:Math.min(42,Math.max(1.16,distance*.17));
       label.scale.set(w,w*.3,1);
       if(overview){
@@ -233,6 +242,7 @@ export class ForestScene {
       this.width=w;this.height=h;this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();
     }
     this.environment.wind.value=timeSeconds%10000;
+    this.walker?.update(mission.pedestrian,mission.elapsed,this.world);
     this.updateMission(mission);this.updateCamera(mission.pose);this.environment.update?.(mission.pose,this.camera,this.view);this.renderer.render(this.scene,this.camera);
   }
 }

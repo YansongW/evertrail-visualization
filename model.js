@@ -1,10 +1,17 @@
 // Horizontal coordinates are local metres. Positive X is east and positive Z is south.
-// Roads, trees, robot and observations are synthetic in both terrain presets.
+// Road geometry, trees, robot motion and observations are synthetic in all presets.
+import {
+  makeCampPath, envelopeClearance, pedestrianAt, personClearance, personRadiusM, observePavement,
+} from './camp-path.js';
+import { makeExpedition } from './expedition.js';
 import { lidar } from './front-lidar.js';
 import { makeSeedMap } from './seed-map.js';
 const terrainParams = new URLSearchParams(globalThis.location?.search || '');
-const seedMap = terrainParams.get('terrain') === 'seeded' ? makeSeedMap(terrainParams) : null;
-const WIDTH = seedMap?.width || 480;
+const mode = terrainParams.get('terrain') || 'expedition';
+const expedition = mode === 'expedition' ? makeExpedition(terrainParams) : null;
+const seedMap = expedition || (mode === 'seeded' ? makeSeedMap(terrainParams) : null);
+const campPath = mode === 'campsite' ? makeCampPath(terrainParams) : null;
+const WIDTH = campPath ? 64 : seedMap?.width || 480;
 const HALF = WIDTH / 2;
 const RANGE = lidar.rangeM;
 const ANGLE_STEP = (lidar.maxYawRad - lidar.minYawRad) / (lidar.beams - 1);
@@ -24,6 +31,7 @@ function random() {
 }
 
 function roadZ(x) {
+  if (campPath) return campPath.centerZ(x);
   if (seedMap) return seedMap.roadZ(x);
   return 18 * Math.sin(x / 52) + 10 * Math.sin(x / 23 + 0.3);
 }
@@ -31,6 +39,7 @@ function branchX(z) {
   return -107 + Math.sin(z / 28) * 13 - 0.23 * z;
 }
 function roadDistance(x, z) {
+  if (campPath) return campPath.distanceToPath(x, z);
   if (seedMap) return seedMap.roadDistance(x, z);
   const slope = (18 / 52) * Math.cos(x / 52) + (10 / 23) * Math.cos(x / 23 + 0.3);
   const main = Math.abs(z - roadZ(x)) / Math.hypot(1, slope);
@@ -38,6 +47,11 @@ function roadDistance(x, z) {
   return Math.min(main, Math.abs(x - branchX(z)) + 1.3);
 }
 function surfaces(x, z) {
+  if (campPath || expedition) {
+    const route = campPath || expedition;
+    const margin = route.clearance(x, z);
+    return margin >= 0 ? 'trail' : margin >= -(route.shoulderM ?? 1.2) ? 'edge' : 'understory';
+  }
   const d = roadDistance(x, z);
   const halfRoad = seedMap ? seedMap.profile.roadWidth / 2 : 3.5;
   return d < halfRoad ? 'trail' : d < halfRoad + 3.5 ? 'edge' : 'understory';
@@ -64,7 +78,7 @@ if (useDEM) {
     terrainError = error.message;
   }
 }
-const terrainHeight = dem?.height ?? seedMap?.height ?? naturalHeight;
+const terrainHeight = dem?.height ?? campPath?.height ?? seedMap?.height ?? naturalHeight;
 const elevations = new Float32Array(SAMPLES * SAMPLES);
 for (let j = 0; j < SAMPLES; j++) {
   for (let i = 0; i < SAMPLES; i++) {
@@ -94,7 +108,7 @@ function height(x, z) {
   );
 }
 
-const landmarks = seedMap?.landmarks ?? [
+const landmarks = campPath?.landmarks ?? seedMap?.landmarks ?? [
   { id: 'camp', name: '营地', x: -36, z: roadZ(-36) + 3, aliases: ['营地', '露营地', '营区', '帐篷'] },
   {
     id: 'supply',
@@ -125,6 +139,11 @@ for (let gz = -HALF + 3; !seedMap && gz < HALF; gz += 7) {
       landmarks.some((p) => distance(p, { x, z }) < (p.id === 'clearing' ? 9 : 5.8))
     )
       continue;
+    if (campPath && campPath.pads.some(p => {
+      const dx = x - p.x, dz = z - p.z, c = Math.cos(p.yaw), s = Math.sin(p.yaw);
+      return Math.abs(dx * c + dz * s) < p.lengthM / 2 + 0.5 &&
+        Math.abs(-dx * s + dz * c) < p.widthM / 2 + 0.5;
+    })) continue;
     const thinning = 0.12 + 0.18 * (1 + Math.sin(x / 27) * Math.sin(z / 19));
     if (random() < thinning) continue;
     const r = 0.16 + 0.24 * random();
@@ -164,7 +183,11 @@ function atTree(x, z, yaw) {
     return Math.hypot(ex, ez) <= tree.r;
   });
 }
-const terrain = dem || (seedMap ? { id: 'seeded', name: '种子森林' } : { id: 'synthetic', name: '合成林区' });
+const terrain = expedition
+  ? { id: 'expedition', name: '跨区森林长线' }
+  : campPath
+    ? { id: 'campsite', name: '无路沿营地专用道' }
+    : dem || (seedMap ? { id: 'seeded', name: '种子森林' } : { id: 'synthetic', name: '合成林区' });
 terrain.elevationRange = [Infinity, -Infinity];
 for (const y of elevations) {
   terrain.elevationRange[0] = Math.min(terrain.elevationRange[0], y);
@@ -172,6 +195,8 @@ for (const y of elevations) {
 }
 export const world = {
   seedMap,
+  campPath,
+  expedition,
   terrain,
   terrainError,
   width: WIDTH,
@@ -206,14 +231,18 @@ export function lidarOrigin(pose) {
 
 // Returns are expressed in the scanner frame, with +u forward and +v right.
 // Explicit tree lists permit a reproducible visibility check with isolated targets.
-export function measureLidar(pose, obstacles) {
+export function measureLidar(pose, obstacles, person) {
   const origin = lidarOrigin(pose);
   const steepReturns = [];
   const ranges = new Float64Array(lidar.beams).fill(RANGE);
   const originY = origin.y;
   const slopeX = (height(pose.x + 0.65, pose.z) - height(pose.x - 0.65, pose.z)) / 1.3;
   const slopeZ = (height(pose.x, pose.z + 0.45) - height(pose.x, pose.z - 0.45)) / 0.9;
-  for (const tree of obstacles ?? nearby(origin.x, origin.z, RANGE + 0.5)) {
+  let targets = obstacles ?? nearby(origin.x, origin.z, RANGE + 0.5);
+  const actorRay = new Uint8Array(lidar.beams);
+  if (person?.visible)
+    targets = [...targets, { x: person.x, z: person.z, r: personRadiusM, h: 1.7, actor: true }];
+  for (const tree of targets) {
     const dx = tree.x - origin.x, dz = tree.z - origin.z, d = Math.hypot(dx, dz);
     const beamY = originY + dx * slopeX + dz * slopeZ, base = height(tree.x, tree.z);
     if (base > beamY || base + tree.h < beamY) continue;
@@ -225,7 +254,10 @@ export function measureLidar(pose, obstacles) {
       const delta = lidar.minYawRad + n * ANGLE_STEP - angle;
       const cross = d * Math.sin(delta);
       const entry = d * Math.cos(delta) - Math.sqrt(Math.max(0, tree.r * tree.r - cross * cross));
-      ranges[n] = Math.min(ranges[n], Math.max(0, entry));
+      if (entry < ranges[n]) {
+        ranges[n] = Math.max(0, entry);
+        actorRay[n] = tree.actor ? 1 : 0;
+      }
     }
   }
   const hits = [], rays = [];
@@ -238,7 +270,7 @@ export function measureLidar(pose, obstacles) {
     const incline = wx * slopeX + wz * slopeZ;
     const limit = ranges[n];
     let end = limit,
-      kind = limit < RANGE ? 'trunk' : null,
+      kind = limit < RANGE ? (actorRay[n] ? 'actor' : 'trunk') : null,
       groundRing = 0;
     const slopes = [0.42, 0.15, 0.055];
     let previousRange = 0,
@@ -348,24 +380,45 @@ function distanceInMetres(text) {
   return 10 * (tens[0] ? digit(tens[0]) : 1) + (tens[1] ? digit(tens[1]) : 0);
 }
 // Named road endpoints sit on the existing road. They do not alter seed generation.
-const commandLandmarks = landmarks.concat(
+const commandLandmarks = (campPath || expedition) ? landmarks : landmarks.concat(
   [
     { id: 'westRoad', name: '林道西口', x: seedMap ? landmarks[0].x : -20 },
     { id: 'eastRoad', name: '林道东口', x: seedMap ? landmarks[0].x + 40 : 16 },
   ].map((p) => ({ ...p, z: roadZ(p.x), aliases: [p.name] })),
 );
 function landmarkFrom(text) {
+  if (expedition) {
+    const name = text.trim().replace(/^(?:请)?从/, '');
+    const exact = landmarks.filter((p) => p.aliases.includes(name));
+    if (exact.length) return exact.length === 1 ? exact[0] : null;
+    if (/[和及、]/.test(name)) return null;
+    const ranked = landmarks
+      .map((place) => ({
+        place,
+        length: Math.max(0, ...place.aliases.filter((alias) => name.includes(alias)).map((a) => a.length)),
+      }))
+      .sort((a, b) => b.length - a.length);
+    return ranked[0].length && ranked[0].length !== ranked[1].length ? ranked[0].place : null;
+  }
   const matches = commandLandmarks.filter((p) => p.aliases.some((alias) => text.includes(alias)));
   return matches.length === 1 ? matches[0] : null;
 }
 export class Mission {
-  constructor() {
+  constructor({ onObservation = null, onStep = null } = {}) {
+    this.onObservation = onObservation;
+    this.onStep = onStep;
     this.a = { ...landmarks[0] };
     this.b = { ...landmarks[1] };
     this.reset();
   }
   reset() {
-    const yaw = Math.atan2(this.b.z - this.a.z, this.b.x - this.a.x);
+    this.onBeforeReset?.();
+    this.woodlandAuthorized = expedition && [this.a, this.b].some((p) => p.access === 'forestry-only');
+    this.followsRoad = !!(campPath || (expedition && !this.woodlandAuthorized));
+    const yaw =
+      expedition && this.followsRoad
+        ? wrap(Math.atan(expedition.slope(this.a.x)) + (this.b.x < this.a.x ? Math.PI : 0))
+        : Math.atan2(this.b.z - this.a.z, this.b.x - this.a.x);
     this.pose = { x: this.a.x, z: this.a.z, yaw };
     this.estimate = { ...this.pose };
     this.status = 'ready';
@@ -383,11 +436,51 @@ export class Mission {
     this.inflated = new Set();
     this.reference = new Map();
     this.mapRevision = (this.mapRevision || 0) + 1;
+    this.campStepRemainder = 0;
     this.scanClock = 0;
     this.planClock = 0;
     this.plan = [];
     this.bestRemaining = distance(this.pose, this.b);
     this.lastProgress = 0;
+    this.roadObservation = null;
+    this.crossing = null;
+    this.pedestrian = pedestrianAt(null, 0, campPath);
+    this.campPhase = 'drive';
+    this.clearFrames = 0;
+    this.pavementMap = new Set();
+    this.campScore = campPath
+      ? {
+          minClearanceM: Infinity,
+          boundaryExits: 0,
+          contacts: 0,
+          minPersonClearanceM: null,
+          pavementCells: 0,
+          events: [],
+        }
+      : null;
+    this.expeditionStats = expedition
+      ? {
+          actualM: 0,
+          plannedRouteM: this.woodlandAuthorized
+            ? null
+            : Math.abs(expedition.stationAt(this.a.x, this.a.z) - expedition.stationAt(this.b.x, this.b.z)),
+          stationProgressM: 0,
+          directStartGoalM: distance(this.a, this.b),
+          remainingDirectM: distance(this.a, this.b),
+          startStationM: expedition.stationAt(this.a.x, this.a.z),
+          boundaryExits: 0,
+          contacts: 0,
+          minClearanceM: Infinity,
+          bySurfaceM: { camp: 0, gravel: 0, forest: 0, ridge: 0, woodland: 0, shoulder: 0 },
+          stage: null,
+          beyondGoalM: 0,
+          stopReason: null,
+          permission: this.woodlandAuthorized ? 'forestry-only' : 'service-road',
+        }
+      : null;
+    this.wasOutside = this.wasInContact = false;
+    if (expedition) this.scoreExpedition(0);
+    if (campPath) this.scorePose();
     this.message = '已就绪';
     this.observe();
     return result(true, '已回到 A 点并清空本轮轨迹');
@@ -395,6 +488,18 @@ export class Mission {
   setPoint(which, x, z) {
     if (!['A', 'B'].includes(which) || !inside(x, z)) return result(false, '请选择林区边界内的点');
     const other = which === 'A' ? this.b : this.a;
+    if (expedition && other.access === 'forestry-only')
+      return result(false, '离开授权样地前，请重新选择道路配送任务');
+    if (
+      expedition &&
+      (x < expedition.startX || x > expedition.endX || expedition.scoredClearance(x, z) < HALF_WIDTH + 0.06)
+    )
+      return result(false, '普通配送只接受许可道路上的站点；树间作业请按“从林务入口去获准林下样地”显式授权');
+    if (campPath) {
+      const yaw = Math.atan2(other.z - z, other.x - x);
+      if ([{ x, z }, other].some((p) => envelopeClearance(campPath, { ...p, yaw }, world.footprint) < 0.02))
+        return result(false, '请选择铺装区内有整车净空的位置，碎石肩禁止通行');
+    }
     if (distance({ x, z }, other) < 1.5) return result(false, '两点至少相距 1.5 m');
     if (
       nearby(x, z, 1.5).some(
@@ -436,6 +541,10 @@ export class Mission {
       );
     if (!to || (!from && !implicitStart)) return result(false, '未能唯一匹配地标，请使用地图上的地标名称');
     const a = from || this.a;
+    if (expedition && [a, to].some((p) => p.access === 'forestry-only')) {
+      if (!/获准|授权/.test(msg) || ![a.id, to.id].includes('woodGate'))
+        return result(false, '林下样地需从林务入口单独发起获准作业');
+    }
     if (distance(a, to) < 1.5) return result(false, '起点和终点重合');
     this.a = { ...a };
     this.b = { ...to };
@@ -455,12 +564,14 @@ export class Mission {
     return result(true, this.message);
   }
   observe() {
-    const measured = measureLidar(this.pose);
+    const measured = measureLidar(this.pose, undefined, this.pedestrian);
     this.imu.tiltGrade = measured.tiltGrade;
     // Rotate the measured mount offset into estimated yaw. The mapper never
     // ray-clears from the body centre or queries terrain at its estimated pose.
-    const dx = measured.origin.x - this.pose.x, dz = measured.origin.z - this.pose.z;
-    const c = Math.cos(this.pose.yaw), s = Math.sin(this.pose.yaw);
+    const dx = measured.origin.x - this.pose.x,
+      dz = measured.origin.z - this.pose.z;
+    const c = Math.cos(this.pose.yaw),
+      s = Math.sin(this.pose.yaw);
     const lever = { u: dx * c + dz * s, v: -dx * s + dz * c };
     const est = this.estimate;
     mapCorrection(est, project(lever, est), measured.hits, this.reference);
@@ -495,13 +606,164 @@ export class Mission {
         if (!this.occupied.has(id)) this.free.add(id);
       }
     }
+    if (campPath) this.observeCamp();
+    if (expedition && this.followsRoad) {
+      const observation = observePavement(this.pose, expedition, this.pedestrian);
+      this.projectRoadObservation(observation);
+    }
     this.mapRevision++;
+    if (this.onObservation)
+      this.onObservation({
+        t: this.elapsed,
+        revision: this.mapRevision,
+        estimate: { ...est },
+        imu: { ...this.imu },
+        scan: measured.hits,
+        rays: measured.rays,
+        scanOrigin: { ...origin },
+        road: this.roadObservation ? structuredClone(this.roadObservation) : null,
+      });
     if (this.plan.some((p) => this.inflated.has(cell(p.x, p.z)))) this.planClock = 0;
+  }
+
+  startCrossing() {
+    if (!campPath || this.crossing || ['arrived', 'blocked'].includes(this.status))
+      return result(false, '请在新的营地任务中发起横穿');
+    const direction = Math.sign(this.b.x - this.pose.x) || 1;
+    const ahead = Math.min(4.3, Math.abs(this.b.x - this.pose.x) - 0.4);
+    if (ahead < 2.7) return result(false, '距离终点过近，重置后可演示横穿');
+    this.crossing = { x: this.pose.x + direction * ahead, start: this.elapsed };
+    this.pedestrian = pedestrianAt(this.crossing, this.elapsed, campPath);
+    this.campEvent('crossing');
+    return result(true, '行人开始从碎石肩横穿，保留当前投递目标');
+  }
+  campEvent(type) {
+    this.campScore.events.push({
+      type,
+      t: this.elapsed,
+      distanceM: this.distance,
+      speedMps: this.speed,
+      personObserved: !!this.roadObservation?.actor,
+      consecutiveClearFrames: this.clearFrames,
+      minClearanceM: this.campScore.minClearanceM,
+    });
+  }
+  scoreExpedition(length) {
+    const stats = this.expeditionStats,
+      p = this.pose;
+    const station = expedition.stationAt(p.x, p.z),
+      section = expedition.segmentAt(station);
+    stats.actualM = this.distance;
+    stats.stationProgressM = this.woodlandAuthorized ? null : Math.abs(station - stats.startStationM);
+    stats.remainingDirectM = distance(p, this.b);
+    if (!this.woodlandAuthorized && (p.x - this.b.x) * Math.sign(this.b.x - this.a.x) > 0)
+      stats.beyondGoalM += length;
+    stats.stage = this.woodlandAuthorized ? '获准林下样地' : section.name;
+    const margin = this.woodlandAuthorized
+      ? expedition.woodland.radiusM - distance(p, expedition.woodland) - Math.hypot(HALF_LENGTH, HALF_WIDTH)
+      : envelopeClearance({ clearance: expedition.scoredClearance }, p, world.footprint);
+    stats.minClearanceM = Math.min(stats.minClearanceM, margin);
+    if (margin < 0 && !this.wasOutside) stats.boundaryExits++;
+    this.wasOutside = margin < 0;
+    const material =
+      expedition.clearance(p.x, p.z) >= 0 ? section.kind : this.woodlandAuthorized ? 'woodland' : 'shoulder';
+    stats.bySurfaceM[material] += length;
+  }
+  scorePose() {
+    const score = this.campScore,
+      margin = envelopeClearance(campPath, this.pose, world.footprint);
+    score.minClearanceM = Math.min(score.minClearanceM, margin);
+    score.clearanceM = margin;
+    score.truthGoalErrorM = distance(this.pose, this.b);
+    if (margin < 0 && !this.wasOutside) score.boundaryExits++;
+    this.wasOutside = margin < 0;
+    if (!this.pedestrian.visible) return;
+    const gap = personClearance(this.pose, this.pedestrian, world.footprint);
+    score.minPersonClearanceM = Math.min(score.minPersonClearanceM ?? Infinity, gap);
+    if (gap <= 0 && !this.wasInContact) score.contacts++;
+    this.wasInContact = gap <= 0;
+  }
+  observeCamp() {
+    this.applyCampObservation(observePavement(this.pose, campPath, this.pedestrian));
+  }
+  projectRoadObservation(obs) {
+    // Project only visible ideal semantic labels through the estimated pose.
+    this.roadObservation = { ...obs, estimate: { ...this.estimate } };
+    for (const sample of obs.samples) {
+      const p = project(sample, this.estimate);
+      this.pavementMap.add(Math.floor((p.x + HALF) * 5) + WIDTH * 5 * Math.floor((p.z + HALF) * 5));
+    }
+    this.observedLane = obs.rows
+      .filter((row) => row.open)
+      .map((row) => ({ ...row, point: project(row, this.estimate) }));
+  }
+  applyCampObservation(obs) {
+    this.projectRoadObservation(obs);
+    this.campScore.pavementCells = this.pavementMap.size;
+    const actor = obs.actor;
+    const closestRow =
+      actor &&
+      obs.rows.reduce(
+        (best, row) => (!best || Math.abs(row.u - actor.u) < Math.abs(best.u - actor.u) ? row : best),
+        null,
+      );
+    const conflict = actor && actor.u < 4.1 && Math.abs(actor.v - (closestRow?.v ?? 0)) < 1.15;
+    // Multiple positive ground observations across the forward body-width strip.
+    // Neither the actor's script nor the passage of time constitutes clearance.
+    const stripClear = [1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3].every((u) =>
+      obs.rows.some((row) => row.u === u && row.open),
+    );
+    if (conflict) {
+      this.clearFrames = 0;
+      if (this.campPhase === 'drive') {
+        this.campPhase = 'braking';
+        this.campEvent('detect');
+        this.message = '前方观测到行人占道，正在制动';
+      }
+    } else if (this.campPhase === 'waiting') {
+      this.clearFrames = stripClear ? this.clearFrames + 1 : 0;
+      if (this.clearFrames >= 3) {
+        this.campEvent('clear');
+        this.campPhase = 'drive';
+        this.message = '连续三帧确认前方铺装通路，继续原任务';
+        this.planClock = 0;
+      }
+    }
+  }
+  chooseCampWaypoint() {
+    const row = this.observedLane.reduce(
+      (best, r) => (!best || Math.abs(r.u - 1.8) < Math.abs(best.u - 1.8) ? r : best),
+      null,
+    );
+    if (!row) {
+      this.plan = [];
+      return false;
+    }
+    const est = this.estimate,
+      c = Math.cos(est.yaw),
+      s = Math.sin(est.yaw);
+    const goal = this.b;
+    const dx = goal.x - est.x,
+      dz = goal.z - est.z,
+      u = c * dx + s * dz,
+      v = -s * dx + c * dz;
+    if (u >= 0 && u <= 1.9) {
+      // Confirm the target is on paving measured during this pass, including
+      // close targets that have since passed into the camera's blind zone.
+      const key = Math.floor((goal.x + HALF) * 5) + WIDTH * 5 * Math.floor((goal.z + HALF) * 5);
+      if (this.pavementMap.has(key) && Math.abs(v) < 0.55) {
+        this.plan = [{ x: goal.x, z: goal.z }];
+        return true;
+      }
+    }
+    this.plan = [row.point];
+    return true;
   }
 
   // Breadth-first search is confined to previously sighted free cells. A reachable
   // cell nearest B is the next local frontier if B is outside the planning window.
   chooseWaypoint() {
+    if (this.followsRoad) return this.chooseCampWaypoint();
     const start = cell(this.estimate.x, this.estimate.z),
       desired = cell(this.b.x, this.b.z);
     const parent = new Map([[start, -1]]),
@@ -538,6 +800,11 @@ export class Mission {
           continue;
         const p = center(next);
         if (Math.abs(p.x - s.x) > 18 || Math.abs(p.z - s.z) > 18) continue;
+        if (
+          this.woodlandAuthorized &&
+          distance(p, expedition.woodland) > expedition.woodland.radiusM - Math.hypot(HALF_LENGTH, HALF_WIDTH)
+        )
+          continue;
         parent.set(next, id);
         queue.push(next);
         const score = distance(p, this.b);
@@ -579,16 +846,52 @@ export class Mission {
   update(dt) {
     if (this.status !== 'running' || !Number.isFinite(dt) || dt <= 0) return;
     let left = Math.min(dt, 0.5);
+    if (campPath || expedition) {
+      // Deterministic control and envelope scoring at 20 Hz across display rates.
+      this.campStepRemainder += left;
+      while (this.campStepRemainder >= 0.05 - 1e-9 && this.status === 'running') {
+        this.advance(0.05);
+        this.campStepRemainder -= 0.05;
+      }
+      return;
+    }
     while (left > 1e-8 && this.status === 'running') {
       const step = Math.min(left, 0.05);
-      this.step(step);
+      this.advance(step);
       left -= step;
     }
   }
+  advance(dt) {
+    this.step(dt);
+    if (!this.onStep) return;
+    const score = this.expeditionStats
+      ? { ...this.expeditionStats, bySurfaceM: { ...this.expeditionStats.bySurfaceM } }
+      : this.campScore
+        ? { ...this.campScore, events: this.campScore.events.map((event) => ({ ...event })) }
+        : null;
+    this.onStep({
+      t: this.elapsed,
+      status: this.status,
+      speedMps: this.speed,
+      distanceM: this.distance,
+      estimate: { ...this.estimate },
+      truth: { ...this.pose },
+      imu: { ...this.imu },
+      command:
+        this.status === 'running' && this.stepCommand
+          ? { ...this.stepCommand }
+          : { linearMps: 0, yawRadS: 0 },
+      score,
+    });
+  }
   step(dt) {
-    if (distance(this.estimate, this.b) < 0.6) {
+    if (
+      distance(this.estimate, this.b) < (campPath ? 0.19 : 0.6) &&
+      (!campPath || this.campPhase === 'drive')
+    ) {
       this.status = 'arrived';
-      this.message = '估计位置已进入 0.6 m 到点范围';
+      this.message = campPath ? '投递点已到达，估计位置进入 0.19 m 范围' : '估计位置已进入 0.6 m 到点范围';
+      if (campPath) this.campEvent('arrive');
       this.speed = 0;
       this.recordTrail();
       return;
@@ -600,32 +903,56 @@ export class Mission {
         this.bestRemaining = remaining;
         this.lastProgress = this.elapsed;
       }
-      if (this.elapsed - this.lastProgress > 40)
+      if (!this.followsRoad && this.elapsed - this.lastProgress > 40)
         return this.stopBlocked('连续 40 s 未向目标取得进展，结束本轮探索');
     }
     this.elapsed += dt;
     this.planClock -= dt;
     while (this.plan.length && distance(this.estimate, this.plan[0]) < 0.36) this.plan.shift();
-    if (this.planClock <= 0 || !this.plan.length) {
+    if ((this.planClock <= 0 || !this.plan.length) && (!campPath || this.campPhase === 'drive')) {
       if (!this.chooseWaypoint()) return this.stopBlocked('观测图上暂无可达前沿');
-      this.planClock = 1.2;
+      this.planClock = this.followsRoad ? 0.25 : 1.2;
     }
-    const p = this.plan[0],
+    const p = this.plan[0] ?? this.estimate,
       yaw = Math.atan2(p.z - this.estimate.z, p.x - this.estimate.x);
-    const turn = clamp(wrap(yaw - this.estimate.yaw) / 0.4, -1.05, 1.05);
+    const turn =
+      campPath && this.campPhase !== 'drive' ? 0 : clamp(wrap(yaw - this.estimate.yaw) / 0.4, -1.05, 1.05);
     const old = this.speed;
     const target =
-      clamp(distance(this.estimate, this.b) * 0.9, 0.22, 1.4) *
-      Math.max(0, Math.cos(wrap(yaw - this.estimate.yaw))) ** 3;
+      campPath && this.campPhase !== 'drive'
+        ? 0
+        : clamp(distance(this.estimate, this.b) * 0.9, 0.22, campPath ? 0.85 : expedition ? 1.2 : 1.4) *
+          Math.max(0, Math.cos(wrap(yaw - this.estimate.yaw))) ** 3;
+    if (this.onStep) this.stepCommand = { linearMps: target, yawRadS: turn };
     this.speed += clamp(target - old, -1.6 * dt, 0.95 * dt);
+    if (campPath) {
+      if (this.campPhase === 'braking' && this.speed <= 1e-8) {
+        this.campPhase = 'waiting';
+        this.message = '已停稳，等待观测确认通路';
+        this.campEvent('stop');
+      } else if (this.campScore.events.at(-1)?.type === 'clear' && this.speed > 0) this.campEvent('resume');
+      this.pedestrian = pedestrianAt(this.crossing, this.elapsed, campPath);
+    }
     const heading = this.pose.yaw + (turn * dt) / 2,
       length = this.speed * dt;
     const x = this.pose.x + Math.cos(heading) * length,
       z = this.pose.z + Math.sin(heading) * length;
     const endYaw = wrap(this.pose.yaw + turn * dt);
-    if (!inside(x, z) || atTree(x, z, endYaw)) return this.stopBlocked('车体包络触及边界或树干');
+    if (!inside(x, z)) {
+      if (expedition) return this.stopBlocked('前体位置将越出仿真地图，停止本轮');
+      return this.stopBlocked('车体包络触及边界或树干');
+    }
+    if (atTree(x, z, endYaw)) {
+      if (expedition) {
+        this.expeditionStats.contacts++;
+        return this.stopBlocked('下一步整车包络将接触树干，停止本轮');
+      }
+      return this.stopBlocked('车体包络触及边界或树干');
+    }
     this.pose = { x, z, yaw: endYaw };
+    if (campPath) this.scorePose();
     this.distance += length;
+    if (expedition) this.scoreExpedition(length);
     this.surfaceDistance[surfaces(x, z)] += length;
     this.imu.yawRate = turn + 0.00025 * Math.sin(this.elapsed * 0.8);
     this.imu.acceleration = (this.speed - old) / dt + 0.0007 * Math.sin(this.elapsed * 0.4);
@@ -634,7 +961,7 @@ export class Mission {
     this.estimate.x += this.imuSpeed * dt * Math.cos(estimatedYaw);
     this.estimate.z += this.imuSpeed * dt * Math.sin(estimatedYaw);
     this.estimate.yaw = wrap(this.estimate.yaw + this.imu.yawRate * dt);
-    if (distance(this.trail.at(-1), this.pose) > 0.28) this.recordTrail();
+    if (distance(this.trail.at(-1), this.pose) > (expedition ? 0.8 : 0.28)) this.recordTrail();
     this.scanClock += dt;
     if (this.scanClock >= 0.25) {
       this.scanClock %= 0.25;
@@ -646,6 +973,7 @@ export class Mission {
     this.estimateTrail.push({ ...this.estimate, y: height(this.estimate.x, this.estimate.z) });
   }
   stopBlocked(message) {
+    if (expedition) this.expeditionStats.stopReason = message;
     this.speed = 0;
     this.status = 'blocked';
     this.message = message;

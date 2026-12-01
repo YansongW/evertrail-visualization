@@ -1,0 +1,57 @@
+{
+  "run": "front180-visual-clear-180-102-r01",
+  "artifact": "front180-visual-clear-180-102-r01-ros2-public-v1.tar.gz",
+  "type": "recorded_native_simulation",
+  "public_download_url": null,
+  "result": "failed_before_delivery",
+  "config": "config.json",
+  "topics": "topics.json",
+  "stereo_pair": {
+    "left": {
+      "topic": "/sensors/stereo/left/compressed",
+      "file": "stereo/left.png",
+      "png_sha256": "4744e58617a39100362501ddf82899c0965d7190c941c7d854633de0cfec2c3e",
+      "sim_stamp_ns": 15016667449,
+      "width": 848,
+      "height": 480
+    },
+    "right": {
+      "topic": "/sensors/stereo/right/compressed",
+      "file": "stereo/right.png",
+      "png_sha256": "a1fdc243dd7d407df11dc1d5b37a85e2596a2efb67dbc7fef6cd303485677151",
+      "sim_stamp_ns": 15016667449,
+      "width": 848,
+      "height": 480
+    }
+  },
+  "scenario": "1.80 m flush paved bend, Forest Floor shoulder, clear route; seed 102",
+  "source_mcap_sha256": "51ef5c29536b2726989847eecb40545dbf385c16d646d1339d10e78a07d6648b",
+  "registered_original_archive_sha256": "6808e9899486eacab631d515587f6fd209515c1e736650e080c228a82f073e17",
+  "selected_mcap_sha256": "271f9ebbde2521c238417d96af9e67ee0a2c48f55c274199fc066f4ada7552e0",
+  "message_count": 20367,
+  "topic_count": 14,
+  "native_stereo_pairs": 599,
+  "native_lidar_scans": 599,
+  "imu_messages": 3600,
+  "finite_lidar_points": 3222936,
+  "rear_returns": 0,
+  "applied_setpoint_rows": 7200,
+  "sampled_planar_travel_m": 2.4174948781047076,
+  "ground_truth_3d_path_m": 2.4386192516396603,
+  "remaining_to_goal_m": 4.509218828546271,
+  "delivered": false,
+  "outside_samples": 0,
+  "final_stop_reason": "unobserved_swept_ground",
+  "simulation_duration_s": 59.983336462000004,
+  "control_pose": "ORB-SLAM3 stereo odometry, Nav2",
+  "lidar_geometry": "Single body-centre +0.85 m, front 180-degree published cloud. New forward mount has a separate validation status.",
+  "sources": {
+    "resolved_scene_spec.json": "449a056f9acb3941100d6ba9392b2183cac78ff42e05a758bf494fff1192f0f9",
+    "config/nav2_params.json": "7e0f5fb6e2f7f55555a2a990a4cd069c31b96035c1f2b86d9c39811d568ca429",
+    "analysis/navigation_metrics.json": "9f0bdcf6cd4d5ae75c932dd9e361813b5798f5f3d0411ee62c6666ad257dad5d",
+    "analysis/mission_metrics.json": "a9d603cd90fd412984063f347716f341ffd0b5a210daa66afbb0b678bce9ef3c",
+    "analysis/front180_inputs.json": "0a606534cb273259a35d32877878e346f1fae265298b6d7a25c310dbf8c6a342",
+    "offtrail_decisions.jsonl": "10fafcc64e6bc542f7daf99af84fdc5e601f88ef996484862eb31a30ebadf8c4",
+    "applied_setpoints.csv": "8566b34a2aa1834ee2af9bd8d1c9bc48d3a9956835dfc7f884ad941f01d211f7"
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EverTrail · 正式策略运行与下载</title>
+<link rel="stylesheet" href="./style.css">
+<style>
+main{max-width:1060px}main>section{margin:18px 0;padding:clamp(16px,3vw,30px)}h1{margin:16px 0}p{margin:10px 0;color:#d5dfd5}a{color:var(--lime)}.charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.charts figure{margin:0}.charts img{width:100%;border-radius:5px}.charts figcaption,.digest{color:var(--muted);font-size:12px}.digest,code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:7px 4px;border-bottom:1px solid var(--line)}.download{display:inline-block;background:var(--lime);color:#18211c;border-radius:5px;padding:8px 13px;text-decoration:none;font-weight:650}.download:hover{color:#18211c}.reason{color:#f1c594}.label{color:var(--mint)}@media(max-width:600px){.charts{grid-template-columns:1fr}table{font-size:12px}}
+</style>
+<header><div class="brand">EverTrail</div><nav><a href="./">返回交互地图</a></nav></header>
+<main>
+<h1>正式策略运行与下载</h1>
+<p>这里的编号对应实际启动过的整车仿真。每个包列出这趟实际录下的话题和控制器。交互地图中的“启动浏览器演示”使用独立的简化控制器，逐趟数据保存在地图页的“本机运行包”。</p>
+<section class="panel" aria-labelledby="run-title">
+<span class="label">Isaac Sim · 完整 Ranger · ROS 2</span>
+<h2 id="run-title">1.80 m 无路沿空道 · 首次配送</h2>
+<code>front180-visual-clear-180-102-r01</code>
+<p class="reason"><strong>未送达。</strong>车身实走 2.417 m，终点仍相距约 4.51 m。车辆在缺少足够地面观测时停车。</p>
+<p>本趟以纯双目估计位姿驱动 Nav2，前向雷达观测地形，FAST-LIO 同步记录用于比较。这趟的 180° 雷达光心位于车体中心上方，路肩使用 Forest Floor 材质。项目要求的车头雷达和平齐碎石路肩需按对应新运行核查。</p>
+<div class="charts">
+<figure><img src="./native/stereo/left.png" alt="此趟 rosbag 中的一张左目帧"><figcaption>ROS 原始录包 · 左目帧预览</figcaption></figure>
+<figure><img src="./native/stereo/right.png" alt="同一采集时刻的右目帧"><figcaption>同一采集时刻 · 右目帧预览</figcaption></figure>
+</div>
+<table><thead><tr><th>实录内容</th><th>ROS 话题</th><th>消息数</th></tr></thead><tbody>
+<tr><td>IMU</td><td><code>/sensors/imu/data</code></td><td>3,600</td></tr>
+<tr><td>激光点云</td><td><code>/sensors/lidar/points</code></td><td>599</td></tr>
+<tr><td>双目图像</td><td><code>/sensors/stereo/{left,right}/compressed</code></td><td>各 599</td></tr>
+<tr><td>定位、控制和真值</td><td>双目与 LIO 里程计、导航速度指令及仿真真值</td><td><a href="./native/topics.json">逐话题清单</a></td></tr>
+</tbody></table>
+<p><a class="download" id="downloadNative">读取原生运行包</a>　<a href="./native/run.json">运行清单</a>　<a href="./native/config.json">配置</a>　<a href="./native/events.jsonl">事件日志</a>　<a href="https://github.com/YansongW/evertrail/releases/download/artifacts-stereo-drive-2026-11-29/front180-visual-clear-180-102-r01.tar.gz">项目完整原包（需仓库权限）</a></p>
+<p id="digest" class="digest">加载公开包校验值…</p>
+</section>
+<p><a href="https://github.com/YansongW/evertrail/blob/feature/workstation-visualization/docs/native-run-archives.md">项目历次原包 · 逐趟下载目录（需仓库权限）</a> · <a href="./replay.html#red-path">其他整车实测结果</a></p>
+</main>
+<script type="module">
+const button=document.querySelector('#downloadNative'),note=document.querySelector('#digest');
+try {
+  const r=await fetch('./native/download.json'); if(!r.ok)throw Error('清单不可用');
+  const entry=await r.json();button.href=entry.url;button.textContent='下载 ROS 2 运行包 · '+(entry.bytes/1e6).toFixed(1)+' MB';
+  note.textContent='公开包 SHA-256 · '+entry.sha256;
+} catch {
+  button.removeAttribute('href');button.textContent='公开包清单暂不可用';note.textContent='可从项目完整原包核对该次运行。';
+}
+</script></html>

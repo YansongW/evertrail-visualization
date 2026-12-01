@@ -1,0 +1,84 @@
+{
+  "source": "Recorded scenario and frozen sensor rig for this run",
+  "vehicle": "AgileX full-size Ranger URDF",
+  "seed": 102,
+  "scenario": "road_width_180_curb00",
+  "physics_steps": 3600,
+  "pavement": {
+    "width_m": 1.8,
+    "curb_height_m": 0.0,
+    "length_m": 6.48205080756344,
+    "grade": 0.0,
+    "sections": [
+      [
+        2,
+        0
+      ],
+      [
+        2.0943951024,
+        0.5
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "level_shoulders": true
+  },
+  "shoulder": "Forest Floor",
+  "goal_xy_m": [
+    5.23205080756344,
+    3.5980762113643125
+  ],
+  "command_limits": {
+    "desired_speed_m_s": 0.3,
+    "max_speed_m_s": 0.5,
+    "max_accel_m_s2": 0.2,
+    "max_decel_m_s2": 0.4
+  },
+  "lidar": {
+    "position_xyz_and_quaternion_xyzw_relative_base_link": [
+      0.0,
+      0.0,
+      0.85,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "published_fov_deg": 180,
+    "point_fields": [
+      "intensity",
+      "ring",
+      "time",
+      "timestamp",
+      "x",
+      "y",
+      "z"
+    ],
+    "geometry": "body-centre elevated simulation mount; the revised front mount is a different experiment"
+  },
+  "stereo": {
+    "role": "Native ORB-SLAM3 passive stereo-only body poses supplied to Nav2",
+    "resolution": [
+      848,
+      480
+    ],
+    "image": "8-bit monochrome PNG",
+    "baseline_m": 0.05,
+    "downward_pitch_deg": 65,
+    "rig_center_body_xz_m": [
+      0.65,
+      0.6
+    ],
+    "pose_topic": "/localization/stereo/odom",
+    "planner_inputs": [
+      "/sensors/lidar/points",
+      "/sensors/stereo/left/compressed",
+      "/sensors/stereo/right/compressed"
+    ]
+  },
+  "parallel_estimator": "FAST-LIO2 from the same LiDAR and IMU; comparative odometry only",
+  "ground_truth_usage": "offline evaluation",
+  "registered_control_and_rig_source": "https://github.com/YansongW/evertrail/blob/86658d2b/results/summary/front180_stereo/drive/visual-control/README.md"
+}

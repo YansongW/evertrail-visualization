@@ -1,0 +1,255 @@
+[
+  {
+    "name": "/Odometry",
+    "type": "nav_msgs/msg/Odometry",
+    "count": 595,
+    "cdr_format": "cdr",
+    "log_range_ns": [
+      1795995721725046294,
+      1795995985870003110
+    ],
+    "publish_range_ns": [
+      1795995721724919523,
+      1795995985869965676
+    ],
+    "sequence_time_cdr_sha256": "e1cef25ef7de11bbbba718977e4c58e38c3e92e478e640356ab4da60167da868",
+    "frames": [
+      "body",
+      "camera_init"
+    ]
+  },
+  {
+    "name": "/clock",
+    "type": "rosgraph_msgs/msg/Clock",
+    "count": 3600,
+    "cdr_format": "cdr",
+    "log_range_ns": [
+      1795995715636279113,
+      1795995985968469944
+    ],
+    "publish_range_ns": [
+      1795995715636123099,
+      1795995985968376679
+    ],
+    "sequence_time_cdr_sha256": "d506949ae092fd363133f27b18a5f473d01f4edfe853b2b5095dbf648f53e372",
+    "frames": []
+  },
+  {
+    "name": "/cmd_vel_nav",
+    "type": "geometry_msgs/msg/Twist",
+    "count": 1340,
+    "cdr_format": "cdr",
+    "log_range_ns": [
+      1795995722676117545,
+      1795995789626211852
+    ],
+    "publish_range_ns": [
+      1795995722676042117,
+      1795995789626151576
+    ],
+    "sequence_time_cdr_sha256": "3ea70af5d29a071f3cce9d253a6c9c16b295b9717a868bf6556076ad8d3439fe",
+    "frames": []
+  },
+  {
+    "name": "/cmd_vel_smoothed",
+    "type": "geometry_msgs/msg/Twist",
+    "count": 1425,
+    "cdr_format": "cdr",
+    "log_range_ns": [
+      1795995722679142417,
+      1795995793879156328
+    ],
+    "publish_range_ns": [
+      1795995722679092916,
+      1795995793879091344
+    ],
+    "sequence_time_cdr_sha256": "46c514f573eb11d02d1b4595c1d067806c8568a90105ec128932b986ff88fc00",
+    "frames": []
+  },
+  {
+    "name": "/localization/lio/odom",
+    "type": "nav_msgs/msg/Odometry",
+    "count": 585,
+    "cdr_format": "cdr",
+    "log_range_ns": [
+      1795995726158619685,
+      1795995985870531254
+    ],
+    "publish_range_ns": [
+      1795995726158563675,
+      1795995985870497676
+    ],
+    "sequence_time_cdr_sha256": "15785e60f4846487a487a5040da2109eacbf7ee77f4c18414953e0770dc2cb3b",
+    "frames": [
+      "base_link",
+      "odom"
+    ]
+  },
+  {
+    "name": "/localization/stereo/odom",
+    "type": "nav_msgs/msg/Odometry",
+    "count": 599,
+    "cdr_format": "cdr",
+    "log_range_ns": [
+      1795995717794145015,
+      1795995985640674486
+    ],
+    "publish_range_ns": [
+      1795995717794102233,
+      1795995985640636811
+    ],
+    "sequence_time_cdr_sha256": "9f46d93d39c36cffc2ad53fc993b861541515fc35244dda3c74a5bbd35ecba06",
+    "frames": [
+      "base_link",
+      "odom"
+    ]
+  },
+  {
+    "name": "/safety/stereo_cmd_vel",
+    "type": "geometry_msgs/msg/Twist",
+    "count": 2625,
+    "cdr_format": "cdr",
+    "log_range_ns": [
+      1795995715637850652,
+      1795995985864313183
+    ],
+    "publish_range_ns": [
+      1795995715637743068,
+      1795995985864278392
+    ],
+    "sequence_time_cdr_sha256": "db44a78ee82b7433c0625e3baec087230ded935f6cdb05088388395a9cdf4b4a",
+    "frames": []
+  },
+  {
+    "name": "/sensors/imu/data",
+    "type": "sensor_msgs/msg/Imu",
+    "count": 3600,
+    "cdr_format": "cdr",
+    "log_range_ns": [
+      1795995715637863521,
+      1795995985969543428
+    ],
+    "publish_range_ns": [
+      1795995715637742457,
+      1795995985969500866
+    ],
+    "sequence_time_cdr_sha256": "a7dcb1d30501c97342ab96bdf54c70613a67352e37b2045bd0c310e0ef6b1df0",
+    "frames": [
+      "imu_frame"
+    ]
+  },
+  {
+    "name": "/sensors/lidar/points",
+    "type": "sensor_msgs/msg/PointCloud2",
+    "count": 599,
+    "cdr_format": "cdr",
+    "log_range_ns": [
+      1795995718238669182,
+      1795995985770235793
+    ],
+    "publish_range_ns": [
+      1795995718238234680,
+      1795995985770123120
+    ],
+    "sequence_time_cdr_sha256": "394d953a3cb574179ffc1a662fa66ab36bad025447f7bc406610a56590bf79b8",
+    "frames": [
+      "lidar_frame"
+    ]
+  },
+  {
+    "name": "/sensors/stereo/left/compressed",
+    "type": "sensor_msgs/msg/CompressedImage",
+    "count": 599,
+    "cdr_format": "cdr",
+    "log_range_ns": [
+      1795995717345868314,
+      1795995985571871013
+    ],
+    "publish_range_ns": [
+      1795995717345262376,
+      1795995985571731481
+    ],
+    "sequence_time_cdr_sha256": "6002d10ce27316aa30e4587a9d3694e7a0265a6378d58933eb0e60cd85a5cc8d",
+    "frames": [
+      "front_stereo_left_optical"
+    ]
+  },
+  {
+    "name": "/sensors/stereo/right/compressed",
+    "type": "sensor_msgs/msg/CompressedImage",
+    "count": 599,
+    "cdr_format": "cdr",
+    "log_range_ns": [
+      1795995717357469261,
+      1795995985585111871
+    ],
+    "publish_range_ns": [
+      1795995717357255104,
+      1795995985585016974
+    ],
+    "sequence_time_cdr_sha256": "c1896872439164337cef080b449b646e78a9b0f1174e76217e9b446fcc78f6de",
+    "frames": [
+      "front_stereo_right_optical"
+    ]
+  },
+  {
+    "name": "/simulation/ground_truth",
+    "type": "nav_msgs/msg/Odometry",
+    "count": 3600,
+    "cdr_format": "cdr",
+    "log_range_ns": [
+      1795995715638206892,
+      1795995985969753131
+    ],
+    "publish_range_ns": [
+      1795995715638117464,
+      1795995985969725862
+    ],
+    "sequence_time_cdr_sha256": "198926d923d000fa88d32d8f60b13bb823658757569141461a12e9c34b4dd148",
+    "frames": [
+      "base_link",
+      "map"
+    ]
+  },
+  {
+    "name": "/tf",
+    "type": "tf2_msgs/msg/TFMessage",
+    "count": 599,
+    "cdr_format": "cdr",
+    "log_range_ns": [
+      1795995717794029970,
+      1795995985640537648
+    ],
+    "publish_range_ns": [
+      1795995717793925881,
+      1795995985640430593
+    ],
+    "sequence_time_cdr_sha256": "db4b2af0ee4b9b1d46c96c0f62bf3f901e279e55b9e2a934e08514df925899ac",
+    "frames": [
+      "base_link",
+      "odom"
+    ]
+  },
+  {
+    "name": "/tf_static",
+    "type": "tf2_msgs/msg/TFMessage",
+    "count": 2,
+    "cdr_format": "cdr",
+    "log_range_ns": [
+      1795995699577341752,
+      1795995713888941486
+    ],
+    "publish_range_ns": [
+      1795995699462191341,
+      1795995712581532145
+    ],
+    "sequence_time_cdr_sha256": "5a1105248adea8829f050022f4aff28ef411fa0c916968b3aff1ba71b51e3d7c",
+    "frames": [
+      "base_link",
+      "imu_frame",
+      "lidar_frame",
+      "map",
+      "odom"
+    ]
+  }
+]

@@ -8,7 +8,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316241c'/%3E%3Cpath d='m4 24 9-17 6 11 3-6 6 12' fill='none' stroke='%23d0ee89' stroke-width='3'/%3E%3C/svg%3E"
     />
-    <title>EverTrail · 月岳山森林工作台</title>
+    <title>EverTrail · 月岳山长线配送</title>
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./atlas-controls.css" />
   </head>
@@ -27,7 +27,7 @@
       </div>
       <div class="product">森林仿真工作台</div>
       <nav>
-        <a href="./replay.html">历史原生录像</a><button id="sources">数据来源</button>
+        <a id="nativeRuns" href="./runs.html">正式策略记录</a><button id="runLog">本机运行包</button><a href="./replay.html">历史原生录像</a><button id="sources">数据来源</button>
         
       </nav>
     </header>
@@ -35,15 +35,20 @@
       <div class="heading">
         <div>
           <p class="eyebrow">WORAKSAN &nbsp;/&nbsp; FOREST SIMULATOR</p>
-          <h1>月岳山森林</h1>
+          <h1>月岳山 · 长线配送</h1>
           <p id="demWindow" hidden></p>
         </div>
         <div class="scene-choice">
           <button id="seedEditor" type="button">种子地图</button>
-          <div class="mode"><i></i> 浏览器运动学模型 · 车头单雷达 · 前向 180°</div>
+          <div class="mode"><i></i> 浏览器简化控制器 · 车头单雷达 · 前向 180°</div>
+          <label id="widthControl" hidden>仿真路宽 <select id="roadWidth" aria-label="选择铺装路宽并重新开始">
+            <option value="1.8">1.80 m</option><option value="2">2.00 m</option>
+          </select></label>
           <label
             >地形
             <select id="terrain" aria-label="选择地形并开始新的会话">
+              <option value="expedition">长里程 · 种子地图</option>
+              <option value="campsite">营地让行专项 · 64 m</option>
               <option value="synthetic">合成谷地</option>
               <option value="seeded">种子森林</option>
               <option value="woraksan">月岳山 DEM 分块</option>
@@ -72,7 +77,7 @@
                   <option value="follow">跟随</option>
                   <option value="vehicle">车载</option>
                   <option value="overview">高空</option></select
-                ><label class="cloud"><input type="checkbox" id="cloud" />点云</label>
+                ><label id="timeControl" hidden>仿真倍速 <select id="timeScale" aria-label="仿真目标倍速"><option value="1">1×</option><option value="4">4×</option><option value="16">16×</option></select></label><label class="cloud"><input type="checkbox" id="cloud" />点云</label>
               </div>
               <div class="viewport-note" id="viewportNote">拖动旋转 · 滚轮缩放</div>
               <div class="fps" id="fps">— FPS</div>
@@ -96,6 +101,26 @@
               <p><strong id="elapsed">00:00</strong></p>
             </div>
           </div>
+          <section id="expeditionInfo" class="panel observe" hidden>
+            <div class="section-title"><h2>长线行程</h2><span class="unit">当前路段 · <strong id="stageInfo"></strong></span></div>
+            <dl class="trip-stats">
+              <div><dt>全线参考长</dt><dd id="routeTotal">—</dd></div><div><dt>本趟沿线参考长</dt><dd id="plannedLength">—</dd></div>
+              <div><dt>A/B 直线</dt><dd id="directLength">—</dd></div><div><dt>本趟实际行驶</dt><dd id="tripDriven">0.0 m</dd></div>
+              <div><dt>沿线进度</dt><dd id="tripProgress">0.0 m</dd></div>
+            </dl>
+            <div class="stage-controls"><label for="stageStart">沿线分段</label><select id="stageStart"></select>
+              <button id="startStage">从此段另起一趟</button><button id="fullTrip">恢复全程 A/B</button></div>
+          </section>
+          <section id="campMetrics" class="panel observe" hidden>
+            <div class="section-title"><h2>步道配送记录</h2><span class="unit">浏览器模型 · 本轮</span></div>
+            <dl class="camp-score">
+              <div><dt>车体包络至路边最小净距</dt><dd id="campClearance">—</dd></div>
+              <div><dt>越界次数</dt><dd id="campBoundary">0</dd></div>
+              <div><dt>与行人接触次数</dt><dd id="campContacts">0</dd></div>
+              <div><dt>与行人最小净距</dt><dd id="campPersonGap">—</dd></div>
+            </dl>
+            <ol id="campEvents" aria-label="本轮事件与仿真时间"></ol>
+          </section>
         </section>
         <aside>
           <section class="panel mission">
@@ -135,9 +160,14 @@
               </button>
             </div>
             <div class="actions">
-              <button id="run" class="primary">▶ &nbsp;启动任务</button
+              <button id="run" class="primary">▶ &nbsp;启动浏览器演示</button
               ><button id="reset">↻ &nbsp;重置</button>
             </div>
+            <div id="campInteraction" hidden>
+              <button type="button" id="crossing">让行人横穿</button>
+              <span id="campPhase" role="status"></span>
+            </div>
+            <div id="recordingState" role="status">本趟将保存在此浏览器</div>
             <div id="message" aria-live="polite">可在场景全貌中点击选点。</div>
           </section>
           <section class="panel observe">
@@ -153,10 +183,11 @@
             <div class="legend">
               <span class="mint">当前回波</span><span class="amber">行驶轨迹</span
               ><span class="blue">估计轨迹</span><span class="plan">局部规划</span>
+              <span hidden class="pavement">已见铺装</span><span hidden class="observed-person">前方所见行人</span>
             </div>
             <dl>
               <div>
-                <dt>林道 / 林缘 / 林下</dt>
+                <dt id="surfaceLabels">林道 / 林缘 / 林下</dt>
                 <dd id="terrainSplit">—</dd>
               </div>
               <div>
@@ -227,6 +258,14 @@
         </div>
       </form>
     </dialog>
+    <dialog id="runModal" aria-labelledby="runsTitle">
+      <button class="close" aria-label="关闭">×</button>
+      <h2 id="runsTitle">本机浏览器运行包</h2>
+      <p>每次启动新任务都会生成独立记录，暂停后继续沿用同一编号。下载包含模型代码版本、起终点、模拟 IMU、前向扫描、估计与真值轨迹、控制命令和事件日志。记录保存在当前浏览器。清除网站数据会删除本地记录。</p>
+      <p>本模型不产生双目图像和 ROS 消息。正式策略的原生传感数据见<a href="./runs.html">整车试验与 rosbag 下载</a>。</p>
+      <button id="refreshRuns" type="button">刷新记录</button>
+      <ol id="browserRunList"></ol>
+    </dialog>
     <dialog id="sourceModal">
       <button class="close" aria-label="关闭">×</button>
       <p class="eyebrow">DATA SOURCES</p>
@@ -237,7 +276,7 @@
       </p>
       
       <h3>本页实际运行的算法</h3>
-      <p>仿真从已知起点和朝向开始。模型生成带地面与树干类别的理想回波，通过惯性积分和回波匹配估计位置，在观测栅格上搜索下一段路。场景碰撞检查可终止运动。车体按空载转向包络做碰撞检查。中文指令按规则识别地标和相对位移。实时 ROS 控制位于工作站。双目图像、FAST-LIO2、Nav2 及行人让行恢复属于原生整车实验范围。</p>
+      <p>仿真从已知起点和朝向开始。车辆以模拟惯性与理想前向回波估计位置。当前地形的观测方法和控制规则见下文。中文指令按规则识别地标和相对位移。实时 ROS 控制位于工作站。真实双目感知、FAST-LIO2、Nav2 及整车配送由独立试验验证。</p>
       <p id="sensorMethod">
         车头单台前向雷达每秒更新 4 次，在 −90° 至 +90° 之间采样 121 个方位角，量程 24 m。车尾位于扫描盲区。车头标记示意单前向雷达。外形和安装外参待实车测量，距离参数为仿真设计值。IMU 积分与树干回波匹配用于估计平面位姿。导航在
         1 m 已观测栅格上规划。车体采用 AgileX 官方 Ranger 网格，碰撞使用 1.304 × 0.876 m

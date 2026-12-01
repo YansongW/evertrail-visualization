@@ -1,5 +1,6 @@
 import * as THREE from './assets/three.module.min.js';
 import {seededEnvironment} from './seeded-render.js';
+import {campsiteEnvironment,backgroundHeight} from './campsite-render.js';
 import {addRegionalTerrain} from './regional-terrain.js';
 
 export const asset = name => new URL('./assets/' + name, import.meta.url).href;
@@ -39,7 +40,7 @@ function sky(scene, radius, climate) {
     }`
   });
   const dome = new THREE.Mesh(new THREE.SphereGeometry(radius,48,24),material);
-  dome.renderOrder=-100; dome.frustumCulled=false; scene.add(dome);
+  dome.renderOrder=-100; dome.frustumCulled=false; scene.add(dome);return dome;
 }
 
 // Horizon ranges are scenery beyond the navigable terrain.
@@ -128,21 +129,35 @@ function addPlantBatches(scene,world) {
     const id=(t.kind==='pine'?0:2)+(t.seed<.5?0:1);
     batches[id].push([t.x,world.height(t.x,t.z)-.03,t.z,t.h,t.seed]);
   }
+  const camp=world.campPath;
   let seed=10642;
   const random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
-  for(let i=0;i<23000;i++){
+  if(camp){
+    // Background trees are outside the simulation map. Near-field trees always come from world.trees.
+    for(let i=0;i<760;i++){
+      const x=(random()-.5)*145,z=(random()-.5)*145;
+      if(Math.max(Math.abs(x),Math.abs(z))<world.width/2+1)continue;
+      const id=random()<.82?2+(random()>.5?1:0):(random()>.5?1:0);
+      batches[id].push([x,backgroundHeight(x,z,world.width)-.13,z,7+random()*13,random()]);
+    }
+  }
+  const skipPad=(x,z)=>camp && camp.pads.some(p=>{
+    const dx=x-p.x,dz=z-p.z,c=Math.cos(p.yaw),s=Math.sin(p.yaw);
+    return Math.abs(dx*c+dz*s)<p.lengthM/2+.1 && Math.abs(-dx*s+dz*c)<p.widthM/2+.12;
+  });
+  for(let i=0;i<(camp?380:23000);i++){
     const x=(random()-.5)*world.width,z=(random()-.5)*world.depth;
-    const rd=world.roadDistance(x,z);if(rd<3.4 || (rd>8 && random()>.7))continue;
+    const rd=world.roadDistance(x,z);if(skipPad(x,z)||rd<3.4 || (rd>8 && random()>.7))continue;
     const shrub=random()<.22, h=shrub?.62+1.25*random():.19+.49*random();
     batches[shrub?5:4].push([x,world.height(x,z)-.025,z,h,random()]);
   }
   // Meadow and roadside tufts occupy the road verge and sparse forest floor.
-  for(let i=0;i<38000;i++){
+  for(let i=0;i<(camp?550:38000);i++){
     const x=(random()-.5)*world.width;
     const side=random()>.5 ? 1 : -1;
-    const z=i<20000 ? world.roadZ(x)+side*(3.3+10*random()) : (random()-.5)*world.depth;
+    const z=i<(camp?200:20000) ? world.roadZ(x)+side*(3.3+10*random()) : (random()-.5)*world.depth;
     const rd=world.roadDistance(x,z);
-    if(rd<3.28 || (rd>5.5 && random()>.6))continue;
+    if(skipPad(x,z)||rd<3.28 || (rd>5.5 && random()>.6))continue;
     const height=.12+.34*random();
     batches[6].push([x,world.height(x,z)-.018,z,height,random()]);
   }
@@ -156,7 +171,7 @@ function addPlantBatches(scene,world) {
     g.setAttribute('offset',new THREE.InstancedBufferAttribute(new Float32Array(offsets),3));
     g.setAttribute('sizeSeed',new THREE.InstancedBufferAttribute(new Float32Array(sizes),3));
     const mat=new THREE.ShaderMaterial({
-      uniforms:{treeMap:{value:loadTexture(plants[id][0])},time, small:{value:id>=4?1:0}},
+      uniforms:{autumn:{value:camp && id>=2 && id<=3 ? 1 : 0},treeMap:{value:loadTexture(plants[id][0])},time, small:{value:id>=4?1:0}},
       side:THREE.DoubleSide,
       vertexShader:`attribute vec3 offset,sizeSeed;uniform float time,small;
       varying vec2 tex; varying float tint,dist; void main(){
@@ -172,10 +187,12 @@ function addPlantBatches(scene,world) {
         if(small>.5 && dist>90.)clip=vec4(2.,2.,2.,1.);
         gl_Position=clip;
       }`,
-      fragmentShader:`uniform sampler2D treeMap; varying vec2 tex; varying float tint,dist;
+      fragmentShader:`uniform sampler2D treeMap; uniform float autumn; varying vec2 tex; varying float tint,dist;
       void main(){
         vec4 c=texture2D(treeMap,tex); if(c.a<.33)discard;
         c.rgb*=mix(vec3(.72,.80,.71),vec3(1.08,1.035,.93),tint);
+        float lit=smoothstep(.1,.34,c.g*1.4-c.r*.41-c.b*.28);
+        c.rgb=mix(c.rgb,c.rgb*mix(vec3(.95,1.01,.88),vec3(1.43,.92,.57),smoothstep(.42,.93,tint)),autumn*lit);
         c.rgb=mix(c.rgb,vec3(.67,.74,.69),1.-exp(-dist*.0033));gl_FragColor=vec4(c.rgb,1.);
       }`
     }); const mesh=new THREE.Mesh(g,mat);mesh.frustumCulled=false;scene.add(mesh);
@@ -184,6 +201,7 @@ function addPlantBatches(scene,world) {
 }
 
 export function makeEnvironment(scene,world){
+  if(world.campPath)return campsiteEnvironment(scene,world,{sky,mountainRanges,addPlantBatches,loadTexture});
   if(world.seedMap)return seededEnvironment(scene,world,{sky,plants,loadTexture});
   const geographic = world.terrain.id === 'woraksan';
   sky(scene, geographic ? 7100 : 2900);

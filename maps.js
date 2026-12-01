@@ -1,3 +1,4 @@
+import {paintExpeditionRoute} from './expedition-render.js';
 import { paintSeedTerrain } from './seed-editor.js';
 // Local display coordinates: east is +x, north is -z. The atlas alone reads world geometry.
 function surface(canvas) {
@@ -71,6 +72,46 @@ function tag(ctx, x, z, text, color = '#dae7d3') {
   ctx.fillRect(x, z - 15, width, 20);
   ctx.fillStyle = color;
   ctx.fillText(text, x + 5, z);
+}
+// Overview only. Pad furniture and the full route are visible to the operator.
+function campsiteAtlas(c, world, px, pz, s) {
+  const camp=world.campPath;
+  c.save();
+  c.beginPath();c.rect(px(-32),pz(-32),world.width*s,world.depth*s);c.clip();
+  c.fillStyle='#869075';c.fillRect(px(-32),pz(-32),world.width*s,world.depth*s);
+  c.fillStyle='#788469';
+  const mottled=(x,z)=>Math.sin(x*11.7+z*.93)*Math.cos(z*9.57+x*.63);
+  for(let j=-32;j<32;j+=1.2)for(let i=-32;i<32;i+=1.2){
+    if(mottled(i,j)>.13)c.fillRect(px(i),pz(j),s*.7,s*.6);
+  }
+  for(const tree of world.trees){
+    const r=Math.max(.78,tree.h*.17)*s;c.beginPath();c.arc(px(tree.x),pz(tree.z),r,0,2*Math.PI);
+    c.fillStyle=tree.kind==='pine'?'#4f6251':'#626e52';c.fill();
+    c.strokeStyle='#485b4a';c.lineWidth=.65;c.stroke();
+  }
+  const drawStrip=(width,color)=>{
+    c.beginPath();
+    for(const sign of [1,-1])for(let i=0;i<=256;i++){
+      const x=sign*(i/4-32),p=camp.pointAt(x,sign*width/2);
+      if(sign===1 && i===0)c.moveTo(px(p.x),pz(p.z)); else c.lineTo(px(p.x),pz(p.z));
+    }
+    c.closePath();c.fillStyle=color;c.fill();
+  };
+  drawStrip(camp.widthM+2*camp.shoulderM,'#868c90');
+  drawStrip(camp.widthM,'#985f59');
+  for(const [i,p] of camp.pads.entries()){
+    c.save();c.translate(px(p.x),pz(p.z));c.rotate(p.yaw);c.scale(s,s);
+    c.fillStyle='#bdaf8e';c.strokeStyle='#8c7a61';c.lineWidth=.10;
+    c.fillRect(-p.lengthM/2,-p.widthM/2,p.lengthM,p.widthM);
+    c.strokeRect(-p.lengthM/2,-p.widthM/2,p.lengthM,p.widthM);
+    if(i===0||i===2||i===4){
+      c.translate(-p.lengthM*.15,0);c.rotate(i===2?-.49:.62);c.fillStyle=i===2?'#897460':'#536158';
+      c.beginPath();c.roundRect(-1.49,-1.05,2.98,2.1,.53);c.fill();
+      c.strokeStyle='#c6c18c';c.beginPath();c.moveTo(-.87,-.88);c.lineTo(-.78,.88);c.moveTo(.77,-.9);c.lineTo(.92,.9);c.stroke();
+    }else if(i===1){c.fillStyle='#766752';c.fillRect(-.86,-.34,1.72,.68);c.fillRect(-.8,-.69,1.60,.15);c.fillRect(-.8,.55,1.60,.15);}
+    c.restore();
+  }
+  c.restore();
 }
 export class Atlas {
   constructor(canvas, world) {
@@ -242,7 +283,7 @@ export class Atlas {
   draw(m) {
     const sf = surface(this.canvas);
     if (!sf) return;
-    if (!this.full) this.bake();
+    if (!this.full && !this.world.campPath) this.bake();
     const { ctx: c, width, height } = sf,
       w = this.world;
     const { s } = this.geometry();
@@ -257,12 +298,14 @@ export class Atlas {
     };
     c.fillStyle = '#142119';
     c.fillRect(0, 0, width, height);
-    if (this.zoom > 2.25) this.drawDetail(c, s, px, pz, bounds);
+    if(w.campPath)campsiteAtlas(c,w,px,pz,s);
+    else if (this.zoom > 2.25) this.drawDetail(c, s, px, pz, bounds);
     else c.drawImage(this.full, px(-w.width / 2), pz(-w.depth / 2), w.width * s, w.depth * s);
+    if(w.expedition)paintExpeditionRoute(c,w.expedition,px,pz,s,bounds);
     c.lineWidth = 1;
     c.strokeStyle = '#bdcdae30';
     c.beginPath();
-    const overviewGrid = w.width >= 8000 ? 1000 : w.width >= 3000 ? 500 : w.width >= 1000 ? 200 : 50;
+    const overviewGrid = w.width >= 8000 ? 1000 : w.width >= 3000 ? 500 : w.width >= 1000 ? 200 : w.campPath ? 10 : 50;
     const grid =
       this.zoom === 1
         ? overviewGrid
@@ -303,6 +346,10 @@ export class Atlas {
       c.font = 'bold 12px monospace';
       c.fillText(symbol, px(p.x) - 3.6, pz(p.z) + 4);
     }
+    if(m.pedestrian?.visible){
+      c.fillStyle='#e4ae83';c.strokeStyle='#532d24';c.lineWidth=1.4;
+      c.beginPath();c.arc(px(m.pedestrian.x),pz(m.pedestrian.z),Math.max(3,.23*s),0,2*Math.PI);c.fill();c.stroke();
+    }
     vehicle(c, px(m.pose.x), pz(m.pose.z), m.pose.yaw, 'white', s);
     tag(
       c,
@@ -331,7 +378,7 @@ export class ObservedMap {
     if (!sf) return;
     const { ctx: c, width, height } = sf;
     const e = m.estimate,
-      span = 64,
+      span = this.world.campPath ? 20 : 64,
       s = Math.min(width, height) / span;
     const px = (x) => width / 2 + (x - e.x) * s,
       pz = (z) => height / 2 + (z - e.z) * s;
@@ -377,15 +424,31 @@ export class ObservedMap {
         }
       }
     }
+    if(this.world.campPath){
+      const cellsPerMetre=5, stride=this.world.width*cellsPerMetre;
+      c.fillStyle='#b77970';
+      for(const key of m.pavementMap){
+        const x=(key%stride)/cellsPerMetre-half, z=Math.floor(key/stride)/cellsPerMetre-half;
+        if(x>=lowX-.2 && x<=highX && z>=lowZ-.2 && z<=highZ)c.fillRect(px(x),pz(z),s/cellsPerMetre+.1,s/cellsPerMetre+.1);
+      }
+    }else path(c, m.trail, px, pz, '#efb170', 3);
     path(c, [e, ...m.plan], px, pz, '#d5ee9d', 1.5, [4, 3]);
-    path(c, m.trail, px, pz, '#efb170', 3);
     path(c, m.estimateTrail, px, pz, '#8dc8fc', 1.3, [3, 3]);
     c.fillStyle = '#a2f5ca';
     for (const p of m.scan) c.fillRect(px(p.x) - 1, pz(p.z) - 1, 2, 2);
+    const observation=m.roadObservation;
+    if(this.world.campPath && observation?.actor){
+      const pose=observation.estimate ?? e, {u,v}=observation.actor;
+      const co=Math.cos(pose.yaw),si=Math.sin(pose.yaw);
+      const x=px(pose.x+u*co-v*si),z=pz(pose.z+u*si+v*co);
+      c.beginPath();c.arc(x,z,Math.max(3.7,.23*s),0,Math.PI*2);
+      c.fillStyle='#ffd69c';c.fill();c.lineWidth=1.4;c.strokeStyle='#623928';c.stroke();
+    }
     vehicle(c, px(e.x), pz(e.z), e.yaw, '#dfefa9', s);
     const scale = document.getElementById('mapscale');
-    scale.style.width = s * 10 + 'px';
-    scale.textContent = '10 m';
+    const scaleM=this.world.campPath?5:10;
+    scale.style.width = s * scaleM + 'px';
+    scale.textContent = scaleM+' m';
   }
 }
 

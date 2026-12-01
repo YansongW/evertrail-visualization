@@ -1,0 +1,4 @@
+{"event":"mission_started","sim_s":0.250000013,"goal_xy":[5.23205080756344,3.5980762113643125]}
+{"event":"safe_stop","sim_s":0.250000013,"reason":"missing_fresh_localized_measurements","pose_xy":null}
+{"event":"safe_stop","sim_s":15.28333413,"reason":"unobserved_swept_ground","pose_xy":[2.3463316211396403,0.08763914221951774]}
+{"event":"failed","sim_s":24.283334599,"reason":"unobserved_swept_ground","continuous_stop_s":9.100000473999998,"terminal":true,"pose_xy":[2.3967732756399713,0.09098722429928438]}

@@ -836,3 +836,38 @@ dialog a {
     justify-self: center;
   }
 }
+
+#campInteraction { display:flex; align-items:center; gap:12px; margin-top:10px; }
+#crossing { padding:5px 12px; }
+#campPhase { color:var(--mint); font-size:13px; }
+#campPhase[data-phase="braking"], #campPhase[data-phase="waiting"] { color:var(--amber); }
+.camp-score { display:flex; flex-wrap:wrap; gap:8px 25px; }
+.camp-score div { gap:10px; }
+#campEvents { display:flex; flex-wrap:wrap; list-style:none; gap:4px 14px; margin:8px 0 0; padding:0; color:var(--mint); font-size:12px; font-variant-numeric:tabular-nums; }
+#campEvents:empty { display:none; }
+.legend .pavement::before { background:#b77970; }
+.legend .observed-person::before { background:#ffd69c; }
+
+@media (max-width: 620px) {
+  .left > .scene,
+  .left > #campMetrics {
+    flex: 0 0 auto;
+  }
+  .left > .scene .bar {
+    flex-shrink: 0;
+  }
+}
+
+.trip-stats { display:flex; flex-wrap:wrap; gap:8px 22px; }
+.trip-stats div { flex-direction:column; gap:2px; }
+.trip-stats dd { font-size:1.05rem; color:var(--text); }
+.stage-controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:14px; }
+.stage-controls label, #timeControl { color:var(--muted); font-size:12px; }
+.stage-controls button { padding:5px 9px; }
+@media(max-width:620px){ .left > #expeditionInfo { flex: 0 0 auto; } .viewbar { flex-wrap:wrap; max-width:calc(100% - 24px); } }
+
+#recordingState { font-size:11px; color:var(--muted); margin-top:7px; }
+#browserRunList { padding:0; list-style:none; }
+#browserRunList li { display:flex; align-items:center; gap:12px; justify-content:space-between; padding:9px 0; border-top:1px solid var(--line); }
+#browserRunList button { white-space:nowrap; }
+@media(max-width:620px){ header { height:auto; min-height:54px; } nav { flex-wrap:wrap; justify-content:flex-end; gap:0; } }

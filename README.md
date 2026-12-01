@@ -1,7 +1,13 @@
-# EverTrail interactive navigation
+# EverTrail · Long-range forest simulator
 
-[Open the public browser simulator](https://yansongw.github.io/evertrail-visualization/) · [Play the recorded Isaac Sim run](https://yansongw.github.io/evertrail-visualization/replay.html)
+[![Open the interactive forest expedition. Preview recorded in the browser.](forest-expedition-preview.gif)](https://yansongw.github.io/evertrail-visualization/)
 
-Choose A and B on the map or enter a Chinese landmark or displacement command, then start the run. The browser computes each motion and builds an observed grid from one idealized front-mounted 180° LiDAR. Its front-panel marker and mounting coordinates are illustrative pending a vehicle survey. The rear half-plane is unobserved by each scan. The map shows the simulated trajectory and its pose estimate. The model starts from a known pose, uses a simplified footprint and can stop on an obstacle. The separate 40-second Isaac recording used the earlier roof-mounted omnidirectional configuration. Its local-goal result applies to that historical setup.
+**[Drive the long route](https://yansongw.github.io/evertrail-visualization/)** · [Generate another map](https://yansongw.github.io/evertrail-visualization/?terrain=expedition&generator=1) · [Original seeded forest](https://yansongw.github.io/evertrail-visualization/?terrain=seeded&seed=林区-001&size=giant) · [Curb-free pedestrian crossing](https://yansongw.github.io/evertrail-visualization/?terrain=campsite) · [Surveyed elevation tiles](https://yansongw.github.io/evertrail-visualization/?terrain=woraksan)
 
-EverTrail’s vehicle milestone is curb-free campsite delivery using one forward LiDAR, an IMU and front stereo. The whole Ranger must stay on the designated paved path, stop for a pedestrian and autonomously resume the same goal after confirming clearance. This browser model illustrates local planning. Validation of stereo perception, vehicle braking, pedestrian clearance and delivery requires full-vehicle trials.
+The default map spans 8.192 × 8.192 km. Press **启动浏览器演示** to set off. Switch between the vehicle view, the full operator map and the map observed by the vehicle. Route length and actual distance driven are shown separately. Starting in another section starts a new trip at zero. Change the seed or choose a map edge of 1.024, 3.072 or 8.192 km to generate another landscape.
+
+The campsite pavement, flush gravel shoulders and camping furniture take their visual cues from field footage. The long routes, gradients and station coordinates are generated. The separate 64 × 64 m campsite scenario lets you introduce a crossing pedestrian, watch the model brake and observe the same delivery restart. Its two road widths come from simulation experiments.
+
+The browser uses one idealized front-mounted 180° LiDAR model, a known starting pose and simplified vehicle dynamics. End-to-end field delivery on the designated curb-free path with front stereo, a LiDAR and an IMU requires independent verification. The [separate 40-second Isaac recording](https://yansongw.github.io/evertrail-visualization/replay.html) documents an earlier local goal with the former roof-mounted scanner. The runtime file hashes and recording frame index are in [release.json](release.json).
+
+[Download a recorded full-vehicle ROS 2 run with IMU, point clouds and paired stereo frames](https://yansongw.github.io/evertrail-visualization/runs.html). Each browser run can be downloaded via **本机运行包** in the browser that ran it.
