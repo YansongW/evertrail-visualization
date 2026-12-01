@@ -1,0 +1,603 @@
+{
+  "source_semantics": "Motion overrides from config/nav2_params.json. Controller, planner, goal/progress checkers and velocity smoother are the recorded ros__parameters from config/nav2_params.yaml.",
+  "motion": {
+    "desired_speed_m_s": 0.3,
+    "max_speed_m_s": 0.5,
+    "min_approach_speed_m_s": 0.1,
+    "approach_velocity_scaling_dist_m": 0.6,
+    "max_accel_m_s2": 0.2,
+    "max_decel_m_s2": 0.4,
+    "min_lookahead_dist_m": 0.3,
+    "cost_regulated_scaling": true,
+    "rotate_to_heading": false
+  },
+  "nav2": {
+    "controller_server": {
+      "controller_frequency": 20.0,
+      "costmap_update_timeout": 0.3,
+      "min_x_velocity_threshold": 0.001,
+      "min_y_velocity_threshold": 0.5,
+      "min_theta_velocity_threshold": 0.001,
+      "failure_tolerance": 0.3,
+      "odom_topic": "/localization/stereo/odom",
+      "progress_checker_plugins": [
+        "progress_checker"
+      ],
+      "goal_checker_plugins": [
+        "general_goal_checker",
+        "delivery_goal_checker"
+      ],
+      "controller_plugins": [
+        "FollowPath"
+      ],
+      "progress_checker": {
+        "plugin": "nav2_controller::SimpleProgressChecker",
+        "required_movement_radius": 0.1,
+        "movement_time_allowance": 10.0
+      },
+      "general_goal_checker": {
+        "stateful": true,
+        "plugin": "nav2_controller::SimpleGoalChecker",
+        "xy_goal_tolerance": 0.1,
+        "yaw_goal_tolerance": 3.141592653589793
+      },
+      "FollowPath": {
+        "plugin": "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController",
+        "desired_linear_vel": 0.3,
+        "lookahead_dist": 0.6,
+        "min_lookahead_dist": 0.3,
+        "max_lookahead_dist": 0.9,
+        "lookahead_time": 1.5,
+        "use_velocity_scaled_lookahead_dist": true,
+        "use_collision_detection": true,
+        "use_regulated_linear_velocity_scaling": true,
+        "use_cost_regulated_linear_velocity_scaling": true,
+        "use_rotate_to_heading": false,
+        "allow_reversing": false,
+        "rotate_to_heading_min_angle": 0.785,
+        "max_angular_accel": 3.2,
+        "min_approach_linear_velocity": 0.1,
+        "approach_velocity_scaling_dist": 0.6,
+        "cost_scaling_dist": 0.8,
+        "inflation_cost_scaling_factor": 3.0
+      },
+      "delivery_goal_checker": {
+        "stateful": true,
+        "plugin": "nav2_controller::SimpleGoalChecker",
+        "xy_goal_tolerance": 0.05,
+        "yaw_goal_tolerance": 3.141592653589793
+      }
+    },
+    "planner_server": {
+      "expected_planner_frequency": 1.0,
+      "costmap_update_timeout": 1.0,
+      "planner_plugins": [
+        "GridBased"
+      ],
+      "GridBased": {
+        "plugin": "nav2_navfn_planner::NavfnPlanner",
+        "use_astar": true,
+        "allow_unknown": false,
+        "tolerance": 0.1
+      }
+    },
+    "velocity_smoother": {
+      "smoothing_frequency": 20.0,
+      "stamp_smoothed_velocity_with_smoothing_time": false,
+      "scale_velocities": false,
+      "feedback": "OPEN_LOOP",
+      "max_velocity": [
+        0.5,
+        0.0,
+        1.0
+      ],
+      "min_velocity": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "max_accel": [
+        0.2,
+        0.0,
+        1.0
+      ],
+      "max_decel": [
+        -0.4,
+        0.0,
+        -1.5
+      ],
+      "odom_topic": "/localization/stereo/odom",
+      "odom_duration": 0.1,
+      "deadband_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity_timeout": 1.0
+    }
+  },
+  "frozen_launch_values": {
+    "confirm_arrival": 0,
+    "NEAR_GROUND_LIDAR": 0,
+    "DEPARTURE_SUPPORT": 0,
+    "FORWARD_SWEEP_GUARD": 0,
+    "LIVE_TERRAIN_OBSTRUCTION_PASSAGE": 0,
+    "LIVE_TERRAIN_FRONTIER_RECOVERY": 0,
+    "LIVE_TERRAIN_TURN_EXIT": 0,
+    "EVERTRAIL_STEREO_OBSERVED_ROUTE": 0,
+    "LIVE_TERRAIN_ROUTE": 0,
+    "LIVE_TERRAIN_GOAL": 1,
+    "LIVE_TERRAIN_PRIMARY_ONLY": 1,
+    "LIVE_FRONT_STEREO": 1,
+    "LIVE_TERRAIN_DELIVERY_RADIUS_M": 0.05,
+    "controller_xy_goal_tolerance": 0.1,
+    "goal_tolerance_xy": 0.25,
+    "nav_mode": "online_goal",
+    "control_pose": "stereo",
+    "STEREO_MOTION_GUARD": "off",
+    "LIVE_STEREO_TEXTURE": "local-material"
+  },
+  "planner_start_event": {
+    "event": "mission_started",
+    "sim_s": 0.783333374,
+    "source": "live_observation_only",
+    "goal_xy": [
+      5.23205080756344,
+      3.5980762113643125
+    ],
+    "sensor_topics": [
+      "/sensors/lidar/points",
+      "/sensors/stereo/left/compressed",
+      "/sensors/stereo/right/compressed"
+    ],
+    "initial_direct_ground_cells": 0,
+    "initial_direct_hard_cells": 0
+  },
+  "selected_local_passages": [
+    {
+      "sim_s": 1.333333402,
+      "kind": "measured_arc",
+      "xy": [
+        0.39988179126815787,
+        0.004982478014896595
+      ],
+      "pose_xy": [
+        -7.5465068613223e-05,
+        -0.00010278931713162895
+      ],
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 3.5172717571258545,
+      "curvature_per_m": 0.0625,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "direct_ground_check": {
+        "admissible": true,
+        "reasons": [],
+        "cells": 561,
+        "unknown": 0,
+        "reach_m": 0.4,
+        "inferred_surface": 2,
+        "strong_shoulder": 0,
+        "direct_only_missing": 2,
+        "unconfirmed_surface": 0
+      }
+    },
+    {
+      "sim_s": 1.8000000930000002,
+      "kind": "measured_arc",
+      "xy": [
+        0.41246516113244136,
+        0.004759863545764993
+      ],
+      "pose_xy": [
+        0.012472995197925774,
+        0.0022564277037752933
+      ],
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 3.494452714920044,
+      "curvature_per_m": 0.0,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "direct_ground_check": {
+        "admissible": true,
+        "reasons": [],
+        "cells": 576,
+        "unknown": 0,
+        "reach_m": 0.4,
+        "inferred_surface": 2,
+        "strong_shoulder": 0,
+        "direct_only_missing": 2,
+        "unconfirmed_surface": 0
+      }
+    },
+    {
+      "sim_s": 2.1833334470000003,
+      "kind": "measured_arc",
+      "xy": [
+        0.5055225839480402,
+        0.011287391735755723
+      ],
+      "pose_xy": [
+        0.1056334992859812,
+        0.002321522652591293
+      ],
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 3.340898036956787,
+      "curvature_per_m": 0.0625,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "direct_ground_check": {
+        "admissible": true,
+        "reasons": [],
+        "cells": 561,
+        "unknown": 0,
+        "reach_m": 0.4,
+        "inferred_surface": 0,
+        "strong_shoulder": 0,
+        "direct_only_missing": 0,
+        "unconfirmed_surface": 0
+      }
+    },
+    {
+      "sim_s": 2.6500001380000002,
+      "kind": "measured_arc",
+      "xy": [
+        0.5709277869538394,
+        0.010871270817965219
+      ],
+      "pose_xy": [
+        0.17104898870477592,
+        0.0014577937153963175
+      ],
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 3.2887685298919678,
+      "curvature_per_m": 0.0625,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "direct_ground_check": {
+        "admissible": true,
+        "reasons": [],
+        "cells": 561,
+        "unknown": 0,
+        "reach_m": 0.4,
+        "inferred_surface": 0,
+        "strong_shoulder": 0,
+        "direct_only_missing": 0,
+        "unconfirmed_surface": 0
+      }
+    },
+    {
+      "sim_s": 3.116666829,
+      "kind": "measured_arc",
+      "xy": [
+        0.6563513214102239,
+        0.014940566486188602
+      ],
+      "pose_xy": [
+        0.2565468573433606,
+        0.002772684481337523
+      ],
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 3.1879773139953613,
+      "curvature_per_m": 0.0625,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "direct_ground_check": {
+        "admissible": true,
+        "reasons": [],
+        "cells": 561,
+        "unknown": 0,
+        "reach_m": 0.4,
+        "inferred_surface": 0,
+        "strong_shoulder": 0,
+        "direct_only_missing": 0,
+        "unconfirmed_surface": 0
+      }
+    },
+    {
+      "sim_s": 3.58333352,
+      "kind": "measured_arc",
+      "xy": [
+        0.7392445301302102,
+        0.017436323854325118
+      ],
+      "pose_xy": [
+        0.3394873114874135,
+        0.0038042666636060526
+      ],
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 3.111783981323242,
+      "curvature_per_m": 0.0625,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "direct_ground_check": {
+        "admissible": true,
+        "reasons": [],
+        "cells": 561,
+        "unknown": 0,
+        "reach_m": 0.4,
+        "inferred_surface": 0,
+        "strong_shoulder": 0,
+        "direct_only_missing": 0,
+        "unconfirmed_surface": 0
+      }
+    },
+    {
+      "sim_s": 4.050000211,
+      "kind": "measured_arc",
+      "xy": [
+        0.8055227503313002,
+        0.027284736050951414
+      ],
+      "pose_xy": [
+        0.40605431670917425,
+        0.007494840048050684
+      ],
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 3.088041305541992,
+      "curvature_per_m": 0.125,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "direct_ground_check": {
+        "admissible": true,
+        "reasons": [],
+        "cells": 573,
+        "unknown": 0,
+        "reach_m": 0.4,
+        "inferred_surface": 0,
+        "strong_shoulder": 0,
+        "direct_only_missing": 0,
+        "unconfirmed_surface": 0
+      }
+    },
+    {
+      "sim_s": 4.516666902,
+      "kind": "measured_arc",
+      "xy": [
+        0.8926356822073908,
+        0.026240924478108798
+      ],
+      "pose_xy": [
+        0.4929717476518358,
+        0.01010381643952124
+      ],
+      "observed_horizon_m": 0.9,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "curvature_per_m": 0.0625,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 36,
+        "edge": 5
+      },
+      "direct_ground_check": {
+        "admissible": true,
+        "reasons": [],
+        "cells": 561,
+        "unknown": 0,
+        "reach_m": 0.4,
+        "inferred_surface": 0,
+        "strong_shoulder": 0,
+        "direct_only_missing": 0,
+        "unconfirmed_surface": 0
+      }
+    },
+    {
+      "sim_s": 5.050000263,
+      "kind": "measured_arc",
+      "xy": [
+        0.9741514384282005,
+        0.0211063599194689
+      ],
+      "pose_xy": [
+        0.5742684583478648,
+        0.011872233954025119
+      ],
+      "observed_horizon_m": 0.8,
+      "sampled_edge_gap_m": 0.2529821991920471,
+      "curvature_per_m": -0.0625,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 36,
+        "edge": 5
+      },
+      "direct_ground_check": {
+        "admissible": true,
+        "reasons": [],
+        "cells": 561,
+        "unknown": 0,
+        "reach_m": 0.3999999999999999,
+        "inferred_surface": 0,
+        "strong_shoulder": 0,
+        "direct_only_missing": 0,
+        "unconfirmed_surface": 0
+      }
+    },
+    {
+      "sim_s": 5.450000284000001,
+      "kind": "measured_arc",
+      "xy": [
+        1.0408605136363864,
+        0.025141861340903827
+      ],
+      "pose_xy": [
+        0.640977407919161,
+        0.015913177674085212
+      ],
+      "observed_horizon_m": 0.8,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "curvature_per_m": -0.0625,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 36,
+        "edge": 5
+      },
+      "direct_ground_check": {
+        "admissible": true,
+        "reasons": [],
+        "cells": 561,
+        "unknown": 0,
+        "reach_m": 0.3999999999999999,
+        "inferred_surface": 0,
+        "strong_shoulder": 0,
+        "direct_only_missing": 0,
+        "unconfirmed_surface": 0
+      }
+    },
+    {
+      "sim_s": 5.916666975,
+      "kind": "measured_arc",
+      "xy": [
+        1.1261783533897545,
+        0.024043664837396794
+      ],
+      "pose_xy": [
+        0.726215806019615,
+        0.01939312277601416
+      ],
+      "observed_horizon_m": 0.7000000000000001,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "curvature_per_m": -0.0625,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 34,
+        "edge": 7
+      },
+      "direct_ground_check": {
+        "admissible": true,
+        "reasons": [],
+        "cells": 561,
+        "unknown": 0,
+        "reach_m": 0.3999999999999999,
+        "inferred_surface": 0,
+        "strong_shoulder": 0,
+        "direct_only_missing": 0,
+        "unconfirmed_surface": 0
+      }
+    },
+    {
+      "sim_s": 6.4500003360000004,
+      "kind": "measured_arc",
+      "xy": [
+        1.2096021965539279,
+        0.022981572107165393
+      ],
+      "pose_xy": [
+        0.8096167821679514,
+        0.021155341356514062
+      ],
+      "observed_horizon_m": 0.6000000000000001,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "curvature_per_m": -0.0625,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 28,
+        "edge": 13
+      },
+      "direct_ground_check": {
+        "admissible": true,
+        "reasons": [],
+        "cells": 561,
+        "unknown": 0,
+        "reach_m": 0.3999999999999999,
+        "inferred_surface": 0,
+        "strong_shoulder": 0,
+        "direct_only_missing": 0,
+        "unconfirmed_surface": 0
+      }
+    },
+    {
+      "sim_s": 6.933333694000001,
+      "kind": "measured_arc",
+      "xy": [
+        1.2772231656415387,
+        0.02165938265648892
+      ],
+      "pose_xy": [
+        0.8772337134473005,
+        0.021983378997778212
+      ],
+      "observed_horizon_m": 0.5,
+      "sampled_edge_gap_m": 0.2529821991920471,
+      "curvature_per_m": -0.0625,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 15,
+        "edge": 26
+      },
+      "direct_ground_check": {
+        "admissible": true,
+        "reasons": [],
+        "cells": 561,
+        "unknown": 0,
+        "reach_m": 0.3999999999999999,
+        "inferred_surface": 0,
+        "strong_shoulder": 0,
+        "direct_only_missing": 0,
+        "unconfirmed_surface": 0
+      }
+    },
+    {
+      "sim_s": 7.383333718,
+      "kind": "measured_arc",
+      "xy": [
+        1.3622184676886469,
+        0.019628053807847365
+      ],
+      "pose_xy": [
+        0.9622348607489808,
+        0.02181460813160063
+      ],
+      "observed_horizon_m": 0.5,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "curvature_per_m": -0.0625,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      },
+      "direct_ground_check": {
+        "admissible": true,
+        "reasons": [],
+        "cells": 561,
+        "unknown": 0,
+        "reach_m": 0.3999999999999999,
+        "inferred_surface": 0,
+        "strong_shoulder": 0,
+        "direct_only_missing": 0,
+        "unconfirmed_surface": 0
+      }
+    }
+  ],
+  "scope": [
+    "The planner start event contains observation source, destination, inputs and initial cell counts. It records no additional numeric permission thresholds.",
+    "Selected passages show measured decision context in simulation time. These observed horizons, gaps and admission counts are per-decision results.",
+    "Only values explicitly present in the registered configuration and decision records are provided. No additional ROS defaults, runtime parameter snapshots or velocity-smoother plugin class were recorded in these sources."
+  ],
+  "sources_sha256": {
+    "config/nav2_params.json": "8e1c51ee1ca2209517b3a2f6b1f1708604c2817d7ba7c17510367f34b26ddabc",
+    "config/nav2_params.yaml": "d191fc8a423dd2034b30662be824d1cd61f4751f90d6c9974bf274ec2c38a0ce",
+    "run_config.txt": "d5505d2fc9a039deca9e8dee569e56583ce38f810362d738f24170c671e3992a",
+    "offtrail_decisions.jsonl": "998c653bd4194048b9ea5231ee29551796db1cbad62af4f2cb75524fb31d013f"
+  }
+}

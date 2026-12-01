@@ -1,0 +1,156 @@
+{
+  "run": "front180-red-clear-200-102-r01",
+  "source_commit": "04987a6d143fa2af7ddc97295e8f1ac539b022d7",
+  "evidence_manifest_sha256": "475515ab3b71a5b89e9de6c873b07591a9f433e4ab8a88ffb6d7b6722b6d547b",
+  "source_files_sha256": {
+    "analysis/front180_inputs.json": "166d0a5580a13d0951212da66dd09969d4bef6fe5e9ab8c1ac1e7d5736ffc461",
+    "analysis/mission_metrics.json": "b1c083134d1d9332adcbe5e270997ba9cd21a523aecfd82e68dc8a7bd8a5c947",
+    "offtrail_decisions.jsonl": "998c653bd4194048b9ea5231ee29551796db1cbad62af4f2cb75524fb31d013f",
+    "status": "21b4e1ca31d9e23e89b166dff13b66190c4f1fe085281c061aece2987fb34528"
+  },
+  "startup_sensor_audit": {
+    "overall_passed": false,
+    "checks": {
+      "one_forward_ranger": true,
+      "planner_inputs": true,
+      "live_graph": true,
+      "no_extra_sensor_cloud": true,
+      "main_scan_frame": true,
+      "positive_evidence": true,
+      "forward_returns_only": true,
+      "matched_stereo_height": true,
+      "stereo_pixel_graph": false,
+      "sampled_native_pairs": true,
+      "actual_pixel_consumption": true,
+      "calibrated_rig": true
+    },
+    "counts": {
+      "scans": 599,
+      "finite_points": 3005671,
+      "rear_points": 0,
+      "imu_messages": 3600,
+      "recorded_left": 599,
+      "recorded_right": 599,
+      "paired": 599,
+      "logged_used_pairs": 67
+    }
+  },
+  "independent_runtime_ros_graph": {
+    "origin": "Run-time graph saved alongside the run directory, separate from its evidence manifest.",
+    "source_file": "front180-red-clear-200-102-r01-visual-graph.json",
+    "sha256": "d37a4470906803eaaa471f2256828e801abe13762e612c6a3da17cbbbeb4a940",
+    "checks": {
+      "visual_inputs": true,
+      "pose_authority": true,
+      "consumers": true,
+      "isolated_lio": true,
+      "dynamic_tf": true,
+      "static_tf": true,
+      "shadow_alive": true,
+      "command_authority": true,
+      "command_input": true,
+      "planner_scan": true
+    },
+    "topics": {
+      "/sensors/stereo/left/compressed": {
+        "publishers": [
+          "/woraksan_m2_stress_scene"
+        ],
+        "subscribers": [
+          "/evertrail_live_terrain_goal",
+          "/evertrail_stereo_pose",
+          "/rosbag2_recorder"
+        ]
+      },
+      "/sensors/stereo/right/compressed": {
+        "publishers": [
+          "/woraksan_m2_stress_scene"
+        ],
+        "subscribers": [
+          "/evertrail_live_terrain_goal",
+          "/evertrail_stereo_pose",
+          "/rosbag2_recorder"
+        ]
+      },
+      "/localization/stereo/odom": {
+        "publishers": [
+          "/evertrail_stereo_pose"
+        ],
+        "subscribers": [
+          "/bt_navigator",
+          "/controller_server",
+          "/ranger_stereo_encoder_consistency_shadow",
+          "/rosbag2_recorder",
+          "/woraksan_m2_stress_scene"
+        ]
+      },
+      "/localization/lio/odom": {
+        "publishers": [
+          "/woraksan_lio_nav2_adapter"
+        ],
+        "subscribers": [
+          "/rosbag2_recorder"
+        ]
+      },
+      "/safety/stereo_cmd_vel": {
+        "publishers": [
+          "/evertrail_visual_command_gate"
+        ],
+        "subscribers": [
+          "/rosbag2_recorder",
+          "/woraksan_m2_stress_scene"
+        ]
+      }
+    }
+  },
+  "mission": {
+    "passed": false,
+    "checks": {
+      "first_visit_goal": true,
+      "sensor_only": true,
+      "monitoring": true,
+      "contact_free": true,
+      "physical_trace": true,
+      "full_envelope_clear": true,
+      "stopped": true,
+      "destination_only": true,
+      "reached": false,
+      "all_bends": false,
+      "no_oracle_mode": true,
+      "map_expanded": true,
+      "continuous_sensing": true
+    },
+    "body_pose_samples": 599,
+    "actual_planar_path_m": 1.0602591394874474,
+    "true_final_error_m": 5.499760450380258,
+    "outside_samples": 0,
+    "max_pose_sample_gap_s": 0.10000000521540642
+  },
+  "planner_events": [
+    {
+      "event": "safe_stop",
+      "sim_s": 0.783333374,
+      "reason": "missing_fresh_localized_measurements"
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 7.616667063,
+      "reason": "no_observed_passage",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "failed",
+      "sim_s": 16.650000868,
+      "reason": "no_observed_passage",
+      "continuous_stop_s": 9.100000474999998,
+      "terminal": true,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    }
+  ]
+}

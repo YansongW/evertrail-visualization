@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN" data-files="run.json stereo.mp4 telemetry.json stereo-first.png stereo-last.png rgb-left.mp4 frame-index.csv.gz checks.json controller.json">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>2.00 m 红色步道双目回放 · EverTrail</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    main { max-width:1080px; padding-bottom:3rem }
+    main > section { margin-top:1.5rem }
+    .intro { padding-top:1.5rem }
+    .source { color:var(--mint); font-size:.9rem; margin-bottom:.3rem }
+    .identity { display:flex; gap:.4rem 1.3rem; flex-wrap:wrap; margin:.5rem 0 1rem; color:var(--muted) }
+    .identity code, .digest { overflow-wrap:anywhere }
+    .reason { color:#f0c095 }
+    .run-metrics { display:grid; grid-template-columns:repeat(4,1fr); border-block:1px solid var(--line); margin:1rem 0 0; padding:.7rem 0 }
+    .run-metrics > div { display:block; padding:.12rem .8rem .12rem 0; border:0 }
+    .run-metrics dt { color:var(--muted); font-size:.88rem }
+    .run-metrics dd { text-align:left; margin:0; font-size:clamp(18px,3vw,26px); font-variant-numeric:tabular-nums }
+    h2 { font-size:1.32rem; margin-bottom:.5rem }
+    p { margin:.45rem 0 }
+    a { color:var(--lime) }
+    video { display:block; width:100%; background:#050705; border-radius:6px }
+    .sensor { margin:0 }
+    .sensor figcaption, .digest { color:var(--muted); font-size:.9rem }
+    .sensor figcaption { margin-top:.3rem }
+    .waiting { background:var(--panel); border:1px solid var(--line); padding:1rem }
+    .moments { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.75rem }
+    .moments button { padding:.4rem .65rem }
+    .telemetry { font-variant-numeric:tabular-nums; border-left:2px solid var(--mint); margin:.85rem 0; padding-left:.75rem }
+    .telemetry span,.telemetry output { display:block }
+    .telemetry span { color:var(--muted); font-size:.9rem }
+    .more { border-top:1px solid var(--line); padding-top:1.2rem }
+    .more p { overflow-wrap:anywhere }
+    .archive { display:inline-block; background:var(--lime); color:#18211c; padding:.55rem .9rem; border-radius:5px; text-decoration:none; font-weight:650 }
+    .archive:hover { color:#18211c }
+    .archives { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)) }
+    .archives > div { border:1px solid var(--line); border-radius:5px; padding:.8rem 1rem }
+    .archives h3 { font-size:1.03rem }
+    .archives a:not(.archive) { display:inline-block; padding:.4rem 0 }
+    @media(max-width:580px) { .run-metrics { grid-template-columns:repeat(2,1fr); row-gap:.5rem } }
+  </style>
+</head>
+<body>
+<header><div class="brand">EverTrail</div><nav><a href="./runs.html">运行与下载</a><a href="./">交互地图</a></nav></header>
+<main>
+  <section class="intro" aria-labelledby="runTitle">
+    <p class="source">Isaac Sim · Ranger 整车 · ROS 2</p>
+    <h1 id="runTitle">2.00 m 红色步道 · 空道配送</h1>
+    <p class="identity"><code>front180-red-clear-200-102-r01</code><span>运行源码 <code>04987a6</code></span></p>
+    <p class="reason"><strong>未送达。</strong>7.617 s 时，观测边缘限制了 41 条候选弧，规划器报告 <code>no_observed_passage</code> 并安全停车。连续停驶约 9.10 s 后，任务在 16.650 s 记为失败。</p>
+    <dl class="run-metrics">
+      <div><dt>实走里程</dt><dd>1.060 m</dd></div>
+      <div><dt>停止时距目标</dt><dd>5.500 m</dd></div>
+      <div><dt>仿真接触 / 物理帧</dt><dd>0 / 3,600</dd></div>
+      <div><dt>采样越界 / 车辆位姿</dt><dd>0 / 599</dd></div>
+    </dl>
+  </section>
+  <section aria-labelledby="videoTitle">
+    <h2 id="videoTitle">导航双目回放</h2>
+    <figure class="sensor">
+      <p class="waiting" id="videoStatus" role="status">正在读取原生双目记录…</p>
+      <video id="stereo" hidden controls playsinline preload="metadata" aria-label="同一时刻的左、右导航相机灰度图像"></video>
+      <figcaption id="videoInfo">左、右灰度图像来自 ROS 2 录包。可在播放器中拖动时间。</figcaption>
+    </figure>
+    <div class="moments" id="moments" hidden aria-label="按仿真时刻跳转">
+      <button type="button" data-sim-time="7.616667063">7.617 s · 安全停车</button>
+      <button type="button" data-sim-time="16.650000868">16.650 s · 任务失败</button>
+    </div>
+    <div class="telemetry"><span>导航后验真值 · 仿真坐标和累计里程</span><output id="readout">等待时间对齐数据</output></div>
+    <p>本趟录到 599 对单色双目图像（mono8）、3,600 条 IMU 消息与 599 帧车头前向 180° 雷达点云。双目位姿供导航控制，LIO 旁路记录供比较。后续弯段的实走采样数为 0。</p>
+    <p id="rgbRow" hidden><a id="rgbLink">查看左目彩色旁路参考</a> <span>· 单独记录的场景外观</span></p>
+  </section>
+  <section class="more" aria-labelledby="archiveTitle">
+    <h2 id="archiveTitle">本趟原始数据</h2>
+    <p>启动发布者核查共通过 11/12 项。0.783 s 时相机发布者标为 <code>UNKNOWN</code>，运行期间的独立 ROS 图核对通过 10/10 项。 <a id="checkManifest" hidden href="./native/red-clear-200/checks.json">查看原始判据与运行时连接</a></p>
+    <div class="archives">
+      <div><h3>公开 ROS 2 数据包</h3><p>标准 ROS 话题、控制与轨迹 · 可匿名下载</p>
+        <p id="publicArchiveStatus">公开包与校验值待就绪。</p>
+        <a id="publicArchiveLink" class="archive" hidden>下载公开数据包</a>
+        <p class="digest" id="publicArchiveDigest" hidden></p>
+      </div>
+      <div><h3>完整项目原包</h3><p>保留项目原始记录 · 需要仓库权限</p>
+        <p id="originalArchiveStatus">完整原包与校验值待就绪。</p>
+        <a id="originalArchiveLink" hidden>下载完整项目原包</a>
+        <p class="digest" id="originalArchiveDigest" hidden></p>
+      </div>
+    </div>
+    <p><a id="runManifest" hidden href="./native/red-clear-200/run.json">本趟运行与传感器清单</a> <a id="controllerManifest" hidden href="./native/red-clear-200/controller.json">实际控制配置</a> <a id="frameIndex" hidden href="./native/red-clear-200/frame-index.csv.gz">下载逐帧时间与校验索引</a></p>
+  </section>
+</main>
+<script type="module" src="./red-clear-200.js"></script>
+</body></html>
