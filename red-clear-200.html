@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-files="run.json stereo.mp4 telemetry.json stereo-first.png stereo-last.png rgb-left.mp4 frame-index.csv.gz checks.json controller.json">
+<html lang="zh-CN" data-files="run.json stereo.mp4 telemetry.json stereo-first.png stereo-last.png rgb-left.mp4 frame-index.csv.gz checks.json controller.json obstacle-diagnosis.png obstacle-diagnosis.json">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -32,6 +32,14 @@
     .telemetry span { color:var(--muted); font-size:.9rem }
     .more { border-top:1px solid var(--line); padding-top:1.2rem }
     .more p { overflow-wrap:anywhere }
+    #obstacle-cell { scroll-margin-top:1rem }
+    #obstacle-cell h3 { margin:.95rem 0 .3rem; font-size:1.05rem }
+    #obstacle-cell figure { margin:.8rem 0 }
+    #obstacle-cell figure img { display:block; width:100%; height:auto; border-radius:5px }
+    #obstacle-cell figcaption { margin-top:.35rem; color:var(--muted); font-size:.9rem }
+    .arc-comparison { border-collapse:collapse; margin:.5rem 0; font-variant-numeric:tabular-nums }
+    .arc-comparison th, .arc-comparison td { padding:.35rem 1rem .35rem 0; text-align:start; border-bottom:1px solid var(--line) }
+    .arc-comparison th { font-weight:500; color:var(--muted) }
     .archive { display:inline-block; background:var(--lime); color:#18211c; padding:.55rem .9rem; border-radius:5px; text-decoration:none; font-weight:650 }
     .archive:hover { color:#18211c }
     .archives { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)) }
@@ -48,7 +56,7 @@
     <p class="source">Isaac Sim · Ranger 整车 · ROS 2</p>
     <h1 id="runTitle">2.00 m 红色步道 · 空道配送</h1>
     <p class="identity"><code>front180-red-clear-200-102-r01</code><span>运行源码 <code>04987a6</code></span></p>
-    <p class="reason"><strong>未送达。</strong>7.617 s 时，观测边缘限制了 41 条候选弧，规划器报告 <code>no_observed_passage</code> 并安全停车。连续停驶约 9.10 s 后，任务在 16.650 s 记为失败。</p>
+    <p class="reason"><strong>未送达。</strong>7.617 s 时，规划器拒绝全部 41 条候选弧，报告 <code>no_observed_passage</code> 并安全停车。连续停驶约 9.10 s 后，任务在 16.650 s 记为失败。 <a href="#obstacle-cell">查看停车诊断</a></p>
     <dl class="run-metrics">
       <div><dt>实走里程</dt><dd>1.060 m</dd></div>
       <div><dt>停止时距目标</dt><dd>5.500 m</dd></div>
@@ -70,6 +78,27 @@
     <div class="telemetry"><span>导航后验真值 · 仿真坐标和累计里程</span><output id="readout">等待时间对齐数据</output></div>
     <p>本趟录到 599 对单色双目图像（mono8）、3,600 条 IMU 消息与 599 帧车头前向 180° 雷达点云。双目位姿供导航控制，LIO 旁路记录供比较。后续弯段的实走采样数为 0。</p>
     <p id="rgbRow" hidden><a id="rgbLink">查看左目彩色旁路参考</a> <span>· 单独记录的场景外观</span></p>
+  </section>
+  <section class="more" id="obstacle-cell" aria-labelledby="obstacleTitle">
+    <h2 id="obstacleTitle">停车诊断 · 一个 8 cm 障碍格</h2>
+    <h3>原趟观测</h3>
+    <p>4.217 s 时，双目将左目顶行像素 <code>(446, 0)</code> 重建为高出接触面 0.163 m 的回波，写入地图格 <code>(28, 0)</code>。截至最后一条决策，已录前雷达在该格的高点写入数为 0。地图仍保留双目写入的障碍格。</p>
+    <figure id="obstacleFigure" hidden>
+      <a href="./native/red-clear-200/obstacle-diagnosis.png" aria-label="打开停车诊断原尺寸图"><img id="obstacleImage" width="1546" height="695" alt="左图为车体实走轨迹及铺装边界，轨迹停在弯前。右图箭头标出产生障碍格的左目顶行像素。"></a>
+      <figcaption>图 A 为独立测绘与车体轨迹。图 B 标出 4.217 s 左目曝光的写入像素。同次旁路彩色图转换后的灰度逐像素对应 ROS 左目输入。 <a href="./native/red-clear-200/obstacle-diagnosis.png">打开原尺寸图</a></figcaption>
+    </figure>
+    <h3>后续曝光的离线复核</h3>
+    <p>复核范围覆盖该格的水平面积和重建高度上下各 4 cm。在写入后控制器使用的 52 幅曝光中，40 幅给出该空间已清空的证据，10 幅证据不足，2 幅视野不完整。6.117 s 与 6.817 s 的两次观测相隔 0.70 s，两机位光心实距 12.25 cm，超过复核所需的 3 cm。</p>
+    <div id="obstacleFrames" class="moments" hidden aria-label="定位本趟双目录像中的原帧"></div>
+    <p class="digest" id="obstacleTiming" hidden>按钮标注原始 ROS 采集时刻。播放器定位到对应曝光起点后 1 μs，采集戳保留原值。</p>
+    <h3>只撤回该格，重算前 0.50 m</h3>
+    <p>取终止前最后发布的地图，固定车体位姿、其余地图格和原规划器的 41 条候选弧线，逐条检查前 0.50 m 内的 0.12 m 障碍距离限制。</p>
+    <table class="arc-comparison"><thead><tr><th scope="col">离线评分条件</th><th scope="col">触发距离限制的候选弧</th></tr></thead><tbody>
+      <tr><td>保留原障碍格</td><td><strong>41 / 41</strong></td></tr>
+      <tr><td>仅撤回格 (28, 0)</td><td><strong>0 / 41</strong></td></tr>
+    </tbody></table>
+    <p>这项结果只覆盖障碍距离判据。地面支撑、碎石禁入、整车净空和主动复驶仍需分别验证。原趟实走 1.060 m，未送达。</p>
+    <p><a id="obstacleJson" hidden download="obstacle-diagnosis.json" href="./native/red-clear-200/obstacle-diagnosis.json">下载逐帧观测与逐弧线距离 JSON</a> <span class="digest">分析版本 <code>82199843</code></span></p>
   </section>
   <section class="more" aria-labelledby="archiveTitle">
     <h2 id="archiveTitle">本趟原始数据</h2>
