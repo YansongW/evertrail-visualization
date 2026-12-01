@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN" data-files="run.json stereo.mp4 telemetry.json stereo-first.png stereo-last.png rgb-left.mp4 frame-index.csv.gz checks.json controller.json paired-trajectories.png comparison.json">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>1.80 m R02 红色步道双目回放 · EverTrail</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./native-run-replay.css">
+</head>
+<body data-run="front180-red-clear-180-102-r02" data-media="./native/red-clear-180-r02/">
+<header><div class="brand">EverTrail</div><nav><a href="./runs.html">运行与下载</a><a href="./">交互地图</a></nav></header>
+<main>
+  <section class="intro" aria-labelledby="runTitle">
+    <p class="source">Isaac Sim · Ranger 整车 · ROS 2</p>
+    <h1 id="runTitle">1.80 m 红色步道 · R02 首次配送</h1>
+    <p class="identity"><code>front180-red-clear-180-102-r02</code><span>冻结运行源码 <code>04987a6</code> · 布局 102</span></p>
+    <p class="reason"><strong>未送达。</strong>5.717 s 时，车体将要扫过的区域缺少地面观测，控制器请求停车。5.900 s 记录前方封堵，15.000 s 以 <code>observed_blockage</code> 结束任务。车身停在第一处弯道之前。</p>
+    <p class="comparison-links"><a href="#paired-widths">同版两种宽度的轨迹对照</a><a href="#mission-checks">查看原任务的四项失败</a></p>
+    <dl class="run-metrics">
+      <div><dt>实走里程</dt><dd>0.833 m</dd></div>
+      <div><dt>停止时距目标</dt><dd>5.673 m</dd></div>
+      <div><dt>最小采样边界余量</dt><dd>0.413 m</dd></div>
+      <div><dt>采样越界 / 车辆位姿</dt><dd>0 / 599</dd></div>
+    </dl>
+  </section>
+  <section aria-labelledby="videoTitle">
+    <h2 id="videoTitle">导航双目回放</h2>
+    <figure class="sensor">
+      <p class="waiting" id="videoStatus" role="status">正在读取原生双目记录…</p>
+      <video id="stereo" hidden controls playsinline preload="metadata" aria-label="同一时刻的左、右导航相机灰度图像"></video>
+      <figcaption id="videoInfo">左、右灰度图像来自 ROS 2 录包。可在播放器中拖动时间。</figcaption>
+    </figure>
+    <div class="moments" id="moments" hidden aria-label="按仿真时刻跳转">
+      <button type="button" data-sim-time="5.716666964">5.717 s · 地面观测不足</button>
+      <button type="button" data-sim-time="5.900000307">5.900 s · 前方封堵</button>
+      <button type="button" data-sim-time="15.000000782">15.000 s · 任务结束</button>
+    </div>
+    <p class="digest">三个按钮按规划器决策时刻定位，画面显示当时最近一次已取得的双目曝光。</p>
+    <div class="telemetry"><span>导航后验真值 · 仿真坐标和累计里程</span><output id="readout">等待时间对齐数据</output></div>
+    <p>本趟录下 599 对双目灰度图像、3,600 条 IMU 消息与 539 帧前向 180° 雷达点云。ORB-SLAM3 双目定位为 Nav2 提供位姿，FAST-LIO2 作为旁路记录。</p>
+    <p id="rgbRow" hidden><a id="rgbLink">查看左目彩色旁路参考</a> <span>· 单独记录的场景外观</span></p>
+  </section>
+  <section class="more" id="paired-widths" aria-labelledby="comparisonTitle">
+    <h2 id="comparisonTitle">同版对照 · 1.80 m 与 2.00 m</h2>
+    <p>本趟启动前，逐一核验并复制了 2.00 m R01 的 1,183 个冻结运行文件，两趟均对应干净提交 <code>04987a6</code>。两份场景定义仅净宽不同。</p>
+    <figure class="paired-figure" id="comparisonFigure" data-optional-file="paired-trajectories.png" hidden>
+      <a href="./native/red-clear-180-r02/paired-trajectories.png" aria-label="打开两趟实走轨迹原尺寸图"><img data-filename="paired-trajectories.png" alt="两个分面按各自的实际路宽显示铺装边界、起点、目标和车体实走轨迹。两趟均停在弯前。"></a>
+      <figcaption>铺装边界、目标和车体真值轨迹用于事后独立评分，图中分面分别保留各自路宽。 <a href="./native/red-clear-180-r02/paired-trajectories.png">打开原尺寸图</a></figcaption>
+    </figure>
+    <table class="arc-comparison"><thead><tr><th scope="col">配对运行</th><th scope="col">实走</th><th scope="col">最终距目标</th><th scope="col">采样越界</th></tr></thead><tbody>
+      <tr><td>1.80 m R02</td><td>0.833 m</td><td>5.673 m</td><td>0 / 599</td></tr>
+      <tr><td><a href="./red-clear-200.html">2.00 m R01</a></td><td>1.060 m</td><td>5.500 m</td><td>0 / 599</td></tr>
+    </tbody></table>
+    <p>每个宽度各跑一次，两趟均未送达。最小可通过宽度仍待验证。较早的 1.80 m 红道诊断组（<code>front180-red-clear-180-102-r01</code>）启动时带两处时间戳修正，行驶 0.732 m。</p>
+    <p class="comparison-links"><a href="./red-clear-200.html">观看同版 2.00 m R01 原生回放</a><a id="comparisonJson" data-optional-file="comparison.json" hidden download="comparison.json" href="./native/red-clear-180-r02/comparison.json">下载两趟对照 JSON</a></p>
+  </section>
+  <section class="more" id="mission-checks" aria-labelledby="checksTitle">
+    <h2 id="checksTitle">原任务评分 · 9 / 13 项通过</h2>
+    <p>主线评分记录 <code>7d357b57</code>。车辆未到达目标（<code>reached</code>），也未走过全部弯段（<code>all_bends</code>）。另两项失败分别来自运行器和雷达时间序列。</p>
+    <p><strong>综合接触判据 <code>contact_free</code> 失败。</strong>接触传感器覆盖九个碰撞部件、3,600 个物理步，记录的外物接触事件为 0。运行器因车体行程不足报错，原任务的综合判据因此仍为失败。</p>
+    <p><strong>连续感知 <code>continuous_sensing</code> 失败。</strong>激光数据最大间隔 2.483 s，超过原判据的 0.5 s 门槛。末 5 s 车身位移为 0。</p>
+    <h3>停车时的观测</h3>
+    <p>首次和最终封堵判断各有三个近场障碍格。双目顶端第 0–2 行分别有 5、12、1 个像素提供这三格的高点，后续观测没有给出整盒空间已清空的证据。两次判定使用的前雷达扫描在检查区内均有 0 个当帧高点。</p>
+    <p>对 41 条候选弧离线复算，31 条触发前 0.50 m 的障碍距离限制，5 条在前 0.45 m 的车体新增扫过区具备完整地面观测，两项同时通过的为 0 条。三格按原规则保留。</p>
+  </section>
+  <section class="more" aria-labelledby="archiveTitle">
+    <h2 id="archiveTitle">本趟原始数据</h2>
+    <p>启动时传感器核查通过 12/12 项，独立的运行时 ROS 图核查通过 10/10 项。 <a id="checkManifest" data-optional-file="checks.json" hidden href="./native/red-clear-180-r02/checks.json">查看原始判据与运行时连接</a></p>
+    <div class="archives">
+      <div><h3>公开 ROS 2 数据包</h3><p>标准 ROS 话题、控制与轨迹 · 可匿名下载</p>
+        <p id="publicArchiveStatus">公开包与校验值待就绪。</p>
+        <a id="publicArchiveLink" class="archive" hidden>下载公开数据包</a>
+        <p class="digest" id="publicArchiveDigest" hidden></p>
+      </div>
+      <div><h3>完整项目原包</h3><p>保留项目原始记录 · 需要仓库权限</p>
+        <p id="originalArchiveStatus">完整原包与校验值待就绪。</p>
+        <a id="originalArchiveLink" hidden>下载完整项目原包</a>
+        <p class="digest" id="originalArchiveDigest" hidden></p>
+      </div>
+    </div>
+    <p><a id="runManifest" hidden href="./native/red-clear-180-r02/run.json">本趟运行与传感器清单</a> <a id="controllerManifest" data-optional-file="controller.json" hidden href="./native/red-clear-180-r02/controller.json">实际控制配置</a> <a id="frameIndex" hidden href="./native/red-clear-180-r02/frame-index.csv.gz">下载逐帧时间与校验索引</a></p>
+  </section>
+</main>
+<script type="module" src="./native-run-replay.js"></script>
+</body></html>

@@ -1,0 +1,229 @@
+{
+  "run": "front180-red-clear-180-102-r02",
+  "source_commit": "04987a6d143fa2af7ddc97295e8f1ac539b022d7",
+  "evidence_manifest_sha256": "827dd8122723fc896539f4a58d53d5bdf36d285db72a30659a932827263cb00a",
+  "source_files_sha256": {
+    "analysis/mission_metrics.json": "009be6161e539dcce70842e282527466a736f8f1313cf39e6f8c7d4f022f1922",
+    "analysis/front180_inputs.json": "abc898a1bea65a787e68a0de4392ca25daf4e164fe60a34aa9bb276a69acdff1",
+    "mission-progress.json": "0f64fff11dfead33bca5a57b00d8415dbe449c424fdce69e2ca39596541dfd0c",
+    "collisions.json": "1589fa6949d41a94faa19aaf36d078533d0d4a8734f6a4d35d86ae4525c59c26",
+    "validation.json": "375f84f2fdb03de3debcb1b1332bf3ae27ad27400928c3440237baf3f48f11f2",
+    "stereo-camera.json": "de4acc7661a21802a96aefe9bd6099145b5b15074c00c4c7de819720047ab949",
+    "offtrail_decisions.jsonl": "db7913d46a913f6a40288e8c03a06c154f6de3bc3d44635b7b762afde9906305",
+    "startup_provenance.json": "b16434392ab12366f565e7aa3b8cd13108737cfcb81ba8399079783342270dc3",
+    "resolved_scene_spec.json": "db79e7f5383a818ee3e78c0ea87bb0ca4a675175b51ca1f134fdbef6c3b6d306",
+    "status": "85848bbc7ad669033610a61454c4b9fbcb8d1ffee0544baad564ea45b871dd42"
+  },
+  "startup_sensor_audit": {
+    "overall_passed": true,
+    "checks": {
+      "one_forward_ranger": true,
+      "planner_inputs": true,
+      "live_graph": true,
+      "no_extra_sensor_cloud": true,
+      "main_scan_frame": true,
+      "positive_evidence": true,
+      "forward_returns_only": true,
+      "matched_stereo_height": true,
+      "stereo_pixel_graph": true,
+      "sampled_native_pairs": true,
+      "actual_pixel_consumption": true,
+      "calibrated_rig": true
+    },
+    "counts": {
+      "scans": 539,
+      "finite_points": 2677176,
+      "rear_points": 0,
+      "imu_messages": 3600,
+      "recorded_left": 599,
+      "recorded_right": 599,
+      "paired": 599,
+      "logged_used_pairs": 62
+    },
+    "stereo_input_graph": {
+      "/sensors/stereo/left/compressed": {
+        "publishers": [
+          "/woraksan_m2_stress_scene"
+        ],
+        "subscribers": [
+          "/evertrail_live_terrain_goal",
+          "/evertrail_stereo_pose",
+          "/rosbag2_recorder"
+        ]
+      },
+      "/sensors/stereo/right/compressed": {
+        "publishers": [
+          "/woraksan_m2_stress_scene"
+        ],
+        "subscribers": [
+          "/evertrail_live_terrain_goal",
+          "/evertrail_stereo_pose",
+          "/rosbag2_recorder"
+        ]
+      }
+    }
+  },
+  "independent_runtime_ros_graph": {
+    "origin": "Run-time graph saved alongside the run, separate from its evidence manifest.",
+    "source_file": "front180-red-clear-180-102-r02-visual-graph.json",
+    "sha256": "105bf13c3f7a30bd352228a321e837fd2fe11ee5143d2d5e06130dce313323d4",
+    "checks": {
+      "visual_inputs": true,
+      "pose_authority": true,
+      "consumers": true,
+      "isolated_lio": true,
+      "dynamic_tf": true,
+      "static_tf": true,
+      "shadow_alive": true,
+      "command_authority": true,
+      "command_input": true,
+      "planner_scan": true
+    },
+    "topics": {
+      "/sensors/stereo/left/compressed": {
+        "publishers": [
+          "/woraksan_m2_stress_scene"
+        ],
+        "subscribers": [
+          "/evertrail_live_terrain_goal",
+          "/evertrail_stereo_pose",
+          "/rosbag2_recorder"
+        ]
+      },
+      "/sensors/stereo/right/compressed": {
+        "publishers": [
+          "/woraksan_m2_stress_scene"
+        ],
+        "subscribers": [
+          "/evertrail_live_terrain_goal",
+          "/evertrail_stereo_pose",
+          "/rosbag2_recorder"
+        ]
+      },
+      "/localization/stereo/odom": {
+        "publishers": [
+          "/evertrail_stereo_pose"
+        ],
+        "subscribers": [
+          "/bt_navigator",
+          "/controller_server",
+          "/ranger_stereo_encoder_consistency_shadow",
+          "/rosbag2_recorder",
+          "/woraksan_m2_stress_scene"
+        ]
+      },
+      "/localization/lio/odom": {
+        "publishers": [
+          "/woraksan_lio_nav2_adapter"
+        ],
+        "subscribers": [
+          "/rosbag2_recorder"
+        ]
+      },
+      "/cmd_vel_smoothed": {
+        "publishers": [
+          "/velocity_smoother"
+        ],
+        "subscribers": [
+          "/evertrail_visual_command_gate",
+          "/rosbag2_recorder"
+        ]
+      },
+      "/safety/stereo_cmd_vel": {
+        "publishers": [
+          "/evertrail_visual_command_gate"
+        ],
+        "subscribers": [
+          "/rosbag2_recorder",
+          "/woraksan_m2_stress_scene"
+        ]
+      },
+      "/sensors/lidar/points": {
+        "publishers": [
+          "/woraksan_m2_stress_scene"
+        ],
+        "subscribers": [
+          "/evertrail_live_terrain_goal",
+          "/global_costmap/global_costmap",
+          "/laser_mapping",
+          "/local_costmap/local_costmap",
+          "/rosbag2_recorder"
+        ]
+      }
+    }
+  },
+  "mission": {
+    "passed": false,
+    "checks": {
+      "first_visit_goal": true,
+      "sensor_only": true,
+      "monitoring": true,
+      "contact_free": false,
+      "physical_trace": true,
+      "full_envelope_clear": true,
+      "stopped": true,
+      "destination_only": true,
+      "reached": false,
+      "all_bends": false,
+      "no_oracle_mode": true,
+      "map_expanded": true,
+      "continuous_sensing": false
+    },
+    "body_pose_samples": 599,
+    "actual_planar_path_m": 0.8333599623998416,
+    "true_final_error_m": 5.67311161500688,
+    "outside_samples": 0,
+    "max_pose_sample_gap_s": 0.10000000521540642,
+    "safety_violation": "Simulation runtime failure: RuntimeError: Nav2 produced insufficient motion: 0.840817 m",
+    "contact_events": 0,
+    "contact_frames": 3600,
+    "max_allowed_stream_gaps_s": {
+      "lidar": 0.5,
+      "imu": 0.2,
+      "odom": 0.5,
+      "map": 2.0
+    },
+    "worst_stream_gaps_s": {
+      "lidar": 2.483333463000001,
+      "imu": 0.050000002,
+      "odom": 0.11666667300000455,
+      "map": 0.5333333620000005
+    }
+  },
+  "planner_events": [
+    {
+      "event": "safe_stop",
+      "sim_s": 0.0,
+      "reason": "missing_fresh_localized_measurements"
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 5.716666964000001,
+      "reason": "unobserved_swept_ground",
+      "candidate_limits": {
+        "ground": 31,
+        "edge": 10
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 5.900000307,
+      "reason": "observed_blockage",
+      "candidate_limits": {
+        "ground": 27,
+        "edge": 14
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 15.000000782,
+      "reason": "observed_blockage",
+      "continuous_stop_s": 9.100000475000002,
+      "terminal": true,
+      "candidate_limits": {
+        "ground": 27,
+        "edge": 14
+      }
+    }
+  ]
+}

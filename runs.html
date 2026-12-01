@@ -9,6 +9,13 @@ main{max-width:1060px}main>section{margin:18px 0;padding:clamp(16px,3vw,30px)}h1
 <main>
 <h1>正式策略运行与下载</h1>
 <p>这里的编号对应实际启动过的整车仿真。每个包列出这趟实际录下的话题和控制器。交互地图中的“启动浏览器演示”使用独立的简化控制器，逐趟数据保存在地图页的“本机运行包”。</p>
+<section id="red-clear-180-r02" class="panel" aria-labelledby="r02-title">
+<span class="label">Isaac Sim · 同版路宽对照 · ROS 2</span>
+<h2 id="r02-title">1.80 m 红色步道 · R02 首次配送</h2>
+<code>front180-red-clear-180-102-r02</code>
+<p class="reason"><strong>未送达。</strong>实走 0.833 m，停止时距目标 5.673 m。5.717 s 时预期扫过区缺少地面观测，5.900 s 记录前方封堵。传感器启动核查通过 12/12 项，原任务评分通过 9/13 项。</p>
+<p><a class="download" href="./red-clear-180-r02.html">观看 R02 双目回放与下载数据</a>　<a href="./red-clear-180-r02.html#paired-widths">对照同版 2.00 m R01</a></p>
+</section>
 <section id="red-clear-200" class="panel" aria-labelledby="red-clear-title">
 <span class="label">Isaac Sim · 车头前向 180° · ROS 2</span>
 <h2 id="red-clear-title">2.00 m 红色步道 · 空道配送</h2>
@@ -18,7 +25,7 @@ main{max-width:1060px}main>section{margin:18px 0;padding:clamp(16px,3vw,30px)}h1
 </section>
 <section class="panel" aria-labelledby="run-title">
 <span class="label">Isaac Sim · 完整 Ranger · ROS 2</span>
-<h2 id="run-title">1.80 m 无路沿空道 · 首次配送</h2>
+<h2 id="run-title">1.80 m 无路沿空道 · 历史车体中央雷达配置</h2>
 <code>front180-visual-clear-180-102-r01</code>
 <p class="reason"><strong>未送达。</strong>车身实走 2.417 m，终点仍相距约 4.51 m。车辆在缺少足够地面观测时停车。</p>
 <p>本趟以纯双目估计位姿驱动 Nav2，前向雷达观测地形，FAST-LIO 同步记录用于比较。这趟的 180° 雷达光心位于车体中心上方，路肩使用 Forest Floor 材质。项目要求的车头雷达和平齐碎石路肩需按对应新运行核查。</p>

@@ -5,51 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>2.00 m 红色步道双目回放 · EverTrail</title>
   <link rel="stylesheet" href="./style.css">
-  <style>
-    main { max-width:1080px; padding-bottom:3rem }
-    main > section { margin-top:1.5rem }
-    .intro { padding-top:1.5rem }
-    .source { color:var(--mint); font-size:.9rem; margin-bottom:.3rem }
-    .identity { display:flex; gap:.4rem 1.3rem; flex-wrap:wrap; margin:.5rem 0 1rem; color:var(--muted) }
-    .identity code, .digest { overflow-wrap:anywhere }
-    .reason { color:#f0c095 }
-    .run-metrics { display:grid; grid-template-columns:repeat(4,1fr); border-block:1px solid var(--line); margin:1rem 0 0; padding:.7rem 0 }
-    .run-metrics > div { display:block; padding:.12rem .8rem .12rem 0; border:0 }
-    .run-metrics dt { color:var(--muted); font-size:.88rem }
-    .run-metrics dd { text-align:left; margin:0; font-size:clamp(18px,3vw,26px); font-variant-numeric:tabular-nums }
-    h2 { font-size:1.32rem; margin-bottom:.5rem }
-    p { margin:.45rem 0 }
-    a { color:var(--lime) }
-    video { display:block; width:100%; background:#050705; border-radius:6px }
-    .sensor { margin:0 }
-    .sensor figcaption, .digest { color:var(--muted); font-size:.9rem }
-    .sensor figcaption { margin-top:.3rem }
-    .waiting { background:var(--panel); border:1px solid var(--line); padding:1rem }
-    .moments { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.75rem }
-    .moments button { padding:.4rem .65rem }
-    .telemetry { font-variant-numeric:tabular-nums; border-left:2px solid var(--mint); margin:.85rem 0; padding-left:.75rem }
-    .telemetry span,.telemetry output { display:block }
-    .telemetry span { color:var(--muted); font-size:.9rem }
-    .more { border-top:1px solid var(--line); padding-top:1.2rem }
-    .more p { overflow-wrap:anywhere }
-    #obstacle-cell { scroll-margin-top:1rem }
-    #obstacle-cell h3 { margin:.95rem 0 .3rem; font-size:1.05rem }
-    #obstacle-cell figure { margin:.8rem 0 }
-    #obstacle-cell figure img { display:block; width:100%; height:auto; border-radius:5px }
-    #obstacle-cell figcaption { margin-top:.35rem; color:var(--muted); font-size:.9rem }
-    .arc-comparison { border-collapse:collapse; margin:.5rem 0; font-variant-numeric:tabular-nums }
-    .arc-comparison th, .arc-comparison td { padding:.35rem 1rem .35rem 0; text-align:start; border-bottom:1px solid var(--line) }
-    .arc-comparison th { font-weight:500; color:var(--muted) }
-    .archive { display:inline-block; background:var(--lime); color:#18211c; padding:.55rem .9rem; border-radius:5px; text-decoration:none; font-weight:650 }
-    .archive:hover { color:#18211c }
-    .archives { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)) }
-    .archives > div { border:1px solid var(--line); border-radius:5px; padding:.8rem 1rem }
-    .archives h3 { font-size:1.03rem }
-    .archives a:not(.archive) { display:inline-block; padding:.4rem 0 }
-    @media(max-width:580px) { .run-metrics { grid-template-columns:repeat(2,1fr); row-gap:.5rem } }
-  </style>
+  <link rel="stylesheet" href="./native-run-replay.css">
 </head>
-<body>
+<body data-run="front180-red-clear-200-102-r01" data-media="./native/red-clear-200/">
 <header><div class="brand">EverTrail</div><nav><a href="./runs.html">运行与下载</a><a href="./">交互地图</a></nav></header>
 <main>
   <section class="intro" aria-labelledby="runTitle">
@@ -57,6 +15,7 @@
     <h1 id="runTitle">2.00 m 红色步道 · 空道配送</h1>
     <p class="identity"><code>front180-red-clear-200-102-r01</code><span>运行源码 <code>04987a6</code></span></p>
     <p class="reason"><strong>未送达。</strong>7.617 s 时，规划器拒绝全部 41 条候选弧，报告 <code>no_observed_passage</code> 并安全停车。连续停驶约 9.10 s 后，任务在 16.650 s 记为失败。 <a href="#obstacle-cell">查看停车诊断</a></p>
+    <p><a href="./red-clear-180-r02.html#paired-widths">同版 1.80 m R02 对照 · 两趟实走轨迹与评分</a></p>
     <dl class="run-metrics">
       <div><dt>实走里程</dt><dd>1.060 m</dd></div>
       <div><dt>停止时距目标</dt><dd>5.500 m</dd></div>
@@ -102,7 +61,7 @@
   </section>
   <section class="more" aria-labelledby="archiveTitle">
     <h2 id="archiveTitle">本趟原始数据</h2>
-    <p>启动发布者核查共通过 11/12 项。0.783 s 时相机发布者标为 <code>UNKNOWN</code>，运行期间的独立 ROS 图核对通过 10/10 项。 <a id="checkManifest" hidden href="./native/red-clear-200/checks.json">查看原始判据与运行时连接</a></p>
+    <p>启动发布者核查共通过 11/12 项。0.783 s 时相机发布者标为 <code>UNKNOWN</code>，运行期间的独立 ROS 图核对通过 10/10 项。 <a id="checkManifest" data-optional-file="checks.json" hidden href="./native/red-clear-200/checks.json">查看原始判据与运行时连接</a></p>
     <div class="archives">
       <div><h3>公开 ROS 2 数据包</h3><p>标准 ROS 话题、控制与轨迹 · 可匿名下载</p>
         <p id="publicArchiveStatus">公开包与校验值待就绪。</p>
@@ -115,7 +74,7 @@
         <p class="digest" id="originalArchiveDigest" hidden></p>
       </div>
     </div>
-    <p><a id="runManifest" hidden href="./native/red-clear-200/run.json">本趟运行与传感器清单</a> <a id="controllerManifest" hidden href="./native/red-clear-200/controller.json">实际控制配置</a> <a id="frameIndex" hidden href="./native/red-clear-200/frame-index.csv.gz">下载逐帧时间与校验索引</a></p>
+    <p><a id="runManifest" hidden href="./native/red-clear-200/run.json">本趟运行与传感器清单</a> <a id="controllerManifest" data-optional-file="controller.json" hidden href="./native/red-clear-200/controller.json">实际控制配置</a> <a id="frameIndex" hidden href="./native/red-clear-200/frame-index.csv.gz">下载逐帧时间与校验索引</a></p>
   </section>
 </main>
 <script type="module" src="./red-clear-200.js"></script>
