@@ -1,0 +1,46 @@
+#atlasControls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  background: #15251de8;
+  border: 1px solid #8fa68b65;
+  border-radius: 5px;
+  padding: 3px;
+  color: #e1eddc;
+  font-size: 12px;
+}
+#atlasControls button {
+  font: inherit;
+  line-height: 1.2;
+  min-width: 28px;
+  padding: 5px 7px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+}
+#atlasControls button:hover:not(:disabled),
+#atlasControls button:focus-visible {
+  background: #3b503e;
+}
+#atlasControls button:disabled {
+  opacity: 0.38;
+}
+#atlasControls output {
+  min-width: 34px;
+  text-align: center;
+  color: #bfcebb;
+  font-variant-numeric: tabular-nums;
+}
+#atlas[hidden] ~ #atlasControls,
+#atlasControls[hidden] {
+  display: none;
+}
+#atlas {
+  cursor: crosshair;
+}
+#atlas.atlas-dragging {
+  cursor: grabbing;
+}

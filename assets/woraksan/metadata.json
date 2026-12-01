@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "name": "Woraksan / 월악산 / 月岳山",
+  "file": "height.i16le",
+  "width": 161,
+  "height": 161,
+  "rows": 161,
+  "cols": 161,
+  "format": "signed int16 little-endian, row-major, no header",
+  "unit": "m",
+  "spacing_m": 31.25,
+  "step_m": 31.25,
+  "extent_m": 5000.0,
+  "row_direction": "north to south",
+  "col_direction": "west to east",
+  "local_origin": "grid[80,80] at KMA summit anchor",
+  "projection": "Local orthographic projection of the WGS84 ellipsoid on its tangent plane; east and true north at anchor. All vertices lie on the reference ellipsoid before DEM height sampling.",
+  "local_east_range_m": [
+    -2500,
+    2500
+  ],
+  "local_north_range_m": [
+    -2500,
+    2500
+  ],
+  "bounds_wgs84_west_south_east_north_deg": [
+    128.077683322,
+    36.863583155,
+    128.133788678,
+    36.908641451
+  ],
+  "corners_wgs84": {
+    "northwest": {
+      "lat_deg": 36.908638141,
+      "lon_deg": 128.077683322
+    },
+    "northeast": {
+      "lat_deg": 36.908638141,
+      "lon_deg": 128.133788678
+    },
+    "southwest": {
+      "lat_deg": 36.863583155,
+      "lon_deg": 128.077699801
+    },
+    "southeast": {
+      "lat_deg": 36.863583155,
+      "lon_deg": 128.133772199
+    }
+  },
+  "anchor": {
+    "lat_deg": 36.886114,
+    "lon_deg": 128.105736,
+    "kma_reference_m": 1094,
+    "dem_bilinear_m": 1009.8403,
+    "dem_integer_m": 1010,
+    "dem_minus_kma_m": -84.1597
+  },
+  "min_m": 128,
+  "max_m": 1012,
+  "min_bilinear_m": 127.9335,
+  "max_bilinear_m": 1012.3836,
+  "tile_zoom": 12,
+  "terrarium_pixel_pitch_at_center_approx_m": 30.5683,
+  "interpolation": "Bilinear at Web Mercator pixel centers (global edge coordinates minus 0.5), across all four neighbors even at tile edges.",
+  "quantization": "floor(bilinear elevation + 0.5), meters; no offset or summit correction",
+  "height_sha256": "fd07daee3f3a8658fcac7fc344768c0b247a41372792393fb0f62b5fc905902f",
+  "source_manifest_sha256": "a00a1ef84acebf0563b6b8c5a5718b910a62e5c1eeb9a43518cbb13806156dd5",
+  "vertical_reference": "Heights as supplied by the Mapzen merged DEM; published SRTM references EGM96. No local benchmark comparison, vertical datum transformation or bare-earth correction.",
+  "attribution": "Terrain tiles by Mapzen, served by AWS Open Data. Elevation courtesy of the U.S. Geological Survey (SRTM, GMTED2010), NASA and NGA. Summit reference: Korea Meteorological Administration.",
+  "usage": "Offline geographic context visualization only; independent of robot navigation and simulation truth."
+}

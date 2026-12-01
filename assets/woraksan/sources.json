@@ -1,0 +1,38 @@
+{
+  "retrieved_utc_date": "2026-11-21",
+  "attribution": "Terrain tiles by Mapzen, served by AWS Open Data. Elevation courtesy of the U.S. Geological Survey (SRTM, GMTED2010), NASA and NGA. Summit reference: Korea Meteorological Administration.",
+  "tiles": [
+    {
+      "z": 12,
+      "x": 3505,
+      "y": 1595,
+      "file": "source_tiles/12/3505/1595.png",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3505/1595.png",
+      "sha256": "195df1c244f90bc975b18f25ffe15499c0e187a65f205ebace577135f4038b5f",
+      "bytes": 59438,
+      "last_modified": "Mon, 20 Nov 2017 13:41:04 GMT",
+      "imagery_sources": "srtm/N36E128.tif, gmted/30N120E_20101117_gmted_mea075.tif"
+    },
+    {
+      "z": 12,
+      "x": 3505,
+      "y": 1596,
+      "file": "source_tiles/12/3505/1596.png",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3505/1596.png",
+      "sha256": "ef10387fd0ebf26b5eea550dff9d1fe1ab393c36a1b732414f2d0736dac78042",
+      "bytes": 53166,
+      "last_modified": "Mon, 20 Nov 2017 13:41:56 GMT",
+      "imagery_sources": "srtm/N36E128.tif"
+    }
+  ],
+  "kma": {
+    "station_id": 59,
+    "pdf_page": 6,
+    "marked_page": 6,
+    "document": "산악예보 API 서비스 활용가이드",
+    "anchor_label": "월악산(정상)",
+    "reference_altitude_m": 1094,
+    "url": "https://apihub.kma.go.kr/getAttachFile.do?fileName=%28250305%29%EC%82%B0%EC%95%85%EC%98%88%EB%B3%B4+API+%EC%84%9C%EB%B9%84%EC%8A%A4+%ED%99%9C%EC%9A%A9%EA%B0%80%EC%9D%B4%EB%93%9C_f.pdf",
+    "document_sha256": "748de9cd7709efb00a6cf4a9a7deb65b404f293f8216a41a88d9938516e7c8d6"
+  }
+}

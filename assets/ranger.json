@@ -1,0 +1,56 @@
+[
+  {
+    "name": "base_link",
+    "vertices": 16353,
+    "triangles": 43456,
+    "offset": 0
+  },
+  {
+    "name": "fr_steering_link",
+    "vertices": 2340,
+    "triangles": 6134,
+    "offset": 358854
+  },
+  {
+    "name": "fr_wheel_link",
+    "vertices": 3030,
+    "triangles": 6881,
+    "offset": 409698
+  },
+  {
+    "name": "fl_steering_wheel_link",
+    "vertices": 2401,
+    "triangles": 6291,
+    "offset": 469164
+  },
+  {
+    "name": "fl_wheel_link",
+    "vertices": 3018,
+    "triangles": 6788,
+    "offset": 521316
+  },
+  {
+    "name": "rl_steering_wheel_link",
+    "vertices": 2317,
+    "triangles": 6061,
+    "offset": 580152
+  },
+  {
+    "name": "rl_wheel_link",
+    "vertices": 3018,
+    "triangles": 6788,
+    "offset": 630420
+  },
+  {
+    "name": "rr_steering_wheel_link",
+    "vertices": 2345,
+    "triangles": 6126,
+    "offset": 689256
+  },
+  {
+    "name": "rr_wheel_link",
+    "vertices": 3030,
+    "triangles": 6881,
+    "offset": 740082
+  }
+]

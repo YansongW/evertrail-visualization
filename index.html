@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN" data-edition="public">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101815" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316241c'/%3E%3Cpath d='m4 24 9-17 6 11 3-6 6 12' fill='none' stroke='%23d0ee89' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <title>EverTrail · 月岳山森林工作台</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./atlas-controls.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 46 32">
+          <path
+            d="m2 27 13-23 9 16 6-11 12 18M11 27l6-10 6 10"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+          /></svg
+        >EverTrail
+      </div>
+      <div class="product">森林仿真工作台</div>
+      <nav>
+        <a href="./replay.html">原生仿真录像</a><button id="sources">数据来源</button>
+        
+      </nav>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <p class="eyebrow">WORAKSAN &nbsp;/&nbsp; FOREST SIMULATOR</p>
+          <h1>月岳山森林</h1>
+          <p id="demWindow" hidden></p>
+        </div>
+        <div class="scene-choice">
+          <button id="seedEditor" type="button">种子地图</button>
+          <div class="mode"><i></i> 浏览器运动学模型 · 前向 180°</div>
+          <label
+            >地形
+            <select id="terrain" aria-label="选择地形并开始新的会话">
+              <option value="synthetic">合成谷地</option>
+              <option value="seeded">种子森林</option>
+              <option value="woraksan">月岳山 DEM 分块</option>
+            </select></label
+          >
+        </div>
+      </div>
+      <div class="workspace">
+        <section class="left">
+          <div class="scene panel">
+            <div class="bar">
+              <div class="tabs" role="group" aria-label="主视图">
+                <button id="tab3d" aria-pressed="true">三维场景</button
+                ><button id="tabMap" aria-pressed="false">场景全貌</button>
+              </div>
+              <span class="scale" id="scale"></span>
+            </div>
+            <div class="viewport">
+              <canvas id="forest" aria-label="三维森林，可拖动旋转和滚轮缩放"></canvas
+              ><canvas id="atlas" aria-label="完整场景地图，可点击选择出发点和目的地" hidden></canvas>
+              <div id="atlasControls"></div>
+              <div class="viewbar" id="viewbar">
+                <label for="camera">视角</label
+                ><select id="camera">
+                  <option value="orbit">环绕</option>
+                  <option value="follow">跟随</option>
+                  <option value="vehicle">车载</option>
+                  <option value="overview">高空</option></select
+                ><label class="cloud"><input type="checkbox" id="cloud" />点云</label>
+              </div>
+              <div class="viewport-note" id="viewportNote">拖动旋转 · 滚轮缩放</div>
+              <div class="fps" id="fps">— FPS</div>
+            </div>
+          </div>
+          <div class="metrics panel" aria-label="浏览器仿真遥测">
+            <div>
+              <label>已行驶</label>
+              <p><strong id="distance">0.0</strong> m</p>
+            </div>
+            <div>
+              <label>距目标</label>
+              <p><strong id="remaining">—</strong> m</p>
+            </div>
+            <div>
+              <label>仿真速度</label>
+              <p><strong id="speed">0.0</strong> m/s</p>
+            </div>
+            <div>
+              <label>任务时钟</label>
+              <p><strong id="elapsed">00:00</strong></p>
+            </div>
+          </div>
+        </section>
+        <aside>
+          <section class="panel mission">
+            <div class="section-title">
+              <h2>浏览器导航任务</h2>
+              <span class="state" id="status" role="status">待启动</span>
+            </div>
+            <form id="taskForm">
+              <label for="instruction">中文目的地指令</label>
+              <div class="command">
+                <datalist id="examples">
+                  <option value="从营地去东侧补给点"></option>
+                  <option value="从营地去林间空地"></option>
+                  <option value="去北坡观景台"></option>
+                  <option value="从 A 点向东走十二米"></option>
+                </datalist>
+                <input
+                  id="instruction"
+                  list="examples"
+                  required
+                  value="从营地去东侧补给点"
+                  autocomplete="off"
+                /><button title="应用指令" aria-label="应用指令">↵</button>
+              </div>
+            </form>
+            <div class="examples" aria-label="选择示例任务">
+              <button type="button" data-task="从林道西口去林道东口">林道通行</button>
+              <button type="button" data-task="从营地去林间空地">林下穿行</button>
+            </div>
+            <div class="points">
+              <button id="chooseA">
+                <b>A</b><span>出发点<strong id="pointA">—</strong></span
+                ><em>选点</em></button
+              ><button id="chooseB">
+                <b>B</b><span>目的地<strong id="pointB">—</strong></span
+                ><em>选点</em>
+              </button>
+            </div>
+            <div class="actions">
+              <button id="run" class="primary">▶ &nbsp;启动任务</button
+              ><button id="reset">↻ &nbsp;重置</button>
+            </div>
+            <div id="message" aria-live="polite">可在场景全貌中点击选点。</div>
+          </section>
+          <section class="panel observe">
+            <div class="section-title">
+              <h2>已观测地图</h2>
+              <span class="unit">LiDAR · IMU</span>
+            </div>
+            <div class="mapwrap">
+              <canvas id="observed" aria-label="基于合成扫描逐步积累的局部观测图"></canvas>
+              <div class="maptag">N ↑</div>
+              <div id="mapscale"></div>
+            </div>
+            <div class="legend">
+              <span class="mint">当前回波</span><span class="amber">行驶轨迹</span
+              ><span class="blue">估计轨迹</span><span class="plan">局部规划</span>
+            </div>
+            <dl>
+              <div>
+                <dt>林道 / 林缘 / 林下</dt>
+                <dd id="terrainSplit">—</dd>
+              </div>
+              <div>
+                <dt>估计位置 E / N</dt>
+                <dd id="position">—</dd>
+              </div>
+              <div>
+                <dt>回波 / 已知面积</dt>
+                <dd id="coverage">—</dd>
+              </div>
+              <div>
+                <dt>IMU 偏航角速度</dt>
+                <dd id="imu">—</dd>
+              </div>
+            </dl>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <dialog id="seedModal" aria-labelledby="seedTitle">
+      <button class="close" type="button" aria-label="关闭">×</button>
+      <p class="eyebrow">EVERTRAIL / FOREST GENERATOR</p>
+      <h2 id="seedTitle">生成种子森林</h2>
+      <form id="seedForm">
+        <div class="seed-grid">
+          <section>
+            <label for="seedText">地图种子</label>
+            <div class="seed-input">
+              <input id="seedText" maxlength="64" required autocomplete="off" /><button
+                id="rollSeed"
+                type="button"
+              >
+                换一个
+              </button>
+            </div>
+            <label for="seedSize">地图大小</label>
+            <select id="seedSize">
+              <option value="auto">随种子选择</option>
+              <option value="large">大 · 1.024 km 边长</option>
+              <option value="xl">超大 · 3.072 km 边长</option>
+              <option value="giant">巨无霸 · 8.192 km 边长</option>
+            </select>
+            <label for="seedRelief">山形</label
+            ><select id="seedRelief">
+              <option value="valley">程序谷地</option>
+              <option value="woraksan">月岳山高程样本 · 合成山形</option>
+            </select>
+            <div class="examples">
+              <button type="button" data-seed="林区-001">晴日</button
+              ><button type="button" data-seed="林区-006">春雨</button
+              ><button type="button" data-seed="林区-009">冬雪</button>
+            </div>
+            <dl id="seedProfile"></dl>
+          </section>
+          <figure>
+            <canvas
+              id="seedPreview"
+              width="360"
+              height="360"
+              aria-label="种子全图预览，包括路网、站点及营地和补给点的位置"
+            ></canvas>
+            <figcaption>北向上 · 米制合成地形 · A 营地 / B 东侧补给点</figcaption>
+          </figure>
+        </div>
+        <div class="seed-footer">
+          <p>相同种子与设置可复现地图，载入后可分享地址。</p>
+          <button id="loadSeed" class="primary">载入森林</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="sourceModal">
+      <button class="close" aria-label="关闭">×</button>
+      <p class="eyebrow">DATA SOURCES</p>
+      <h2>数据来源</h2>
+      <h3>当前地形与植被</h3>
+      <p id="terrainSource">
+        地形、道路、植被和风由程序生成，参考月岳山谷地与混交林。坐标采用场景局部米制平面。比例和地标布局为设计值。
+      </p>
+      
+      <h3>本页实际运行的算法</h3>
+      <p>仿真从已知起点和朝向开始。模型生成带地面与树干类别的理想回波，通过惯性积分和回波匹配估计位置，在观测栅格上搜索下一段路。场景碰撞检查可终止运动。中文指令支持地标和相对位移。双目图像、FAST-LIO2、Nav2 及行人让行恢复属于原生整车实验范围。</p>
+      <p id="sensorMethod">
+        前向 180° 合成扫描含 121 个方位角，量程 24 m，以 4 Hz 更新。IMU 积分与树干回波匹配用于估计平面位姿。导航在
+        1 m 已观测栅格上规划。车体采用 AgileX 官方 Ranger 网格，碰撞使用 1.304 × 0.876 m
+        空载转向包络。帧率按当前浏览器绘制帧计。
+      </p>
+      
+    </dialog>
+    
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
