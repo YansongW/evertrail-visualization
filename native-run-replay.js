@@ -5,6 +5,7 @@ const runId = document.body.dataset.run;
 export const directory = new URL(document.body.dataset.media, document.baseURI);
 export const byId = id => document.getElementById(id);
 const leftCamera = document.body.dataset.camera === 'left';
+const millimetreTravel = leftCamera && document.body.dataset.travelUnit !== 'm';
 const cameraName = leftCamera ? '原生左目' : '原生双目';
 export const video = byId(leftCamera ? 'leftVideo' : 'stereo');
 const videoStatus = byId('videoStatus');
@@ -38,8 +39,8 @@ function positionAtPlaybackTime() {
     else upper = middle;
   }
   const [time, x, y, distance] = rows[lower];
-  const travel = leftCamera ? (distance * 1000).toFixed(3) + ' mm' : distance.toFixed(3) + ' m';
-  readout.textContent = `仿真 ${time.toFixed(2)} s · X ${x.toFixed(leftCamera ? 5 : 3)} m · Y ${y.toFixed(leftCamera ? 5 : 3)} m · 已行驶 ${travel}`;
+  const travel = millimetreTravel ? (distance * 1000).toFixed(3) + ' mm' : distance.toFixed(3) + ' m';
+  readout.textContent = `仿真 ${time.toFixed(2)} s · X ${x.toFixed(millimetreTravel ? 5 : 3)} m · Y ${y.toFixed(millimetreTravel ? 5 : 3)} m · 已行驶 ${travel}`;
 }
 
 async function loadTelemetry() {

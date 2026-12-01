@@ -9,6 +9,13 @@ main{max-width:1060px}main>section{margin:18px 0;padding:clamp(16px,3vw,30px)}h1
 <main>
 <h1>正式策略运行与下载</h1>
 <p>这里的编号对应实际启动过的整车仿真。每个包列出这趟实际录下的话题和控制器。交互地图中的“启动浏览器演示”使用独立的简化控制器，逐趟数据保存在地图页的“本机运行包”。</p>
+<section id="pedestrian" class="panel" aria-labelledby="pedestrian-title">
+<span class="label">Isaac Sim · 工程规划器与 ViPlanner · FAST-LIO2</span>
+<h2 id="pedestrian-title">2.00 m 红色步道 · 行人横穿</h2>
+<p class="reason"><strong>工程组车辆停稳，清场后未恢复、未送达。</strong>行人进入车体走廊后，车辆又行驶 0.120 m，在 0.717 s 内车体与四轮全部停稳。全程记录到 0 次人车接触。</p>
+<p>同场 ViPlanner 组实走 0.209 m，行人进入走廊前车辆未达到有效接近判据，原判 <code>no_yield_trial</code>，未送达。</p>
+<p><a class="download" href="./pedestrian-200.html">工程规划器 · 横穿与四轮停车</a>　<a class="download" href="./pedestrian-viplanner-200.html">ViPlanner · 同场原生回放</a></p>
+</section>
 <section id="viplanner" class="panel" aria-labelledby="viplanner-title">
 <span class="label">Isaac Sim · ViPlanner 转向提案 · FAST-LIO2 控制位姿</span>
 <h2 id="viplanner-title">布局 102 · 两种红色步道路宽</h2>

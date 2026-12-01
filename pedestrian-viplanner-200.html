@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" data-files="run.json left.mp4 left-first.png frame-index.csv.gz telemetry.json events.json motion.json physics.json physics.png download.json">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ViPlanner 行人横穿对照 · EverTrail</title>
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./native-run-replay.css"><link rel="stylesheet" href="./pedestrian-replay.css">
+</head>
+<body data-run="vip-pedclear-native-200-102-r01" data-media="./native/pedestrian-viplanner-200/" data-camera="left" data-travel-unit="m">
+<header><div class="brand">EverTrail</div><nav><a href="./runs.html">运行与下载</a><a href="./">交互地图</a></nav></header>
+<main>
+  <section class="intro">
+    <p class="source">Isaac Sim · Ranger 整车 · ViPlanner 转向提案</p>
+    <h1>行人横穿 · ViPlanner 同场对照</h1>
+    <p class="identity"><code>vip-pedclear-native-200-102-r01</code><span>布局 102 · 车头单台前向 180° 雷达 · 双目感知 · FAST-LIO2 定位</span></p>
+    <p class="reason"><strong>未形成可评分的让行，未送达。</strong>行人进入车体走廊前，车辆未达到有效接近判据，独立判卷为 <code>no_yield_trial</code>。占道时车辆距出发点仅 0.398 mm，5.500 s 才首次超过 0.03 m/s，7.233 s 出现持续物理静止。18.400 s，控制器以“无可观测通路”终止任务。</p>
+    <dl class="run-metrics">
+      <div><dt>路径获 Nav2 接收</dt><dd>3 条</dd></div><div><dt>最近采样人车间隙</dt><dd>0.576 m</dd></div>
+      <div><dt>车体累计行程</dt><dd>0.209 m</dd></div><div><dt>剩余目标距离</dt><dd>6.183 m</dd></div>
+    </dl>
+  </section>
+  <section id="crossing" aria-labelledby="watchTitle">
+    <h2 id="watchTitle">横穿过程回放</h2>
+    <div class="ped-player">
+      <figure class="sensor"><h3>前左目 · ROS 原始灰度曝光</h3>
+        <p class="waiting" id="videoStatus" role="status">正在读取左目视频…</p>
+        <video id="leftVideo" hidden controls playsinline preload="metadata" aria-label="前左目原始灰度曝光"></video>
+        <figcaption id="videoInfo">按原始曝光时间播放</figcaption>
+        <div class="telemetry"><span>导航后验真值 · 车体位置与累计行程</span><output id="readout">等待同步采样</output></div>
+      </figure>
+      <figure class="sensor"><h3>人车相对位置 · 事后物理真值</h3>
+        <canvas id="crossingMap" width="560" height="340" role="img" aria-label="横穿处局部俯视图，按当前时刻绘出车辆包络与行人位置"></canvas>
+        <figcaption>朝上为道路前方。绿框为随车转动的空载导航包络，虚线为直路车体走廊；橙点为行人原点，横线为人体碰撞几何的横向范围。</figcaption>
+        <div class="telemetry"><span>九个车体碰撞部件与人体碰撞几何的最近间隙</span><output id="gapReadout">等待独立几何采样</output></div>
+      </figure>
+    </div>
+    <div class="event-box" id="eventPicker" hidden>
+      <label for="eventSelect">跳到实录事件</label><select id="eventSelect"></select>
+      <div class="event-actions"><button type="button" id="atEvent">定位事件时刻</button><button type="button" id="atExposure">查看对应左目原帧</button></div>
+      <output id="eventDetails"></output>
+    </div>
+    <div class="event-box" id="modelPicker" hidden>
+      <label for="modelSelect">ViPlanner 实录提案</label><select id="modelSelect"></select>
+      <div class="event-actions"><button type="button" id="modelExposure">查看模型输入左目帧</button><button type="button" id="modelDecision">定位提案时刻</button></div>
+      <output id="modelDetails"></output>
+    </div>
+    <p>本趟生成 70 次提案，通过通行检查 5 次，Nav2 接收 3 条路径。每次提案可回看对应的真实左目输入。</p>
+    <p>前左目向下俯视，行人穿过时可见部分腿脚与影子。相机曝光、控制日志和 60 Hz 物理步各有独立时戳。未与曝光重合的事件可回看此前最近一帧。相机与行人的关联来自事后双目重建点与人体几何的匹配。</p>
+  </section>
+  <section id="motion" class="more" aria-labelledby="motionTitle">
+    <h2 id="motionTitle">行人、车体与四轮的同步采样</h2>
+    <p>下图按物理时间绘制。点选曲线可移动录像，拖动播放器也会移动时间指针。人车位置、轮速与几何间隙仅用于事后核查。</p>
+    <div id="motionPanel" hidden>
+      <div class="plot-head"><span>仿真时间（秒）</span><div><button type="button" id="interactionWindow" aria-pressed="true">横穿 0–16 s</button><button type="button" id="fullWindow" aria-pressed="false">整趟 60 s</button></div></div>
+      <canvas id="motionPlot" width="1000" height="254" role="img" aria-label="行人横向位置、车体速度及四个车轮角速度与时间的关系"></canvas>
+      <div class="wheel-key" aria-label="车轮曲线颜色"><span>左前轮</span><span>右前轮</span><span>左后轮</span><span>右后轮</span></div>
+      <div class="telemetry"><span>当前物理采样</span><output id="poseReadout"></output><output id="wheelReadout"></output></div>
+    </div>
+    <p id="motionStatus" role="status">正在读取逐物理步记录…</p>
+    <figure class="paired-figure" data-optional-file="physics.png" hidden>
+      <a href="./native/pedestrian-viplanner-200/physics.png"><img data-filename="physics.png" alt="独立重建的行人横向范围、车身与轮缘速度及停车时序"></a>
+      <figcaption>独立复算原始物理记录。<a href="./native/pedestrian-viplanner-200/physics.png">打开原尺寸图</a> · <a href="./native/pedestrian-viplanner-200/physics.json">查看判据与数值</a></figcaption>
+    </figure>
+    <p>全程 3,600 个物理步未记录人车接触。599 个几何采样中的最小间隙为 0.576 m。清场后，10.417 s 的两视角事后核查给出了通路证据。车辆在行人占用后仍有运动。原任务清场后没有选出经验证的新路径，也没有产生可验证的复起。原任务 13 项判据通过 10 项，综合接触判据、经过全部弯段和抵达终点均保留原判失败。</p>
+  </section>
+  <section class="more" aria-labelledby="archiveTitle">
+    <h2 id="archiveTitle">本趟数据与下载</h2><p id="publicArchiveStatus">公开包与校验值待就绪。</p>
+    <a id="publicArchiveLink" class="archive" hidden>匿名下载本趟运行包</a><p id="publicArchiveDigest" class="digest" hidden></p>
+    <p class="comparison-links"><a id="runManifest" hidden href="./native/pedestrian-viplanner-200/run.json">运行与传感器清单</a>
+      <a id="frameIndex" hidden href="./native/pedestrian-viplanner-200/frame-index.csv.gz">原始曝光时戳与帧索引</a>
+      <a data-optional-file="events.json" hidden href="./native/pedestrian-viplanner-200/events.json">事件与原始帧映射</a>
+      <a data-optional-file="motion.json" hidden href="./native/pedestrian-viplanner-200/motion.json">逐步人车与四轮记录</a>
+      <a data-optional-file="telemetry.json" hidden href="./native/pedestrian-viplanner-200/telemetry.json">车体真值轨迹与里程</a></p>
+    <p><a href="./pedestrian-200.html">查看同场工程规划器运行</a> · <a href="./runs.html">返回运行列表</a></p>
+  </section>
+</main><script type="module" src="./pedestrian-replay.js"></script>
+</body></html>

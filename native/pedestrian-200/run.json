@@ -1,0 +1,133 @@
+{
+  "run": "vip-pedclear-base-200-102-r01",
+  "schema_version": 1,
+  "source_commit": "04987a6d143fa2af7ddc97295e8f1ac539b022d7",
+  "controller": "Engineering first-visit planner; FAST-LIO control pose; no VIPlanner policy in this baseline.",
+  "road_width_m": 2.0,
+  "left_video": {
+    "file": "left.mp4",
+    "bytes": 1251541,
+    "sha256": "a1a4c920a84f78b8873c9734e22240249bb79a3e92fdf981e125250636bfa992",
+    "frames": 599,
+    "width": 848,
+    "height": 480,
+    "fps": 10.002787323356175,
+    "variable_frame_rate": true,
+    "codec": "H.264 / High",
+    "h264_level": 4.0,
+    "pixel_format": "yuv420p",
+    "first_stamp_ns": 133333340,
+    "last_stamp_ns": 59916669791,
+    "exposure_span_s": 59.783336451,
+    "duration_s": 59.883336,
+    "final_frame_hold_s": 0.1,
+    "max_absolute_pts_rounding_ns": 499,
+    "all_sample_pts_and_durations_verified": true,
+    "full_decode_verified": true,
+    "source_topic": "/sensors/stereo/left/compressed",
+    "encoding": "Native ROS mono8 PNGs transcoded to lossy H.264 CRF 23, no interpolation.",
+    "source_role": "Front left down-facing navigation camera; the original optical image has no annotations."
+  },
+  "poster": {
+    "file": "left-first.png",
+    "bytes": 233958,
+    "sha256": "96257fde26a6bae9f48e37c15b8c0d4b92a43df800227f557ac2ffde83bfb063"
+  },
+  "frame_index": {
+    "file": "frame-index.csv.gz",
+    "bytes": 74945,
+    "sha256": "89760ee82a68959b022c98d3fcf0be1024023891a26604e7356fc354739207fe"
+  },
+  "events": {
+    "file": "events.json",
+    "bytes": 34965,
+    "sha256": "94a16f8309cd8c5ac2f5b76a6801936bd4378dd3ffa15a0de24c4acface7a132"
+  },
+  "motion": {
+    "file": "motion.json",
+    "bytes": 1163952,
+    "sha256": "fa08a20510b47bd48ad79421c2927fda304d314eaac4f42a589243e57f39f10f"
+  },
+  "counts": {
+    "scans": 599,
+    "finite_points": 3103291,
+    "rear_points": 0,
+    "imu_messages": 3600,
+    "recorded_left": 599,
+    "recorded_right": 599,
+    "paired": 599,
+    "logged_used_pairs": 55
+  },
+  "metrics": {
+    "travel_m": 0.5959754593362431,
+    "endpoint_m": 5.867024985979038,
+    "min_margin_m": 0.552691143684487,
+    "outside_samples": 0,
+    "samples": 599,
+    "terminal_motion_m": 0.0,
+    "collision_count": 0,
+    "terminal_sim_s": 14.666667431,
+    "terminal_reason": "observed_blockage",
+    "goal_reached": false,
+    "mission_passed": false
+  },
+  "mission_checks": {
+    "first_visit_goal": true,
+    "sensor_only": true,
+    "monitoring": true,
+    "contact_free": false,
+    "physical_trace": true,
+    "full_envelope_clear": true,
+    "stopped": true,
+    "destination_only": true,
+    "reached": false,
+    "all_bends": false,
+    "no_oracle_mode": true,
+    "map_expanded": true,
+    "continuous_sensing": true
+  },
+  "ground_truth_used_for_control": false,
+  "runtime_safety_violation": "Simulation runtime failure: RuntimeError: Nav2 produced insufficient motion: 0.601997 m",
+  "endpoint_checks": {
+    "one_forward_lidar_publisher": true,
+    "scan_to_fastlio_and_planner": true,
+    "imu_to_fastlio": true,
+    "fastlio_to_adapter": true,
+    "lio_to_controller": true,
+    "tf_to_planner": true,
+    "lio_tf": true,
+    "no_visual_control": true,
+    "both_native_optics_to_planner": true,
+    "smoothed_command_to_physics": true
+  },
+  "camera": {
+    "width": 848,
+    "height": 480,
+    "baseline_m": 0.05,
+    "mount_x_m": 0.65,
+    "mount_z_m": 0.6,
+    "pitch_deg": 65
+  },
+  "source_hashes": {
+    "evidence_manifest.json": "ad436ef9046b3466d061f259cef11e3de972a8228bb1a9360b09cb154e1ee54e",
+    "assessment/pedestrian-score.json": "b94636aad9eb4c17cd1d3ab773d1ab3619a1ce5a1e9673add0e54662ee462d26",
+    "assessment/score.json": "d912d2d351489a4faa01fd2b1a466be0dc733f4c1ce378b4b64696a8ec40d0f7",
+    "pedestrian-trace.jsonl": "bdcd5c85188580234d896157a42a2d665737e195fd8cdeb692de1e23322efff5",
+    "pedestrian-geometry.json": "9399fac721781e8229a959f32bf689dcb647504471aa473ea10953571bbb0b19",
+    "offtrail_decisions.jsonl": "b8ec85f389a2dfda427d33888aa38fb53d711690a04d7db55a20413b03311264",
+    "dynamics.csv": "467da55c9a45a454de57e22b6bcf9b92b4930e2b288944be76f114332fd8d0cd",
+    "output/output_0.mcap": "7eb823e4f2c989cee9eb27d08c77fd6d176b12f6cdc22d2cac78e6d08432d315",
+    "output/metadata.yaml": "ce12cf082899bf64453cddaebf8862184f766de7c55179a54747f2a15a53637a",
+    "stereo-camera.json": "de4acc7661a21802a96aefe9bd6099145b5b15074c00c4c7de819720047ab949",
+    "analysis/front180_inputs.json": "5894cf046094b7cf4f12451a4d82398b8a203f19c460d6159339cd780ab4b0c0",
+    "analysis/mission_metrics.json": "c11a39274d0f42987499411c28c631da6e876127c64e7e02bc37ae61b070e45e",
+    "analysis/navigation_metrics.json": "342c5fc552355ace4add02a5e18c562bb961b38a2fbe6f3aec1c2e261f69734d",
+    "resolved_scene_spec.json": "5780d177c62fc8d2130d7f63379c1bfcdf64ca36afd2e9d516658248d1459359",
+    "ready.json": "3428af21dc941c872c893b5cfb84e114372a2f2e30a1d051f2caceb0a68f3775",
+    "validation.json": "d7ec96019283cfc1147744f146634b6cd2fd7c94469ed7ce7d0ff1730edecb74",
+    "mission-progress.json": "b4a6d3166206c9ef0ce4be1779d05fa89d4e000d718eb861f7f580e734835d84",
+    "status": "7f066772e911955908b12c2262f61d5b7e4744fffa8d39405de22b99d0968e9e",
+    "collisions.json": "0085602a1b1444768466622f092ce1a524883e943abe45fc58665a77c8431422",
+    "lio-native-graph.json": "1b67fc10dc7dfc9f57afaf5ee2961252ec413f2db9e711edca470b5b77f2f348"
+  }
+}
