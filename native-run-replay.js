@@ -4,7 +4,9 @@ export const hasFile = name => available === null || available.has(name);
 const runId = document.body.dataset.run;
 export const directory = new URL(document.body.dataset.media, document.baseURI);
 export const byId = id => document.getElementById(id);
-export const video = byId('stereo');
+const leftCamera = document.body.dataset.camera === 'left';
+const cameraName = leftCamera ? '原生左目' : '原生双目';
+export const video = byId(leftCamera ? 'leftVideo' : 'stereo');
 const videoStatus = byId('videoStatus');
 const readout = byId('readout');
 let telemetry;
@@ -36,7 +38,8 @@ function positionAtPlaybackTime() {
     else upper = middle;
   }
   const [time, x, y, distance] = rows[lower];
-  readout.textContent = `仿真 ${time.toFixed(2)} s · X ${x.toFixed(3)} m · Y ${y.toFixed(3)} m · 已行驶 ${distance.toFixed(3)} m`;
+  const travel = leftCamera ? (distance * 1000).toFixed(3) + ' mm' : distance.toFixed(3) + ' m';
+  readout.textContent = `仿真 ${time.toFixed(2)} s · X ${x.toFixed(leftCamera ? 5 : 3)} m · Y ${y.toFixed(leftCamera ? 5 : 3)} m · 已行驶 ${travel}`;
 }
 
 async function loadTelemetry() {
@@ -52,7 +55,9 @@ async function loadTelemetry() {
     }
     telemetry = data;
     positionAtPlaybackTime();
-    for (const button of byId('moments').querySelectorAll('button')) {
+    const moments = byId('moments');
+    if (!moments) return;
+    for (const button of moments.querySelectorAll('button')) {
       // MP4 timestamps are microsecond integers. Seek at or just after the event.
       const relative = Number(button.dataset.simTime) - data.video_origin_sim_s;
       const playbackTime = Math.ceil(relative * 1e6) / 1e6;
@@ -62,7 +67,7 @@ async function loadTelemetry() {
         video.currentTime = playbackTime;
       });
     }
-    byId('moments').hidden = false;
+    moments.hidden = false;
   } catch {
     readout.textContent = '时间对齐的真值采样暂不可用';
   }
@@ -75,6 +80,7 @@ function showArchive(prefix, archive) {
   let url;
   try { url = new URL(archive.url); } catch { return; }
   const link = byId(prefix + 'Link');
+  if (!link) return;
   link.href = url.href;
   link.textContent += ' · ' + (archive.bytes / 1e6).toFixed(1) + ' MB';
   link.hidden = false;
@@ -106,29 +112,40 @@ async function loadRun() {
     run = await getJson('run.json');
     if (run.run !== runId) throw new Error('run');
   } catch {
-    videoStatus.textContent = '本趟原生双目回放尚未就绪。';
+    videoStatus.textContent = '本趟' + cameraName + '回放尚未就绪。';
     readout.textContent = '等待本趟原生录像';
     return;
   }
   byId('runManifest').hidden = false;
-  showArchive('publicArchive', run.public_archive);
+  if (leftCamera) {
+    if (hasFile('download.json')) {
+      getJson('download.json').then(entry => showArchive('publicArchive', entry)).catch(() => {});
+    }
+  } else {
+    showArchive('publicArchive', run.public_archive);
+  }
   showArchive('originalArchive', run.original_archive);
   const rgb = run.rgb_reference?.file;
-  if (run.frame_index?.file === 'frame-index.csv.gz' && hasFile('frame-index.csv.gz')) byId('frameIndex').hidden = false;
-  if (rgb === 'rgb-left.mp4' && hasFile(rgb)) {
+  if ((leftCamera || run.frame_index?.file === 'frame-index.csv.gz') && hasFile('frame-index.csv.gz')) byId('frameIndex').hidden = false;
+  if (!leftCamera && rgb === 'rgb-left.mp4' && hasFile(rgb)) {
     byId('rgbLink').href = new URL(rgb, directory);
     byId('rgbRow').hidden = false;
   }
-  if (run.stereo_video?.file !== 'stereo.mp4' || !hasFile('stereo.mp4')) {
-    videoStatus.textContent = '本趟原生双目回放尚未就绪。';
+  const camera = leftCamera ? run.left_video : run.stereo_video;
+  const movie = leftCamera ? 'left.mp4' : 'stereo.mp4';
+  if (camera?.file !== movie || !hasFile(movie)) {
+    videoStatus.textContent = '本趟' + cameraName + '回放尚未就绪。';
     readout.textContent = '等待本趟原生录像';
     return;
   }
-  if (hasFile('stereo-first.png') && run.stills?.some(frame => frame.file === 'stereo-first.png')) {
+  if (leftCamera && hasFile('left-first.png')) {
+    video.poster = new URL('left-first.png', directory);
+  } else if (!leftCamera && hasFile('stereo-first.png') && run.stills?.some(frame => frame.file === 'stereo-first.png')) {
     video.poster = new URL('stereo-first.png', directory);
   }
-  const camera = run.stereo_video;
-  if (Number.isInteger(camera.frames) && camera.native_pixels_per_eye?.length === 2) {
+  if (leftCamera && Number.isInteger(camera.frames)) {
+    byId('videoInfo').textContent = `${camera.frames} 帧原生左目灰度图像 · ${camera.width} × ${camera.height} · 按 ROS 曝光时戳播放`;
+  } else if (Number.isInteger(camera.frames) && camera.native_pixels_per_eye?.length === 2) {
     const [width, height] = camera.native_pixels_per_eye;
     byId('videoInfo').textContent = `${camera.frames} 对同步灰度图像 · 左 / 右各 ${width} × ${height} · 底栏显示原始采集时刻。可在播放器中拖动时间。`;
   }
@@ -140,11 +157,11 @@ async function loadRun() {
   video.addEventListener('error', () => {
     video.hidden = true;
     videoStatus.hidden = false;
-    videoStatus.textContent = '原生双目视频暂时无法播放，可在运行清单中核对来源。';
+    videoStatus.textContent = cameraName + '视频暂时无法播放，可在运行清单中核对来源。';
     readout.textContent = '等待可播放的时间轴';
   });
   for (const event of ['timeupdate','seeking','seeked']) video.addEventListener(event, positionAtPlaybackTime);
   video.hidden = false;
-  video.src = new URL('stereo.mp4', directory);
+  video.src = new URL(movie, directory);
 }
 loadRun();

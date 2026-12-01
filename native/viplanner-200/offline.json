@@ -1,0 +1,143 @@
+{
+  "run": "vip-lio-native-200-102-r02",
+  "source_revision": "171b6f562d800696a18b75352c8f8b8e88d0116d",
+  "source_directory": "results/summary/front180_stereo/drive/red-path-front-mount/delivery/observed-steering",
+  "manifest_sha256": "d01a11e0f48ac9b88f9d0e7c793c3f96829b179e3660755584d7be7e4d2cd229",
+  "source_file_sha256": {
+    "wide.json.gz": "239239ade71864480253f1ea5321b549865434af4631590040243bcd0ee81e84",
+    "wide-view.json.gz": "297187185c56efd0491f659c5cd2703527ed928ee0aaeee94ed1ecdaf99c6dd7",
+    "wide-ranker.json.gz": "4cb8aea07be40b7a4e19cdddd5ba3ddb2e5a305ca6d99c9a81ecaae11bea64e1",
+    "visibility.png": "49ece025bcd224a62417e2c4c220f07e506826b7c0914782d4c37d525598bf66"
+  },
+  "scope": "Eight separate frozen observations. Alternative paths were never driven.",
+  "recorded_proposals": 40,
+  "recorded_nav2_paths": 0,
+  "actual_original_body": {
+    "travel_m": 0.0003026148435544152,
+    "endpoint_m": 6.350896666775498,
+    "min_margin_m": 0.5608064887361359,
+    "outside_samples": 0,
+    "samples": 599,
+    "terminal_motion_m": 0.0,
+    "collision_count": 0
+  },
+  "moments": [
+    {
+      "decision_ns": 3233333501,
+      "policy_exposure_ns": 2733333475,
+      "policy_left_sha256": "760de4286563eae7db79b91eefc511182941eb819168f585ed47cbf57f1c4b87",
+      "recorded_map_cdr_sha256": "7849ea8aa09565a1c2ea3c385fba1d153f4c0b1f5ad8971f92a527aca0ce80ab",
+      "native_guard_reason": "no_observed_passage",
+      "model_curvature_per_m": 0.1418675805670878,
+      "unsupported_rear_right_ground_distance_m": 0.644980619863884,
+      "stereo_ground_cells_on_left_shoulder": 29,
+      "stereo_ground_cells_on_right_shoulder": 25,
+      "stereo_ground_cells_in_bend": 0,
+      "offline_straight_m": 0.4,
+      "offline_projected_goal_gain_m": 0.3251190431641513
+    },
+    {
+      "decision_ns": 4400000229,
+      "policy_exposure_ns": 3816666865,
+      "policy_left_sha256": "83085cd5af90097c8c4249eb9c939e856c5adb9fe7df9820886ce63331c0d0a3",
+      "recorded_map_cdr_sha256": "6ab62f4ec07e4692e3419f435e1bbb8b3394b7631dfd8440255c4f52b7896c15",
+      "native_guard_reason": "no_observed_passage",
+      "model_curvature_per_m": 0.13692741954898033,
+      "unsupported_rear_right_ground_distance_m": 0.644980619863884,
+      "stereo_ground_cells_on_left_shoulder": 29,
+      "stereo_ground_cells_on_right_shoulder": 28,
+      "stereo_ground_cells_in_bend": 0,
+      "offline_straight_m": 0.4000000000000001,
+      "offline_projected_goal_gain_m": 0.32525795364388976
+    },
+    {
+      "decision_ns": 5566666956,
+      "policy_exposure_ns": 5016666928,
+      "policy_left_sha256": "0caa8128acc7b07538aa8a3be8c2c31efeb180b95460a0418ac6514b62f5fd59",
+      "recorded_map_cdr_sha256": "568e23e59b0ee532e89008c1ba5fb58b9e7af53c38d475f14f4a60bc3335a25a",
+      "native_guard_reason": "no_observed_passage",
+      "model_curvature_per_m": 0.1355066942171888,
+      "unsupported_rear_right_ground_distance_m": 0.644980619863884,
+      "stereo_ground_cells_on_left_shoulder": 29,
+      "stereo_ground_cells_on_right_shoulder": 26,
+      "stereo_ground_cells_in_bend": 0,
+      "offline_straight_m": 0.4,
+      "offline_projected_goal_gain_m": 0.32519178489192324
+    },
+    {
+      "decision_ns": 6733333684,
+      "policy_exposure_ns": 6216666990,
+      "policy_left_sha256": "c22cd59c78be7204747f08ca2726d3f39d1d884a9bb1b45a0e3219ffee866c52",
+      "recorded_map_cdr_sha256": "15eca9973f6a0d466a812a8d536ff1d0668124b718c050c9a543e215909d5f74",
+      "native_guard_reason": "no_observed_passage",
+      "model_curvature_per_m": 0.13788381606186106,
+      "unsupported_rear_right_ground_distance_m": 0.644980619863884,
+      "stereo_ground_cells_on_left_shoulder": 29,
+      "stereo_ground_cells_on_right_shoulder": 25,
+      "stereo_ground_cells_in_bend": 0,
+      "offline_straight_m": 0.4,
+      "offline_projected_goal_gain_m": 0.3252066991928624
+    },
+    {
+      "decision_ns": 7900000412,
+      "policy_exposure_ns": 7316667048,
+      "policy_left_sha256": "a8748299a9aad75b0bbdd67f916a0e57492849c4dd22ec61a2b08f7eb8cc0998",
+      "recorded_map_cdr_sha256": "cadda7c58eaf4008c2b192f6dbb70d816e57ff928d6e8f3a905af5aad568f0aa",
+      "native_guard_reason": "no_observed_passage",
+      "model_curvature_per_m": 0.13468944558919718,
+      "unsupported_rear_right_ground_distance_m": 0.644980619863884,
+      "stereo_ground_cells_on_left_shoulder": 29,
+      "stereo_ground_cells_on_right_shoulder": 27,
+      "stereo_ground_cells_in_bend": 0,
+      "offline_hold": "unconfirmed_road_surface"
+    },
+    {
+      "decision_ns": 9066667139,
+      "policy_exposure_ns": 8533333778,
+      "policy_left_sha256": "18bf1f5b1b787957628bbd7640f122b791b48326d1fcfc5131778d2a56c95c17",
+      "recorded_map_cdr_sha256": "e631a50c5e114c3d825547f84c591870a190a649c28ec44a1b2dbcaf8567ec82",
+      "native_guard_reason": "no_observed_passage",
+      "model_curvature_per_m": 0.13783208821962106,
+      "unsupported_rear_right_ground_distance_m": 0.644980619863884,
+      "stereo_ground_cells_on_left_shoulder": 29,
+      "stereo_ground_cells_on_right_shoulder": 26,
+      "stereo_ground_cells_in_bend": 0,
+      "offline_straight_m": 0.39999999999999997,
+      "offline_projected_goal_gain_m": 0.32511165941713305
+    },
+    {
+      "decision_ns": 10233333867,
+      "policy_exposure_ns": 9716667173,
+      "policy_left_sha256": "a6efc8ea830abd410ddc8124de428000c82ab378a72511c968e88468acbcbc83",
+      "recorded_map_cdr_sha256": "3744358326237de671e30c4b674ae9a2ed600fb775b8cb804e25dc89d7b057a8",
+      "native_guard_reason": "no_observed_passage",
+      "model_curvature_per_m": 0.1435774030901185,
+      "unsupported_rear_right_ground_distance_m": 0.8039900496896712,
+      "stereo_ground_cells_on_left_shoulder": 29,
+      "stereo_ground_cells_on_right_shoulder": 26,
+      "stereo_ground_cells_in_bend": 0,
+      "offline_straight_m": 0.4,
+      "offline_projected_goal_gain_m": 0.3250150545292829
+    },
+    {
+      "decision_ns": 11400000594,
+      "policy_exposure_ns": 10816667230,
+      "policy_left_sha256": "02d59e280cf5fa547c67afec4d85cbe4b35576c0bb5664ae054fa69efd796e60",
+      "recorded_map_cdr_sha256": "39b751f09224bf12b4a4b51b6d5c9be3246788fabf063cea7bbe67a0cf1e8499",
+      "native_guard_reason": "no_observed_passage",
+      "model_curvature_per_m": 0.136842499359849,
+      "unsupported_rear_right_ground_distance_m": 0.644980619863884,
+      "stereo_ground_cells_on_left_shoulder": 29,
+      "stereo_ground_cells_on_right_shoulder": 27,
+      "stereo_ground_cells_in_bend": 0,
+      "offline_straight_m": 0.39999999999999997,
+      "offline_projected_goal_gain_m": 0.32500762939382266
+    }
+  ],
+  "image": {
+    "file": "offline.png",
+    "left": "Recorded policy mono8 exposure at 2.733 s.",
+    "middle": "Retrospective survey labels on stereo-measured ground.",
+    "right": "Counterfactual footprints on the map at 3.233 s."
+  }
+}

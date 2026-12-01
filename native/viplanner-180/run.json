@@ -1,0 +1,151 @@
+{
+  "run": "vip-lio-native-180-102-r02",
+  "schema_version": 1,
+  "source_commit": "04987a6d143fa2af7ddc97295e8f1ac539b022d7",
+  "road_width_m": 1.8,
+  "left_video": {
+    "file": "left.mp4",
+    "bytes": 662056,
+    "sha256": "e3d47fdd546c6081bcb34ff4ba8765f65401f563416bc2229e7c322688fa63b5",
+    "frames": 599,
+    "width": 848,
+    "height": 480,
+    "fps": 10.002787323356175,
+    "variable_frame_rate": true,
+    "codec": "H.264 / High",
+    "h264_level": 4.0,
+    "pixel_format": "yuv420p",
+    "first_stamp_ns": 133333340,
+    "last_stamp_ns": 59916669791,
+    "exposure_span_s": 59.783336451,
+    "duration_s": 59.883336,
+    "final_frame_hold_s": 0.1,
+    "max_absolute_pts_rounding_ns": 500,
+    "all_sample_pts_and_durations_verified": true,
+    "full_decode_verified": true,
+    "source_topic": "/sensors/stereo/left/compressed",
+    "source_encoding": "mono8; png compressed mono8",
+    "source_role": "Native left camera used for stereo disparity and VIPlanner inference.",
+    "encoding": "CPU H.264 CRF 23, lossy VFR; one output frame per recorded exposure."
+  },
+  "poster": {
+    "file": "left-first.png",
+    "bytes": 239606,
+    "sha256": "f130c73a9e6b5803d6a9a40e3a692058f8eab47794a6d960cc66d2a9dae83966"
+  },
+  "frame_index": {
+    "file": "frame-index.csv.gz",
+    "bytes": 75028,
+    "sha256": "598803e8aba8f8f5827bb7c61ead211cced97cce57a6c0f70769f5bcf38082f9"
+  },
+  "decisions": {
+    "file": "decisions.json",
+    "bytes": 407303,
+    "sha256": "bbb36b19c33b5e6b5613b27321bb505718c006d5a8a3f3d4dcc1f812bda8f0d3"
+  },
+  "metrics": {
+    "travel_m": 0.0003020763261037716,
+    "endpoint_m": 6.350897037424679,
+    "min_margin_m": 0.46080593591410446,
+    "outside_samples": 0,
+    "samples": 599,
+    "terminal_motion_m": 0.0,
+    "collision_count": 0,
+    "proposals": 40,
+    "guard_admitted": 0,
+    "accepted_nav2_paths": 0,
+    "terminal_sim_s": 11.400000594000002,
+    "terminal_reason": "no_observed_passage",
+    "goal_reached": false,
+    "mission_passed": false
+  },
+  "counts": {
+    "scans": 483,
+    "finite_points": 2424178,
+    "rear_points": 0,
+    "imu_messages": 3600,
+    "recorded_left": 599,
+    "recorded_right": 599,
+    "paired": 599,
+    "logged_used_pairs": 41
+  },
+  "mission_checks": {
+    "first_visit_goal": true,
+    "sensor_only": true,
+    "monitoring": true,
+    "contact_free": false,
+    "physical_trace": true,
+    "full_envelope_clear": true,
+    "stopped": true,
+    "destination_only": true,
+    "reached": false,
+    "all_bends": false,
+    "no_oracle_mode": false,
+    "map_expanded": true,
+    "continuous_sensing": false
+  },
+  "ground_truth_used_for_control": false,
+  "runtime_safety_violation": "Simulation runtime failure: RuntimeError: Nav2 produced insufficient motion: 0.000399 m",
+  "worst_stream_gaps_s": {
+    "lidar": 1.7333334240000013,
+    "imu": 0.01666666800000627,
+    "odom": 1.71667025,
+    "map": 0.5500000290000031
+  },
+  "maximum_stream_gaps_s": {
+    "lidar": 0.5,
+    "imu": 0.2,
+    "odom": 0.5,
+    "map": 2.0
+  },
+  "control_odometry": [
+    "/localization/lio/odom",
+    "/localization/lio/odom",
+    "/localization/lio/odom"
+  ],
+  "endpoint_checks": {
+    "one_forward_lidar_publisher": true,
+    "scan_to_fastlio_and_planner": true,
+    "imu_to_fastlio": true,
+    "fastlio_to_adapter": true,
+    "lio_to_controller": true,
+    "tf_to_planner": true,
+    "lio_tf": true,
+    "no_visual_control": true,
+    "both_native_optics_to_planner": true,
+    "smoothed_command_to_physics": true
+  },
+  "frozen_runtime_files": 1183,
+  "policy_overlay_sha256": {
+    "scripts/live_terrain_goal_client.py": "3a2e6f7ad0970d3624ad3e03ddb904d1940370d9f7da5ce6fe48bae206a3d328",
+    "scripts/stereo/live_perception.py": "05af93f442fb016c323b029b56d05b6fe5414e7aba3201c8f0c4abced8f17fd6",
+    "scripts/viplanner_native/adapter.py": "ea92b1cce59d9f104a7506c2aa48caf1b2b55d890f631d85832c92208700e2d9",
+    "scripts/viplanner_native/model.py": "c321c10ff63e84bfd6e1c032c7e0b8e16790b4982757d4aadfdc76a3bcacd40d",
+    "scripts/viplanner_native/worker.py": "14baf4e75a37339c9a0323e6c77167aaa004ced49a8f34c470defac8f03fcb7f",
+    "src/woraksan_poc/live_terrain.py": "b6e51c6006863ad7ff7ed7b995f959d5ea3de4b101c970f225154eef63372274"
+  },
+  "model_environment_sha256": "f97e4fcf741f717de79880424bc69a40e4123a5733ad51c8e00944e45f487f9c",
+  "source_hashes": {
+    "evidence_manifest.json": "7d4e31eda82dc105c6ae5ec9db452186cfef276dadff113cceb45f9ffbab439e",
+    "exports/completion-verification.json": "9ef34428a3c957c616a31af4a3b8416ba47f5ac0037b7b849b239fd1594b3ba1",
+    "exports/score.json": "b1d75f155e0b963532c5b3b2cd73a9ad45c8f4b9cc4edd986bc5f8a550529c93",
+    "exports/endpoint-witness.json": "bfa545f6318f3c99ecf314263ce43bcee4ad74f63447fcc52bf1e7d4928d8137",
+    "exports/official-first-visit.json": "9b22e19a667ff46392374e43d54902fb66d0484d7473ff970870144855d351d7",
+    "exports/lidar-source.json": "ca13542f4716933b14171e59cb770b7bae16cbd830f71468b2417c662a1049f7",
+    "output/output_0.mcap": "a0f26bf3c5ebe63e638afe1d915fe8dcb2596813dcc37a5d4ac7c5f07d0cafe0",
+    "output/metadata.yaml": "75db4c41f881de71355234cb3cf99c63f5cef03ce87416ae47c999e42373e694",
+    "offtrail_decisions.jsonl": "55ebfb2a2466aa3c1a4d3e1d7140129b8697fe42145b7a6c5f83079db44dcc87",
+    "dynamics.csv": "0832fc947968c97e59022377efcfff709bbd564adb23200b4acb64246d67ed16",
+    "resolved_scene_spec.json": "db79e7f5383a818ee3e78c0ea87bb0ca4a675175b51ca1f134fdbef6c3b6d306",
+    "stereo-camera.json": "de4acc7661a21802a96aefe9bd6099145b5b15074c00c4c7de819720047ab949",
+    "validation.json": "d25a64cd941d2afa4b5988f789858f57d45ee06847dfb656bbf56ce3d2477034",
+    "status": "ba2e6bebea581eb9bec0176dda89b6afb6459b392a14da5a627da7f7672faf40",
+    "analysis/mission_metrics.json": "9b22e19a667ff46392374e43d54902fb66d0484d7473ff970870144855d351d7",
+    "analysis/navigation_metrics.json": "d9042395d86158f12c57c8c66f9f4d1f6ae65991146261a6848ff792a639625e",
+    "analysis/front180_inputs.json": "8e845ee9a0bbfe8115713cd40c5bd9f5160a259fee367eb2475e6f9a79c6c849",
+    "mission-progress.json": "dfe753804992c70852e367eb341d0a5f053da2dccf1608f56d3efae5d9d8352e",
+    "model-environment.json": "f97e4fcf741f717de79880424bc69a40e4123a5733ad51c8e00944e45f487f9c",
+    "collisions.json": "400f0f357aacdef40c0ffec99380d61a2cb4e4ca62a0510d4bb365ed36734f0c"
+  },
+  "source": "Official Ranger in Isaac Sim, FAST-LIO control odometry, VIPlanner proposal and common motion guard."
+}

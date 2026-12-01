@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN" data-files="run.json left.mp4 left-first.png frame-index.csv.gz telemetry.json decisions.json download.json offline.png offline.json">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>2.00 m 红色步道 · ViPlanner 提案回放 · EverTrail</title>
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./native-run-replay.css">
+</head>
+<body data-run="vip-lio-native-200-102-r02" data-media="./native/viplanner-200/" data-camera="left">
+<header><div class="brand">EverTrail</div><nav><a href="./runs.html">运行与下载</a><a href="./">交互地图</a></nav></header>
+<main>
+  <section class="intro" aria-labelledby="title">
+    <p class="source">Isaac Sim · Ranger 整车 · ViPlanner / FAST-LIO2</p>
+    <h1 id="title">2.00 m 红色步道 · ViPlanner 转向提案</h1>
+    <p class="identity"><code>vip-lio-native-200-102-r02</code><span>布局 102 · 空道 · 单提案策略</span></p>
+    <p class="reason"><strong>未送达。</strong>ViPlanner 使用前置左目灰度图、双目深度和目的地提出 40 次转向。通行检查逐次报告 <code>no_observed_passage</code>，送入 Nav2 的路径为 0 条。控制位姿来自 FAST-LIO2。</p>
+    <dl class="run-metrics">
+      <div><dt>进入 Nav2 / 实际提案</dt><dd>0 / 40</dd></div>
+      <div><dt>独立车体累计行程</dt><dd>0.303 mm</dd></div>
+      <div><dt>终点剩余距离</dt><dd>6.351 m</dd></div>
+      <div><dt>越界 / 采样姿态</dt><dd>0 / 599</dd></div>
+    </dl>
+  </section>
+  <section aria-labelledby="videoTitle">
+    <h2 id="videoTitle">原生前左目与逐次决策</h2>
+    <div class="vip-player">
+      <figure class="sensor">
+        <p class="waiting" id="videoStatus" role="status">正在读取本趟左目记录…</p>
+        <video id="leftVideo" hidden controls playsinline preload="metadata" aria-label="本趟前左目原始灰度图像"></video>
+        <figcaption id="videoInfo">ROS 左目灰度曝光 · 原生时戳</figcaption>
+        <div class="telemetry"><span>导航后验真值 · 仿真坐标与累计行程</span><output id="readout">等待时间对齐数据</output></div>
+      </figure>
+      <section class="proposals" aria-labelledby="proposalsTitle">
+        <h3 id="proposalsTitle">查看实录提案</h3>
+        <p id="decisionPending">正在读取本趟决策记录…</p>
+        <div id="proposalPanel" hidden>
+          <label for="proposalSelect">选择一次提案</label><select id="proposalSelect"></select>
+          <figure class="proposal-plot">
+            <canvas id="proposalPlot" width="480" height="220" aria-label="本次提案在车体坐标系中的路径点"></canvas>
+            <figcaption>模型提议路径 · 横轴向前，纵轴向左，网格 1 m。橙点为前视点。</figcaption>
+          </figure>
+          <dl><div><dt>通行检查</dt><dd id="proposalReason"></dd></div><div><dt>建议曲率</dt><dd id="proposalCurve"></dd></div>
+          <div><dt>模型使用的左目曝光</dt><dd id="proposalStamp"></dd></div></dl>
+          <div class="moments"><button type="button" id="atExposure" disabled>查看模型输入原帧</button><button type="button" id="atDecision" disabled>定位决策时刻</button></div>
+          <p class="digest" id="terminalEvent"></p>
+        </div>
+      </section>
+    </div>
+    <p>原始任务的 13 项判据通过 8 项。原生接触记录为 0，最小采样路内余量为 0.561 m。综合接触（<code>contact_free</code>）、模式审核（<code>no_oracle_mode</code>）、连续感知、通过全部弯段和抵达目的地均保留原判失败。</p>
+  </section>
+  <section class="more" id="offline" aria-labelledby="offlineTitle">
+    <h2 id="offlineTitle">2.00 m 路宽 · 同一张图上的离线复算</h2>
+    <p>从 40 次实录提案中，找到与已发布地形图时戳完全一致的 8 次。同一车体位姿下，原左转使右后角进入缺少地面支撑的新扫区，8 次中距已测地面均为 0.645–0.804 m，超过 0.22 m 门槛。</p>
+    <figure class="paired-figure" id="offlineFigure" data-optional-file="offline.png" hidden>
+      <a href="./native/viplanner-200/offline.png" aria-label="打开原尺寸的曝光、材料投影与离线轮廓图"><img data-filename="offline.png" alt="左图为策略使用的原始灰度曝光，中图为独立测绘材质投影，右图比较建议左转与离线直行后的车体轮廓。"></a>
+      <figcaption>左图为 2.733 s 真实策略输入。中图的材质由事后测绘标注。右图在 3.233 s 同刻车载地图上推演车体轮廓。 <a href="./native/viplanner-200/offline.png">查看原尺寸图</a></figcaption>
+    </figure>
+    <p>逐次固定原始观测、地图和目标后，7 / 8 次找到 0.40 m 的直行替代。7.900 s 那次的路面证据仍不足。每次均从该次静止观测独立计算。原运行送入 Nav2 的路径总数为 0，车辆没有执行这些替代短步。</p>
+    <div id="offlineTable" class="table-wrap" hidden>
+      <table><thead><tr><th scope="col">同刻决策</th><th scope="col">原建议曲率</th><th scope="col">右后角距已测地面</th><th scope="col">离线替代</th></tr></thead><tbody id="offlineRows"></tbody></table>
+    </div>
+    <p><a data-optional-file="offline.json" hidden href="./native/viplanner-200/offline.json" download="viplanner-200-offline.json">下载 8 次复算及来源校验值</a></p>
+  </section>
+  <section class="more" aria-labelledby="archiveTitle">
+    <h2 id="archiveTitle">本趟数据与下载</h2>
+    <p id="publicArchiveStatus">公开包与校验值待就绪。</p>
+    <a id="publicArchiveLink" class="archive" hidden>匿名下载本趟运行包</a><p class="digest" id="publicArchiveDigest" hidden></p>
+    <p class="comparison-links"><a id="runManifest" hidden href="./native/viplanner-200/run.json">运行与传感器清单</a>
+      <a data-optional-file="decisions.json" hidden href="./native/viplanner-200/decisions.json">原生提案与决策记录</a>
+      <a data-optional-file="telemetry.json" hidden href="./native/viplanner-200/telemetry.json">车体真值轨迹</a>
+      <a id="frameIndex" hidden href="./native/viplanner-200/frame-index.csv.gz">原始曝光时间与帧索引</a></p>
+    <p><a href="./viplanner-180.html">查看另一次 1.80 m 路宽的 ViPlanner 运行</a> · <a href="./runs.html">返回运行列表</a></p>
+  </section>
+</main>
+<script type="module" src="./viplanner-decisions.js"></script>
+</body></html>
