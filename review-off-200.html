@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN" data-files="run.json stereo.mp4 stereo-first.png stereo-last.png frame-index.csv.gz rgb-left.mp4 telemetry.json events.json controller.json checks.json path.json paired-paths.png comparison.json download.json">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>关闭 · 障碍格重查对照 · EverTrail</title>
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./native-run-replay.css"><link rel="stylesheet" href="./review-playback.css">
+</head>
+<body data-run="front180-review-off-200-102-r02" data-media="./native/review-off-200/" data-peer="on" data-archive="download">
+<header><div class="brand">EverTrail</div><nav><a href="./runs.html">运行与下载</a><a href="./">交互地图</a></nav></header>
+<main>
+  <section class="intro">
+    <p class="source">Isaac Sim · Ranger 整车 · 原生双目控制位姿</p>
+    <h1>障碍格重查关闭 · 2.00 m 弯道</h1>
+    <p class="identity"><code>front180-review-off-200-102-r02</code><span>布局 102 · 车头单台前向 180° 雷达 · 源码 <code>8263d769</code></span></p>
+    <p class="reason"><strong>未送达。</strong>车辆行至弯段，21.183 s 控制器报告无可观测通路，30.200 s 任务结束。 原任务 13 项判据通过 11 项，未完成全部弯段，也未到达目的地。</p>
+    <p><a href="./review-on-200.html">查看同场开启重查的实录</a> · <a href="#paired">对照两趟实走轨迹</a></p>
+    <dl class="run-metrics">
+      <div><dt>实走里程</dt><dd>3.348 m</dd></div><div><dt>距目标</dt><dd>3.758 m</dd></div>
+      <div><dt>最小采样路内余量</dt><dd>0.289 m</dd></div><div><dt>越界 / 采样姿态</dt><dd>0 / 599</dd></div>
+    </dl>
+  </section>
+  <section id="playback" aria-labelledby="playTitle">
+    <h2 id="playTitle">双目曝光与同步实走轨迹</h2>
+    <div class="review-grid">
+      <figure class="sensor"><h3>导航相机 · ROS 原生双目</h3>
+        <p class="waiting" id="videoStatus" role="status">正在读取本趟原生双目…</p>
+        <video id="stereo" controls playsinline preload="metadata" hidden aria-label="按采集时刻并排播放左、右前置灰度相机"></video>
+        <figcaption id="videoInfo">可拖动时间轴或选择下方实录事件。</figcaption>
+        <p id="rgbRow" hidden><a id="rgbLink">查看同趟左目彩色旁路</a> · 供复核路面外观</p>
+        <div class="telemetry"><span>原任务后验真值 · 本趟</span><output id="readout">等待同步位姿采样</output></div>
+      </figure>
+      <figure class="sensor"><h3>实走路线 · 事后测绘</h3>
+        <canvas id="pathMap" width="700" height="390" role="img" aria-label="已测绘的路面及目标点，显示回放时刻的车体包络和已经走过的路线"></canvas>
+        <div class="map-controls"><label><input type="checkbox" id="peerTrail" disabled>叠加另一趟完整轨迹</label><label><input type="checkbox" id="showFullRoad" disabled>显示完整道路</label><output id="mapClock">等待本趟轨迹</output></div>
+        <figcaption>绿色实线为本趟已行驶路径，车框为按实录朝向绘制的空载导航包络。打开叠加后，蓝色虚线显示另一趟完整轨迹。测绘边界、车体真值与目标用于事后对照。</figcaption>
+      </figure>
+    </div>
+    <p>导航控制采用双目 ORB 位姿，前向雷达为代价地图提供观测，LIO 单独记录作诊断。两趟均录得 599 对双目图像、599 帧前雷达和 3,600 条 IMU。</p>
+    <div class="record-panel" id="eventPanel" hidden>
+      <label for="eventSelect">实录事件</label><select id="eventSelect"></select>
+      <div class="review-actions"><button type="button" id="showEvent">定位事件时刻</button><button type="button" id="showFrame">查看同期双目帧</button><button type="button" id="showEventInput" hidden>查看决策所用原帧</button></div>
+      <output id="eventReadout"></output>
+    </div>
+    <details id="exposurePanel" class="review-details" hidden>
+      <summary>核对每次控制器实际使用的双目输入</summary>
+      <div class="record-panel"><label for="exposureSelect">已用双目</label><select id="exposureSelect"></select>
+        <div class="review-actions"><button type="button" id="showInput">查看输入原帧</button><button type="button" id="showConsumed">定位使用时刻</button></div>
+        <output id="exposureReadout"></output>
+      </div>
+    </details>
+  </section>
+  <section class="more" id="paired" aria-labelledby="pairedTitle">
+    <h2 id="pairedTitle">相同尺度下的两次实走</h2>
+    <figure class="paired-figure" data-optional-file="paired-paths.png" hidden>
+      <a href="./native/review-off-200/paired-paths.png"><img data-filename="paired-paths.png" alt="相同坐标系和比例下，比较关闭和开启障碍重查的原生车体实走路线、测绘路界与目标位置"></a>
+      <figcaption>道路和轨迹来自各趟事后测绘及 599 个车辆姿态采样。<a href="./native/review-off-200/paired-paths.png">打开原尺寸对照图</a></figcaption>
+    </figure>
+    <div class="table-wrap"><table><thead><tr><th scope="col">障碍格重查</th><th scope="col">首个已用曝光</th><th scope="col">实际使用双目</th><th scope="col">里程</th><th scope="col">距目标</th></tr></thead><tbody>
+      <tr><th scope="row"><a href="./review-off-200.html">关闭</a></th><td>0.917 s</td><td>125 对</td><td>3.348 m</td><td>3.758 m</td></tr>
+      <tr><th scope="row"><a href="./review-on-200.html">开启</a></th><td>0.517 s</td><td>212 对</td><td>3.250 m</td><td>3.754 m</td></tr>
+    </tbody></table></div>
+    <p>两趟首个被导航使用的双目曝光相差 0.400 s。开启组记录了 212 次重查，每次跟踪格数均为 0，撤回 0 格。两组均为 0 次接触、0 个采样姿态越界。每种设置只有一次运行，且实际输入序列不同，两条轨迹的差异无法归因于重查开关。</p>
+    <p><a data-optional-file="comparison.json" href="./native/review-off-200/comparison.json" hidden>查看独立对照数据与来源</a></p>
+  </section>
+  <section class="more" aria-labelledby="downloadTitle">
+    <h2 id="downloadTitle">本趟数据与下载</h2>
+    <p id="publicArchiveStatus">正在读取公开包信息…</p><a id="publicArchiveLink" class="archive" hidden>匿名下载本趟 ROS 2 运行包</a><p id="publicArchiveDigest" class="digest" hidden></p>
+    <p class="comparison-links"><a id="runManifest" hidden href="./native/review-off-200/run.json">运行与传感器清单</a>
+      <a data-optional-file="controller.json" hidden href="./native/review-off-200/controller.json">控制与开关配置</a>
+      <a data-optional-file="checks.json" hidden href="./native/review-off-200/checks.json">原始判据与运行时传感核查</a>
+      <a id="frameIndex" hidden href="./native/review-off-200/frame-index.csv.gz">双目曝光帧索引</a>
+      <a data-optional-file="events.json" hidden href="./native/review-off-200/events.json">控制事件与实际消费曝光</a>
+      <a data-optional-file="path.json" hidden href="./native/review-off-200/path.json">测绘道路与整趟车体位姿</a>
+      <a data-optional-file="telemetry.json" hidden href="./native/review-off-200/telemetry.json">里程与时间序列</a></p>
+    <p><a href="./review-on-200.html">同场开启重查实录</a> · <a href="./runs.html">返回运行列表</a></p>
+  </section>
+</main><script type="module" src="./review-playback.js"></script></body></html>

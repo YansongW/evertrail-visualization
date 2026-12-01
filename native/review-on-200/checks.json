@@ -1,0 +1,463 @@
+{
+  "run": "front180-review-on-200-102-r02",
+  "source_commit": "8263d7694e6ffdf8bd36085b4e051d2f4863be8a",
+  "evidence_manifest_sha256": "212a62781a846c4fb1a75ab5046e9fdae2a6b0994ad99b82d57b682fe4ae23c2",
+  "source_files_sha256": {
+    "analysis/mission_metrics.json": "71bc31ed2eff6f0bc7fc13c15722c757d198f857415cbd1588163ad0162e2e63",
+    "analysis/front180_inputs.json": "f6a59f485693f432c044780f2f6906d0f5bff04acf2464b880027246ca330b7a",
+    "mission-progress.json": "75f5d5ac0573d30774006789d8df8049d4ef01bbd23cc550143c2049adc444a6",
+    "collisions.json": "fa086481a03e0d4cbe2bd5cad0813a2e2e337558e272deda0432c76e05cff9b8",
+    "validation.json": "76608fcbc918da9a81809bb7b58fbdb9c49e8dd6477f95940a2e59c238a385fd",
+    "stereo-camera.json": "de4acc7661a21802a96aefe9bd6099145b5b15074c00c4c7de819720047ab949",
+    "offtrail_decisions.jsonl": "d59d0d11232283bfdb242045ca9566f1e7f911d336567791ebb4c5d51fb00f23",
+    "startup_provenance.json": "4ba597c894ace1e5c2396f1c8a03e44c1af6183b67e1a30ea9f02a1ae2b93da6",
+    "resolved_scene_spec.json": "5780d177c62fc8d2130d7f63379c1bfcdf64ca36afd2e9d516658248d1459359",
+    "status": "1cbd8bda4518213d7027710313aef62ca1aaeda312eda8ac2e9715279330f8d4"
+  },
+  "startup_sensor_audit": {
+    "overall_passed": false,
+    "checks": {
+      "one_forward_ranger": true,
+      "planner_inputs": true,
+      "live_graph": true,
+      "no_extra_sensor_cloud": true,
+      "main_scan_frame": true,
+      "positive_evidence": true,
+      "forward_returns_only": true,
+      "matched_stereo_height": true,
+      "stereo_pixel_graph": false,
+      "sampled_native_pairs": true,
+      "actual_pixel_consumption": true,
+      "calibrated_rig": true
+    },
+    "counts": {
+      "scans": 599,
+      "finite_points": 2946623,
+      "rear_points": 0,
+      "imu_messages": 3600,
+      "recorded_left": 599,
+      "recorded_right": 599,
+      "paired": 599,
+      "logged_used_pairs": 212
+    },
+    "stereo_input_graph": {
+      "/sensors/stereo/left/compressed": {
+        "publishers": [
+          "_NODE_NAMESPACE_UNKNOWN_/_NODE_NAME_UNKNOWN_"
+        ],
+        "subscribers": [
+          "/evertrail_live_terrain_goal",
+          "/evertrail_stereo_pose",
+          "/rosbag2_recorder"
+        ]
+      },
+      "/sensors/stereo/right/compressed": {
+        "publishers": [
+          "_NODE_NAMESPACE_UNKNOWN_/_NODE_NAME_UNKNOWN_"
+        ],
+        "subscribers": [
+          "/evertrail_live_terrain_goal",
+          "/evertrail_stereo_pose",
+          "/rosbag2_recorder"
+        ]
+      }
+    }
+  },
+  "independent_runtime_ros_graph": {
+    "origin": "Run-time graph saved alongside the run, separate from its evidence manifest.",
+    "source_file": "front180-review-on-200-102-r02-visual-graph.json",
+    "sha256": "b51a563d78086797bcb87444c7558bb6fa772b3ff33b5b96dd9f8be0548f0a86",
+    "checks": {
+      "visual_inputs": true,
+      "pose_authority": true,
+      "consumers": true,
+      "isolated_lio": true,
+      "dynamic_tf": true,
+      "static_tf": true,
+      "shadow_alive": true,
+      "command_authority": true,
+      "command_input": true,
+      "planner_scan": true
+    },
+    "topics": {
+      "/sensors/stereo/left/compressed": {
+        "publishers": [
+          "/woraksan_m2_stress_scene"
+        ],
+        "subscribers": [
+          "/evertrail_live_terrain_goal",
+          "/evertrail_stereo_pose",
+          "/rosbag2_recorder"
+        ]
+      },
+      "/sensors/stereo/right/compressed": {
+        "publishers": [
+          "/woraksan_m2_stress_scene"
+        ],
+        "subscribers": [
+          "/evertrail_live_terrain_goal",
+          "/evertrail_stereo_pose",
+          "/rosbag2_recorder"
+        ]
+      },
+      "/localization/stereo/odom": {
+        "publishers": [
+          "/evertrail_stereo_pose"
+        ],
+        "subscribers": [
+          "/bt_navigator",
+          "/controller_server",
+          "/ranger_stereo_encoder_consistency_shadow",
+          "/rosbag2_recorder",
+          "/woraksan_m2_stress_scene"
+        ]
+      },
+      "/localization/lio/odom": {
+        "publishers": [
+          "/woraksan_lio_nav2_adapter"
+        ],
+        "subscribers": [
+          "/rosbag2_recorder"
+        ]
+      },
+      "/cmd_vel_smoothed": {
+        "publishers": [
+          "/velocity_smoother"
+        ],
+        "subscribers": [
+          "/evertrail_visual_command_gate",
+          "/rosbag2_recorder"
+        ]
+      },
+      "/safety/stereo_cmd_vel": {
+        "publishers": [
+          "/evertrail_visual_command_gate"
+        ],
+        "subscribers": [
+          "/rosbag2_recorder",
+          "/woraksan_m2_stress_scene"
+        ]
+      },
+      "/sensors/lidar/points": {
+        "publishers": [
+          "/woraksan_m2_stress_scene"
+        ],
+        "subscribers": [
+          "/evertrail_live_terrain_goal",
+          "/global_costmap/global_costmap",
+          "/laser_mapping",
+          "/local_costmap/local_costmap",
+          "/rosbag2_recorder"
+        ]
+      }
+    }
+  },
+  "mission": {
+    "passed": false,
+    "checks": {
+      "first_visit_goal": true,
+      "sensor_only": true,
+      "monitoring": true,
+      "contact_free": true,
+      "physical_trace": true,
+      "full_envelope_clear": true,
+      "stopped": true,
+      "destination_only": true,
+      "reached": false,
+      "all_bends": false,
+      "no_oracle_mode": true,
+      "map_expanded": true,
+      "continuous_sensing": true
+    },
+    "body_pose_samples": 599,
+    "actual_planar_path_m": 3.249657447851127,
+    "true_final_error_m": 3.7539331713744755,
+    "outside_samples": 0,
+    "max_pose_sample_gap_s": 0.10000000521540642,
+    "safety_violation": null,
+    "contact_events": 0,
+    "contact_frames": 3600,
+    "max_allowed_stream_gaps_s": {
+      "lidar": 0.5,
+      "imu": 0.2,
+      "odom": 0.5,
+      "map": 2.0
+    },
+    "worst_stream_gaps_s": {
+      "lidar": 0.15000000799999924,
+      "imu": 0.050000002,
+      "odom": 0.13333334,
+      "map": 0.5500000279999995
+    }
+  },
+  "planner_events": [
+    {
+      "event": "safe_stop",
+      "sim_s": 0.0,
+      "reason": "missing_fresh_localized_measurements"
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 20.000001043,
+      "reason": "unobserved_swept_ground",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 20.383334396000002,
+      "reason": "no_observed_passage",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 25.283334651,
+      "reason": "unobserved_swept_ground",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 25.516667997000003,
+      "reason": "no_observed_passage",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 26.216668033,
+      "reason": "unobserved_swept_ground",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 26.91666807,
+      "reason": "no_observed_passage",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 27.150001415000002,
+      "reason": "unobserved_swept_ground",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 27.383334761,
+      "reason": "no_observed_passage",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 28.550001488000003,
+      "reason": "unobserved_swept_ground",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 29.016668180000003,
+      "reason": "no_observed_passage",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 29.950001562,
+      "reason": "unobserved_swept_ground",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 30.416668253,
+      "reason": "no_observed_passage",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 32.050001671000004,
+      "reason": "unobserved_swept_ground",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 32.750001708,
+      "reason": "no_observed_passage",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 34.383335126,
+      "reason": "unobserved_swept_ground",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 34.616668472,
+      "reason": "no_observed_passage",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 36.483335236,
+      "reason": "unobserved_swept_ground",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 36.716668581,
+      "reason": "no_observed_passage",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 37.416668618,
+      "reason": "unobserved_swept_ground",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 37.650001963,
+      "reason": "no_observed_passage",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 37.883335309,
+      "reason": "unobserved_swept_ground",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 38.116668654,
+      "reason": "no_observed_passage",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 39.050002036,
+      "reason": "unobserved_swept_ground",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 39.283335382000004,
+      "reason": "no_observed_passage",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 40.216668764000005,
+      "reason": "unobserved_swept_ground",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 40.450002109,
+      "reason": "no_observed_passage",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 40.683335455000005,
+      "reason": "unobserved_swept_ground",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 40.916668800000004,
+      "reason": "no_observed_passage",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      }
+    },
+    {
+      "event": "failed",
+      "sim_s": 50.016669275000005,
+      "reason": "no_observed_passage",
+      "continuous_stop_s": 9.100000475000002,
+      "terminal": true,
+      "candidate_limits": {
+        "ground": 36,
+        "edge": 5
+      }
+    }
+  ]
+}

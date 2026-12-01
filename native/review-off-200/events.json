@@ -1,0 +1,3647 @@
+{
+  "run": "front180-review-off-200-102-r02",
+  "video_origin_sim_s": 0.13333334,
+  "review": {
+    "enabled": false,
+    "consumed_pairs": 125,
+    "review_events": 0,
+    "tracked_max": null,
+    "withdrawn_total": null,
+    "selected_arcs": 43,
+    "route_stop_events": 1
+  },
+  "events": [
+    {
+      "id": "first_exposure",
+      "label": "\u89c4\u5212\u5668\u9996\u6b21\u6d88\u8d39\u53cc\u76ee",
+      "sim_s": 1.266666732,
+      "video_time_s": 1.133333392,
+      "source": "controller_journal",
+      "frame_index": 11,
+      "ros_sim_stamp_ns": 1216666730,
+      "mp4_pts_us": 1083333,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 8,
+      "input_video_pts_us": 783333,
+      "input_stamp_ns": 916666714
+    },
+    {
+      "id": "first_selected",
+      "label": "\u9996\u6b21\u9009\u5b9a\u5c40\u90e8\u5f27\u7ebf",
+      "sim_s": 1.333333402,
+      "video_time_s": 1.200000062,
+      "source": "controller_journal",
+      "frame_index": 12,
+      "ros_sim_stamp_ns": 1333333402,
+      "mp4_pts_us": 1200000,
+      "frame_alignment": "same_exposure",
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "input_frame_index": 8,
+      "input_stamp_ns": 916666714,
+      "input_video_pts_us": 783333
+    },
+    {
+      "id": "first_motion",
+      "label": "\u8f66\u4f53\u5e73\u79fb\u901f\u5ea6\u9996\u6b21\u8d85\u8fc7 0.03 m/s",
+      "sim_s": 1.4500000750000002,
+      "video_time_s": 1.316666735,
+      "source": "body_ground_truth",
+      "frame_index": 13,
+      "ros_sim_stamp_ns": 1433333408,
+      "mp4_pts_us": 1300000,
+      "frame_alignment": "preceding_exposure",
+      "planar_speed_m_s": 0.05234798402355761
+    },
+    {
+      "id": "last_selected",
+      "label": "\u6700\u540e\u9009\u5b9a\u5c40\u90e8\u5f27\u7ebf",
+      "sim_s": 20.933334425,
+      "video_time_s": 20.800001085,
+      "source": "controller_journal",
+      "frame_index": 208,
+      "ros_sim_stamp_ns": 20916667757,
+      "mp4_pts_us": 20783334,
+      "frame_alignment": "preceding_exposure",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      },
+      "input_frame_index": 204,
+      "input_stamp_ns": 20516667736,
+      "input_video_pts_us": 20383334
+    },
+    {
+      "id": "first_route_stop",
+      "label": "\u9996\u4e2a\u884c\u9a76\u4e2d\u505c\u8f66\u51b3\u7b56",
+      "sim_s": 21.183334438000003,
+      "video_time_s": 21.050001098000003,
+      "source": "controller_journal",
+      "frame_index": 210,
+      "ros_sim_stamp_ns": 21133334435,
+      "mp4_pts_us": 21000001,
+      "frame_alignment": "preceding_exposure",
+      "reason": "no_observed_passage",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      },
+      "input_frame_index": 207,
+      "input_stamp_ns": 20816667752,
+      "input_video_pts_us": 20683334
+    },
+    {
+      "id": "final_low_speed",
+      "label": "\u6b64\u540e\u8f66\u4f53\u5e73\u79fb\u901f\u5ea6\u5747\u4e0d\u8d85\u8fc7 0.03 m/s",
+      "sim_s": 21.383334448,
+      "video_time_s": 21.250001108,
+      "source": "body_ground_truth",
+      "frame_index": 212,
+      "ros_sim_stamp_ns": 21316667778,
+      "mp4_pts_us": 21183334,
+      "frame_alignment": "preceding_exposure",
+      "planar_speed_m_s": 0.015816932345499562
+    },
+    {
+      "id": "terminal",
+      "label": "\u4efb\u52a1\u5224\u5b9a\u5931\u8d25",
+      "sim_s": 30.200001575,
+      "video_time_s": 30.066668235,
+      "source": "controller_journal",
+      "frame_index": 300,
+      "ros_sim_stamp_ns": 30116668237,
+      "mp4_pts_us": 29983335,
+      "frame_alignment": "preceding_exposure",
+      "reason": "no_observed_passage",
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      },
+      "input_frame_index": 298,
+      "input_stamp_ns": 29916668226,
+      "input_video_pts_us": 29783335
+    }
+  ],
+  "exposures": [
+    {
+      "sim_s": 1.266666732,
+      "stamp_ns": 916666714,
+      "input_frame_index": 8,
+      "input_video_pts_us": 783333,
+      "left_png_sha256": "2b988530bfc4808dccbe2ca7e38c9b007e9d7edec3d3e86a4ead6d2ae3bf82dd",
+      "right_png_sha256": "9d1607f32792d467b2eb5f7dce1a230f734c4b9b0944d6a9b58a7e528d45f87f",
+      "surface_scores_sha256": "b61d64fe99a52de48225a20562e0567e1aa9b4639ea5ca9fb732727f60ac1ac2",
+      "exposure_age_s": 0.350000018,
+      "positive_depth": 307926,
+      "directly_measured": 2757,
+      "directly_roadlike": 2743,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 1.500000078,
+      "stamp_ns": 1216666730,
+      "input_frame_index": 11,
+      "input_video_pts_us": 1083333,
+      "left_png_sha256": "429757f8480cc1f032ed2f8acc7802d38a6e9efdeaf51a80eba97ee77419ecb7",
+      "right_png_sha256": "466ff5e06a8d26ed9c364978162d98f9e9c25dcc9c815ca3c93b29966e5bd031",
+      "surface_scores_sha256": "508787e3ec455c332cbf9fa1a3fb2967b434f626a7e600575d3d3907849a7cb5",
+      "exposure_age_s": 0.283333348,
+      "positive_depth": 308294,
+      "directly_measured": 2758,
+      "directly_roadlike": 2748,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 1.7333334230000002,
+      "stamp_ns": 1433333408,
+      "input_frame_index": 13,
+      "input_video_pts_us": 1300000,
+      "left_png_sha256": "bcf8912a9cd47b406211e202abe7a0c55e4b7ea65b6268b3b69c39722d768cbb",
+      "right_png_sha256": "169949c6d65403e2587679725f8d18a778b2650ecd9bf2674bb43302cabd1126",
+      "surface_scores_sha256": "04ae7a5696e6564370f3ce2fac75f49d0960c03870253bb346b93b74d2ac230a",
+      "exposure_age_s": 0.3000000150000002,
+      "positive_depth": 306977,
+      "directly_measured": 2751,
+      "directly_roadlike": 2742,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 1.9666667690000001,
+      "stamp_ns": 1616666750,
+      "input_frame_index": 15,
+      "input_video_pts_us": 1483333,
+      "left_png_sha256": "437cd776a7148ce21e389d173ca84d186672803a9fcd79fbd137fa870a765956",
+      "right_png_sha256": "65eef083df3086faf0fcf8194cef2981ae1b3eaff26a067cf4dd8f3f20227b0d",
+      "surface_scores_sha256": "a537e301c434d54f532a60e869d60a6d0bdc220940a39a9e92ed7636a5c1af54",
+      "exposure_age_s": 0.3500000190000001,
+      "positive_depth": 304170,
+      "directly_measured": 2745,
+      "directly_roadlike": 2730,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 2.2000001140000003,
+      "stamp_ns": 1916666766,
+      "input_frame_index": 18,
+      "input_video_pts_us": 1783333,
+      "left_png_sha256": "eeb30ef6c28f814b01bdd20e7b6a2e65a615291ed28106f24609367ee5c3c1f4",
+      "right_png_sha256": "9e56fa64bdc6aa91ea00829233539cd242404daddd952f25219010c2d7e677c5",
+      "surface_scores_sha256": "19aa06139a6b7879d191bb3e81ccb739656466d7fc0664e3adcfb145b19c407d",
+      "exposure_age_s": 0.2833333480000002,
+      "positive_depth": 304802,
+      "directly_measured": 2753,
+      "directly_roadlike": 2750,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 2.43333346,
+      "stamp_ns": 2116666777,
+      "input_frame_index": 20,
+      "input_video_pts_us": 1983333,
+      "left_png_sha256": "e97807b6da14d6d49a8ffe370ea1716f596fd27183f8cc62ccba7187a997ad01",
+      "right_png_sha256": "a09d93fe2207c8da1b26e3026a3e8fb64ea228cd60e51521fd0c510627ba3a30",
+      "surface_scores_sha256": "586323bdc03dc9b65ffdc360b2f1d0a95e5d7c7674cb3f9f3400f9dd653109c2",
+      "exposure_age_s": 0.3166666830000002,
+      "positive_depth": 302725,
+      "directly_measured": 2737,
+      "directly_roadlike": 2718,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 2.666666805,
+      "stamp_ns": 2333333455,
+      "input_frame_index": 22,
+      "input_video_pts_us": 2200000,
+      "left_png_sha256": "9e4bd309d613ab6f3dd66b5c3b726c8bc91cf3138e4578ae044dd322563d8c27",
+      "right_png_sha256": "6630c083b5455bd96fd9fe62222bf5e961ebd8d4aac7382ec1c28218edb28707",
+      "surface_scores_sha256": "a3ddbc7e3890c4efa62db0e34e60de952a7963e863ed0123dfd401f2cff5091f",
+      "exposure_age_s": 0.3333333500000002,
+      "positive_depth": 304334,
+      "directly_measured": 2754,
+      "directly_roadlike": 2749,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 2.900000151,
+      "stamp_ns": 2616666803,
+      "input_frame_index": 25,
+      "input_video_pts_us": 2483333,
+      "left_png_sha256": "5732621fcdb8cf3668d4b562b1da143efdc49861a0e12a43c6ffd02dd78b32ab",
+      "right_png_sha256": "361c400be59160109bf8fec1f8dcf819452e23acfe18a7edea78b50ab0d731b6",
+      "surface_scores_sha256": "420b5dad2df41223c22f84f52ed4c37461e42870e7d0d51bf9651f27e2f9e26e",
+      "exposure_age_s": 0.28333334799999976,
+      "positive_depth": 303522,
+      "directly_measured": 2740,
+      "directly_roadlike": 2724,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 3.133333496,
+      "stamp_ns": 2816666813,
+      "input_frame_index": 27,
+      "input_video_pts_us": 2683333,
+      "left_png_sha256": "9876c81e3b5aa3b5c0375e5c1c856d82f56f83f9dbb70a65a76c6134f846f329",
+      "right_png_sha256": "539c5a23d92be180c9189df6676deb23e154e838fc72895392a2620098350acd",
+      "surface_scores_sha256": "12eb7ce453f1d9f1c05120e7e0987fe80ecce6c3ec533a84ac0724079d342426",
+      "exposure_age_s": 0.3166666830000002,
+      "positive_depth": 304383,
+      "directly_measured": 2753,
+      "directly_roadlike": 2749,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 3.3666668420000003,
+      "stamp_ns": 3016666823,
+      "input_frame_index": 29,
+      "input_video_pts_us": 2883333,
+      "left_png_sha256": "c01dce4a66169e2c48ebe3b6c2cc9c98112740a4ea64f4f9fd15b7f4aabaf045",
+      "right_png_sha256": "434bef83d00bf988515b29b767ab3bc720cf6e3d204ff5fc3d2d5ddad86457bb",
+      "surface_scores_sha256": "951943bf33f010dce0993224374938a1a08fe3ee67fd6e21a427c35a74d2ce1f",
+      "exposure_age_s": 0.35000001900000033,
+      "positive_depth": 303841,
+      "directly_measured": 2747,
+      "directly_roadlike": 2743,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 3.600000187,
+      "stamp_ns": 3316666839,
+      "input_frame_index": 32,
+      "input_video_pts_us": 3183333,
+      "left_png_sha256": "e3e17ec9c473f3b77b7d9d6a3e3f4d2400e0d96dbaa9951f91d55f88f5928b14",
+      "right_png_sha256": "2f1c56cb53719b2e4f48c65b49f9421421a5b0bff787e43125124bda7d7d5c25",
+      "surface_scores_sha256": "cb2abb1a7ffb4d55223be25902a39d3f843ddc9476dd4047714c13de87e4de2c",
+      "exposure_age_s": 0.2833333480000002,
+      "positive_depth": 305392,
+      "directly_measured": 2750,
+      "directly_roadlike": 2746,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 3.8333335330000002,
+      "stamp_ns": 3516666850,
+      "input_frame_index": 34,
+      "input_video_pts_us": 3383334,
+      "left_png_sha256": "9daa8b610c8b01e705c6d74c6abac90647473e727b924ee32c1ea0a3ef17c080",
+      "right_png_sha256": "7aa676a267dd6708365f5371fbae549e95016904916d9296030a2abcd3b4d2d2",
+      "surface_scores_sha256": "f7a767cefcac0b300634b0d8d32a1fbb2dd764904e72ff73f63a812f675d132a",
+      "exposure_age_s": 0.3166666830000002,
+      "positive_depth": 305363,
+      "directly_measured": 2740,
+      "directly_roadlike": 2734,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 4.066666878,
+      "stamp_ns": 3716666860,
+      "input_frame_index": 36,
+      "input_video_pts_us": 3583334,
+      "left_png_sha256": "62316d91aea6d117ede0557175fd2291e6ebdea8c85c09fe42ed4ecc4f6b5518",
+      "right_png_sha256": "57bafceb6ac124d02200b22c44211cd2d52d7d32f4e424eeb73b48e02a1ad849",
+      "surface_scores_sha256": "e4a02789f52cda2e9e448abd843d349bc2565d2407a461cd0e727d81b4d93339",
+      "exposure_age_s": 0.35000001800000025,
+      "positive_depth": 303978,
+      "directly_measured": 2742,
+      "directly_roadlike": 2737,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 4.300000224000001,
+      "stamp_ns": 4016666876,
+      "input_frame_index": 39,
+      "input_video_pts_us": 3883334,
+      "left_png_sha256": "76b9a546baca504f8b00da36ea87a6aad82fe8d5ff7f2105a03a84fb788c6ffb",
+      "right_png_sha256": "337f77cb0eaa03b27eadce705b274ad7e96d693f827487dba90f8685c9398256",
+      "surface_scores_sha256": "5dfcb441c13b8bedb5230842b40b2f32afcfcef3ca752b0c4c6ab2714e8177dc",
+      "exposure_age_s": 0.2833333480000002,
+      "positive_depth": 304900,
+      "directly_measured": 2750,
+      "directly_roadlike": 2746,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 4.533333569,
+      "stamp_ns": 4233333554,
+      "input_frame_index": 41,
+      "input_video_pts_us": 4100000,
+      "left_png_sha256": "25bcf46af0851661c062745b9b902c98f2bb824ede5b2cc159ebc02e8724a905",
+      "right_png_sha256": "12bc21486268e29bfc7e30c11dd567a848e0292c47315313629858a059a91c68",
+      "surface_scores_sha256": "8bc69f55c6152dfed43ceb8219bbb0727a3dbb249379c3c581530215c9fb210f",
+      "exposure_age_s": 0.3000000150000002,
+      "positive_depth": 304151,
+      "directly_measured": 2757,
+      "directly_roadlike": 2752,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 4.766666915,
+      "stamp_ns": 4416666897,
+      "input_frame_index": 43,
+      "input_video_pts_us": 4283334,
+      "left_png_sha256": "663975c129eec412529b295398e17ccbf9973c3fd3027c64ba328e4d4dc30d2e",
+      "right_png_sha256": "8b60d0bdc74f4ad98606f1d00299380f5b68e97dae3fdac4ba2467e1d80f4596",
+      "surface_scores_sha256": "35b4a03ee2c709389f2324827f4482771ce224d3e6e64f953d204c87db222260",
+      "exposure_age_s": 0.35000001800000025,
+      "positive_depth": 304286,
+      "directly_measured": 2760,
+      "directly_roadlike": 2754,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 5.00000026,
+      "stamp_ns": 4716666912,
+      "input_frame_index": 46,
+      "input_video_pts_us": 4583334,
+      "left_png_sha256": "d3868e3764e8f18fd5f29ed905fa3b05f679e6dceec354ad9e4eb270e64477cf",
+      "right_png_sha256": "67e42d4fd0b5e2bfb7653aa0f9c7c8211e2da6970752737e42501e1df6101366",
+      "surface_scores_sha256": "481b047adf2d19446a22839bb5428fe3000497f3b4b3ed0c01243e946086e3e9",
+      "exposure_age_s": 0.2833333480000002,
+      "positive_depth": 303540,
+      "directly_measured": 2754,
+      "directly_roadlike": 2748,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 5.233333606,
+      "stamp_ns": 4916666923,
+      "input_frame_index": 48,
+      "input_video_pts_us": 4783334,
+      "left_png_sha256": "152a67f15e3d2235ba7d7b0326874bbc17071c308f0e2b38e4a7f21cc7b240fe",
+      "right_png_sha256": "af99860327eae5aec827bc0342260d3929469263d26898eb313d90b9fd9b9ec5",
+      "surface_scores_sha256": "4c266460d7b4379d9f85599bf3c5a898ef91d7a48cc8c6394e4b400eb157ffc0",
+      "exposure_age_s": 0.3166666830000002,
+      "positive_depth": 304608,
+      "directly_measured": 2748,
+      "directly_roadlike": 2737,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 5.4666669510000006,
+      "stamp_ns": 5116666933,
+      "input_frame_index": 50,
+      "input_video_pts_us": 4983334,
+      "left_png_sha256": "51845b2298b4f5963d63678a1f1c5dd69d4715461ab049c70175503d88d25a5c",
+      "right_png_sha256": "a63800f06e87ba0aab58c4279903311c4814957f942e60a93b7ad67d6457b655",
+      "surface_scores_sha256": "505effe725f033825b83798e4083885eea2dfddce2fe328809a0973b22297109",
+      "exposure_age_s": 0.35000001800000025,
+      "positive_depth": 305319,
+      "directly_measured": 2752,
+      "directly_roadlike": 2744,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 5.700000297000001,
+      "stamp_ns": 5433333616,
+      "input_frame_index": 53,
+      "input_video_pts_us": 5300000,
+      "left_png_sha256": "85a5fd1607701d1fe6d13043bc3e767b0ce3cea722d7075b13e9d469ac5a818a",
+      "right_png_sha256": "2d5ae4914c9ed0b4a0ae25bfe98095d13f4d96f9b48f71cd3dcc66849df96f40",
+      "surface_scores_sha256": "6aeed0466970664309ed1fa1417bdc251615bd0cc9a71e8a000f2895eb93d436",
+      "exposure_age_s": 0.2666666810000011,
+      "positive_depth": 304860,
+      "directly_measured": 2749,
+      "directly_roadlike": 2740,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 5.933333642,
+      "stamp_ns": 5616666959,
+      "input_frame_index": 55,
+      "input_video_pts_us": 5483334,
+      "left_png_sha256": "dedaab7d6584c132d30e14cb30fd73d89b7b6c4b4f8a32dd3acf12b699062922",
+      "right_png_sha256": "c226eb1b711cbc02178da5cebabc11b8e2fabf7f1e07f927367eb2293e658308",
+      "surface_scores_sha256": "74609b91c20d099cff6fcc4a5cfa639ededceb39139acfa742cdffcbda7c027e",
+      "exposure_age_s": 0.3166666830000002,
+      "positive_depth": 304865,
+      "directly_measured": 2742,
+      "directly_roadlike": 2728,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 6.166666988,
+      "stamp_ns": 5816666970,
+      "input_frame_index": 57,
+      "input_video_pts_us": 5683334,
+      "left_png_sha256": "bddc2bf4834ff046bb3d9a7ffb04ee4f3e6647d06abc51b77ce5bdadee771b0b",
+      "right_png_sha256": "6f401b2468db51d8963e180bc1d9ed1d4c78e561d8fc918568f837542ef75c24",
+      "surface_scores_sha256": "915c3dd70153663d813df848e6d44d9b23f8e5b65ed2a992a6c0badab29392be",
+      "exposure_age_s": 0.35000001800000025,
+      "positive_depth": 303320,
+      "directly_measured": 2753,
+      "directly_roadlike": 2745,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 6.400000333,
+      "stamp_ns": 6116666985,
+      "input_frame_index": 60,
+      "input_video_pts_us": 5983334,
+      "left_png_sha256": "b1a73cca6ffc9a7c48427eba57e8e067d50e2f923597612dca448c40656733a3",
+      "right_png_sha256": "0642c01946ddc85d9f6ac1eefd0767c3e987422ff2e022fd21321098c104b081",
+      "surface_scores_sha256": "b20c6b0000db7e470cbcc379ab573c9fa5b069a98930ae96d8a4f9f81f35ac7c",
+      "exposure_age_s": 0.2833333480000002,
+      "positive_depth": 301262,
+      "directly_measured": 2751,
+      "directly_roadlike": 2728,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 6.633333679000001,
+      "stamp_ns": 6316666996,
+      "input_frame_index": 62,
+      "input_video_pts_us": 6183334,
+      "left_png_sha256": "44dd4d80ae2c1a338a28e81ef35b9054099b8c156fc4be61fda5710d4b1c3e25",
+      "right_png_sha256": "75908fe192b1ccea9659e663fffc9f502859403582b174ee3c7753c25cfc1a07",
+      "surface_scores_sha256": "1cae31f8aa2604508172ab308fd0473823c62199f0b8d9666deb3f7a78172335",
+      "exposure_age_s": 0.3166666830000002,
+      "positive_depth": 303734,
+      "directly_measured": 2747,
+      "directly_roadlike": 2730,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 6.866667024000001,
+      "stamp_ns": 6516667006,
+      "input_frame_index": 64,
+      "input_video_pts_us": 6383334,
+      "left_png_sha256": "2dcaf795cee2bb0d3afcaca84b0796cbd1c1017a69aedbb50e75f991aba10871",
+      "right_png_sha256": "3380e5e95ccd888bfacfdfed9ad3768b61f32229434b3948a9b4cba382d76699",
+      "surface_scores_sha256": "da44daa527fcb7d4c5641bc600abd8d2e3f53629faf6df598a9531effb843579",
+      "exposure_age_s": 0.35000001800000113,
+      "positive_depth": 303467,
+      "directly_measured": 2753,
+      "directly_roadlike": 2745,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 7.10000037,
+      "stamp_ns": 6816667022,
+      "input_frame_index": 67,
+      "input_video_pts_us": 6683334,
+      "left_png_sha256": "fd79eecc316bb553d533bc33a3225b6dbf184101761c07675e766787384b6138",
+      "right_png_sha256": "d19378e96021c25a2dc82eeb4a9806423fefa40643d688deb4625f22b46fafff",
+      "surface_scores_sha256": "6e7a3e8ae9953dda7a705c0f216d20a670b11589f149a052b70871705fd58ab4",
+      "exposure_age_s": 0.2833333480000002,
+      "positive_depth": 303095,
+      "directly_measured": 2755,
+      "directly_roadlike": 2737,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 7.333333715,
+      "stamp_ns": 7016667032,
+      "input_frame_index": 69,
+      "input_video_pts_us": 6883334,
+      "left_png_sha256": "db14da4e7b8605a8a081847d63e560ce24b4b7abec5bbec57fcb0a402e6ca61c",
+      "right_png_sha256": "d5b5af4f8674dd9b9d3d546492c0fc2f1f9fffc59c19ce4a577f0ff1ac3a119d",
+      "surface_scores_sha256": "19fe131cf8261d640e17e13c302048e24c863ca14ce8bff21ee5e5c4de2e031b",
+      "exposure_age_s": 0.3166666830000002,
+      "positive_depth": 302372,
+      "directly_measured": 2754,
+      "directly_roadlike": 2750,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 7.566667061,
+      "stamp_ns": 7216667043,
+      "input_frame_index": 71,
+      "input_video_pts_us": 7083334,
+      "left_png_sha256": "4b94f66a6d0084e6022d380530912c6d9ef373fbaef1db32de38a9f9f965030f",
+      "right_png_sha256": "233f9f895a81ee6e3b65591d95b22f9722ccf71740a1c2b1b8166b6f53cd1263",
+      "surface_scores_sha256": "c98e3d382aa46e378c675bbb4d1f8c13bfcda8d077642ff900b5155ed77d21dd",
+      "exposure_age_s": 0.35000001800000025,
+      "positive_depth": 301792,
+      "directly_measured": 2748,
+      "directly_roadlike": 2737,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 7.8000004060000006,
+      "stamp_ns": 7516667058,
+      "input_frame_index": 74,
+      "input_video_pts_us": 7383334,
+      "left_png_sha256": "048e842e53d703d59902117afd2de36487d979111decb402d2762f2bd32513d6",
+      "right_png_sha256": "f5f800328453aaf527e01877e4b278fb80d0bad16d09b251956ade333b0b5659",
+      "surface_scores_sha256": "a4e3db1ce35f675db000886b59b938563c7cfaa7edcc895ea1fffc00b92ea2a6",
+      "exposure_age_s": 0.2833333480000002,
+      "positive_depth": 301656,
+      "directly_measured": 2747,
+      "directly_roadlike": 2734,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 8.033333752,
+      "stamp_ns": 7716667069,
+      "input_frame_index": 76,
+      "input_video_pts_us": 7583334,
+      "left_png_sha256": "1bb0cb2264b531f82db94ac30c3e1b53d437cba675c8c93939a50c429d259c73",
+      "right_png_sha256": "e8832b9f04773a660f0f24df8ff75d26e2c02d3096c7a90b41414a3798d93cfc",
+      "surface_scores_sha256": "0fe15ed8e715449c9654aba0460f7c70afba85f65de2f625fb52b16f04782174",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 302050,
+      "directly_measured": 2757,
+      "directly_roadlike": 2743,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 8.266667097000001,
+      "stamp_ns": 7916667079,
+      "input_frame_index": 78,
+      "input_video_pts_us": 7783334,
+      "left_png_sha256": "8bf3997fe4cc2f0cf2c5db0099f5f44764091b9d58ad986060ae4ecfc00ddc4c",
+      "right_png_sha256": "02c2b7fa457ffc04cb455200b603ea675b4428daee4e443a1abf15ba0679d38f",
+      "surface_scores_sha256": "ff6879363548431cded4900a069a473b064a7c3c7cb66da5d9221c54f73e5e70",
+      "exposure_age_s": 0.35000001800000113,
+      "positive_depth": 304356,
+      "directly_measured": 2750,
+      "directly_roadlike": 2749,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 8.500000443000001,
+      "stamp_ns": 8216667095,
+      "input_frame_index": 81,
+      "input_video_pts_us": 8083334,
+      "left_png_sha256": "1f9726caa5752b081f0c9f76afefead7ddab62c035542840c95aaf23adb690a2",
+      "right_png_sha256": "d6092d4cfb55ccccea9fccb7b473d4a42e9bc8e8e744e11b9f8e0c9f5a6c8c7c",
+      "surface_scores_sha256": "6dc5e054c96d329bf986f50a9e78a8a2d8304f9a4b4395d8e7fa8165b6cc6ac4",
+      "exposure_age_s": 0.2833333480000011,
+      "positive_depth": 304519,
+      "directly_measured": 2738,
+      "directly_roadlike": 2735,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 8.733333788000001,
+      "stamp_ns": 8416667105,
+      "input_frame_index": 83,
+      "input_video_pts_us": 8283334,
+      "left_png_sha256": "c2a029485a6305ad27ab04d6eb606e0630b246294301292039d3a46c9a36e4fc",
+      "right_png_sha256": "9081d1d43dc63a5d435756be1e64cfe14dacd5a07a4362eb4bf2f7e3a1c1d7f1",
+      "surface_scores_sha256": "f06626c358bf9013ae0d857605d447246e37dacbe1c354481411fe3ca00fd369",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 302904,
+      "directly_measured": 2751,
+      "directly_roadlike": 2751,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 8.966667134,
+      "stamp_ns": 8616667116,
+      "input_frame_index": 85,
+      "input_video_pts_us": 8483334,
+      "left_png_sha256": "e5182fe03fad3e1328324a0fff3b438cb4ee96778fa65eab2e7527f519351e93",
+      "right_png_sha256": "58b5cc218b6d295b85db59d9d76d0c3fbcb1b8257ace589d090ccf9703abbac8",
+      "surface_scores_sha256": "64dfb1710d0772573731dcce54d71110b218fba53a38a9ff0d90c9683328efb3",
+      "exposure_age_s": 0.35000001799999936,
+      "positive_depth": 302835,
+      "directly_measured": 2749,
+      "directly_roadlike": 2746,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 9.200000479,
+      "stamp_ns": 8933333799,
+      "input_frame_index": 88,
+      "input_video_pts_us": 8800000,
+      "left_png_sha256": "85a39c3d07556439fdcef533cc5249083677c3f2b852094285560aa65c9b4815",
+      "right_png_sha256": "a37f87d98a22b74a00a276f61562625743ff9f2e9a8b54b8a00efe6cdc0bc924",
+      "surface_scores_sha256": "baadf54379bde32db9bbc81cc66cee8976dfa589fedf57c93f8ef40f1f6d2064",
+      "exposure_age_s": 0.26666668000000016,
+      "positive_depth": 302458,
+      "directly_measured": 2742,
+      "directly_roadlike": 2737,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 9.433333825,
+      "stamp_ns": 9116667142,
+      "input_frame_index": 90,
+      "input_video_pts_us": 8983334,
+      "left_png_sha256": "c65f4304fb942bbde168cb02e79bcc89406f6bc392f7af054c8f66529e114902",
+      "right_png_sha256": "e14a7863ac42c489141bba25a77a8477a7c05f7c9d2e903e6b99d311764acb1c",
+      "surface_scores_sha256": "7bcf07b3e137b2071bc9305a745cec147d54b5b1f9e389471a07d0916897fa02",
+      "exposure_age_s": 0.31666668299999934,
+      "positive_depth": 304405,
+      "directly_measured": 2753,
+      "directly_roadlike": 2748,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 9.66666717,
+      "stamp_ns": 9316667152,
+      "input_frame_index": 92,
+      "input_video_pts_us": 9183334,
+      "left_png_sha256": "d6b3794f6c198573dadbd4961516a23a279ee1bd1a8ababf678ce5eb1f6d5ba6",
+      "right_png_sha256": "d55015d2eb8426b492e7c6ecc00d540a12f9f169fd9d5b2ebb08352059841550",
+      "surface_scores_sha256": "36cc24ce4da9a53c233225acb7c2fb831ed15113dbae13c782766a828fcbcc91",
+      "exposure_age_s": 0.35000001799999936,
+      "positive_depth": 303764,
+      "directly_measured": 2756,
+      "directly_roadlike": 2750,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 9.900000516,
+      "stamp_ns": 9616667168,
+      "input_frame_index": 95,
+      "input_video_pts_us": 9483334,
+      "left_png_sha256": "d4974b912ca973d5ed039ab8538b816ee15a4041fcd2c1f1dbd4e30335dbd540",
+      "right_png_sha256": "492e87e8d2537b8c52ca2ca91e614c4f75c8575e7bedca8bea15720516837efa",
+      "surface_scores_sha256": "816dbdde758af8c7b4071833e9a37df43ccede2421ff4a9e46976970420e4fca",
+      "exposure_age_s": 0.2833333480000011,
+      "positive_depth": 305496,
+      "directly_measured": 2751,
+      "directly_roadlike": 2751,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 10.133333861,
+      "stamp_ns": 9816667178,
+      "input_frame_index": 97,
+      "input_video_pts_us": 9683334,
+      "left_png_sha256": "09a1d6de769eb8bd5ed80246068aa5d985aa20c5f57c50f687fd4c0561842ceb",
+      "right_png_sha256": "e689dd617e3b28358faee4ee15c88c1fd84ad1dd179f6293f26c1986ce1c48c5",
+      "surface_scores_sha256": "9a46b93411c3efdf7a5c11521b602b6c20fcd42eb0424cd95d1b4f6f052aba7d",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 304986,
+      "directly_measured": 2753,
+      "directly_roadlike": 2752,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 10.366667207,
+      "stamp_ns": 10016667189,
+      "input_frame_index": 99,
+      "input_video_pts_us": 9883334,
+      "left_png_sha256": "173065b40375331a750b8b6f11310fe06223df16ee7de85cb27268966beae05a",
+      "right_png_sha256": "fb6521c5338576a471ad7d4ce7646ad748fa3447d2f744b8d0e2454946209f08",
+      "surface_scores_sha256": "696cc760929c0ab6679457af980055632a58c01d428f058c6f599a26c9c72f19",
+      "exposure_age_s": 0.35000001800000113,
+      "positive_depth": 302963,
+      "directly_measured": 2752,
+      "directly_roadlike": 2752,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 10.600000552000001,
+      "stamp_ns": 10316667204,
+      "input_frame_index": 102,
+      "input_video_pts_us": 10183334,
+      "left_png_sha256": "a8359935a04afb261d7a3a13362ae6d4b7904b729579d7c14a9a106026f93fec",
+      "right_png_sha256": "80b896e670b3f0b6738d2b2d6096cfa37fd458807632ccd4efe42dd9c49b80cb",
+      "surface_scores_sha256": "75601af4d60d8840af33e3f0096482d57b18f67c587f7c0d0ee2f7b3d7f1e6f2",
+      "exposure_age_s": 0.2833333480000011,
+      "positive_depth": 303111,
+      "directly_measured": 2753,
+      "directly_roadlike": 2751,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 10.833333898000001,
+      "stamp_ns": 10533333882,
+      "input_frame_index": 104,
+      "input_video_pts_us": 10400001,
+      "left_png_sha256": "d1c547fda5ad4ef2c880111e12251889a6ffae5f8ccf9d9c195e79eb50642c42",
+      "right_png_sha256": "645e6fa6c9580d6b149d0ca2b1793b6bdaa0e46b90cff531585aee1fc1416600",
+      "surface_scores_sha256": "ab8c0f875123e3fba84e098f447468bfb59f3cdc329d3723877067b3a5295266",
+      "exposure_age_s": 0.30000001600000026,
+      "positive_depth": 302225,
+      "directly_measured": 2751,
+      "directly_roadlike": 2750,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 11.066667243000001,
+      "stamp_ns": 10733333893,
+      "input_frame_index": 106,
+      "input_video_pts_us": 10600001,
+      "left_png_sha256": "efe92960a7360c05c2b01cfee100778100dd7c8da75e425905d797ce99f52909",
+      "right_png_sha256": "08a75b4453b9b4a1ae12b64fd30834965560f6737db954916e7aac36ab0ee5c7",
+      "surface_scores_sha256": "6328e2e5b0e4433cb04e14f6fb58b4451feff018eedd4febff63a9fb21958a37",
+      "exposure_age_s": 0.33333335000000197,
+      "positive_depth": 302703,
+      "directly_measured": 2750,
+      "directly_roadlike": 2747,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 11.300000589000001,
+      "stamp_ns": 11016667241,
+      "input_frame_index": 109,
+      "input_video_pts_us": 10883334,
+      "left_png_sha256": "02afefe48df9c409a083c76126e12839a1448357319c9ab4068f107b9ad802ee",
+      "right_png_sha256": "35ce56df76844e22f644fa5130a4b7d0aa5f249fab10192d866fa9aa1b4c80e3",
+      "surface_scores_sha256": "0e19ef4a354c2c1a3ece71d12504d6651f8e7fd74e9a6d6f5ba5e0c7df0fe3ed",
+      "exposure_age_s": 0.2833333480000011,
+      "positive_depth": 303480,
+      "directly_measured": 2749,
+      "directly_roadlike": 2743,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 11.533333934,
+      "stamp_ns": 11216667251,
+      "input_frame_index": 111,
+      "input_video_pts_us": 11083334,
+      "left_png_sha256": "b3011ff713c9f8fe7d9d87e2005962aeca48b5da7ef21099eb00e35b7b9866ad",
+      "right_png_sha256": "0117ddbb6976873437f05de16c4885385d955a778a42e0ab2bcd34e664f3445a",
+      "surface_scores_sha256": "58c21b783198a76870f7f80bac8678accaafa9953213859f0d1b1f23a69bcca8",
+      "exposure_age_s": 0.31666668299999934,
+      "positive_depth": 303050,
+      "directly_measured": 2737,
+      "directly_roadlike": 2733,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 11.76666728,
+      "stamp_ns": 11416667262,
+      "input_frame_index": 113,
+      "input_video_pts_us": 11283334,
+      "left_png_sha256": "2e5e48399118e7238060acd4d4a27349d76460a80911e248079a5d40674d6531",
+      "right_png_sha256": "da9aec75751242d4815a0efdf5f613044851511475a11f1dc07696fb2f07ab00",
+      "surface_scores_sha256": "326afed5bc8d4579a11be8dc06e694ea3d87c54c8e509707f6a6cb3204c2fe12",
+      "exposure_age_s": 0.35000001799999936,
+      "positive_depth": 303693,
+      "directly_measured": 2745,
+      "directly_roadlike": 2735,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 12.000000625,
+      "stamp_ns": 11716667277,
+      "input_frame_index": 116,
+      "input_video_pts_us": 11583334,
+      "left_png_sha256": "e71663306a267d427624fa39b26d0f6f6a87e1ade560c0c4025de0281d8e1bfc",
+      "right_png_sha256": "eae55ae816a6cd3412a70219e9ed801488ded09cdb7f915df393ed6bcb6178db",
+      "surface_scores_sha256": "61699eaabaf34dcc5a7bfb3bb41848d5015d84328b23bb5b045f411fad59d227",
+      "exposure_age_s": 0.2833333479999993,
+      "positive_depth": 302235,
+      "directly_measured": 2744,
+      "directly_roadlike": 2722,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 12.233333971,
+      "stamp_ns": 11916667288,
+      "input_frame_index": 118,
+      "input_video_pts_us": 11783334,
+      "left_png_sha256": "51fe20c7190bc7cb35a403027a268e884eaf8f61a05003d17c85db2f406eed44",
+      "right_png_sha256": "1a8bba6f2d9b0dff9c9732e6bf6761a91db8180574b600d83c24b588a4d68085",
+      "surface_scores_sha256": "8ddc6538fd33a10733d24d4c0b566b4b7e7e0b768ec8433460c42d4a233cf02e",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 303009,
+      "directly_measured": 2751,
+      "directly_roadlike": 2736,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 12.466667316,
+      "stamp_ns": 12116667298,
+      "input_frame_index": 120,
+      "input_video_pts_us": 11983334,
+      "left_png_sha256": "3312428f8555425f0054afbc05616e3b36723e0b166b3668ea371b2299e0b58b",
+      "right_png_sha256": "cb61f570f2db696fcfe7f8147dc641f07120f1ef953edfbdc08b5a0395765131",
+      "surface_scores_sha256": "783eb9f71965e9945fc31f9bf4e5d03570b05c00fd800d761118fb3ee50817af",
+      "exposure_age_s": 0.35000001800000113,
+      "positive_depth": 301973,
+      "directly_measured": 2754,
+      "directly_roadlike": 2742,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 12.700000662,
+      "stamp_ns": 12416667314,
+      "input_frame_index": 123,
+      "input_video_pts_us": 12283334,
+      "left_png_sha256": "d457d3e27aadbaf45ac3a07bb964fe83118bb9e4446d3df60710827125d6cd3f",
+      "right_png_sha256": "7e71e4ab8dbe68706262d28fef5bb8d82f00eda388bc2058e8a430b6b75117d0",
+      "surface_scores_sha256": "90913bf051781e259d1670a504ad0b8444cdf13d4451a85eb7c26bc9687bbaf6",
+      "exposure_age_s": 0.2833333480000011,
+      "positive_depth": 302243,
+      "directly_measured": 2752,
+      "directly_roadlike": 2734,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 12.933334007000001,
+      "stamp_ns": 12633333992,
+      "input_frame_index": 125,
+      "input_video_pts_us": 12500001,
+      "left_png_sha256": "907725e630f975f9379e38c7003d1f76cdbc8f3ec021a456ed91f17e5772ae4b",
+      "right_png_sha256": "f5938a03b5bff828b77e9a71910a3f292bf4f9e5de96ec2d5f9b36b748ae8d80",
+      "surface_scores_sha256": "c2aae5a8fa19196b36d2556cdbcbcf4d0e20ebfa13f85dc881f9f34ca2f9ba93",
+      "exposure_age_s": 0.3000000150000002,
+      "positive_depth": 301434,
+      "directly_measured": 2753,
+      "directly_roadlike": 2724,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 13.166667353000001,
+      "stamp_ns": 12833334002,
+      "input_frame_index": 127,
+      "input_video_pts_us": 12700001,
+      "left_png_sha256": "e28a25aa6b2b6e483a0f3e23e9e8f7add51764214896bbaa60b4ff317c0470ec",
+      "right_png_sha256": "dd6805a32a8cafe9e2285ca9d26c5f6e3e332ed270a5299ce787f6cc7250bd66",
+      "surface_scores_sha256": "ed8c20f93f7b52dd9c33563f6b268b9f16e4063dea455806ee82cf20f730bd07",
+      "exposure_age_s": 0.3333333510000003,
+      "positive_depth": 301020,
+      "directly_measured": 2750,
+      "directly_roadlike": 2709,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 13.400000698000001,
+      "stamp_ns": 13116667350,
+      "input_frame_index": 130,
+      "input_video_pts_us": 12983334,
+      "left_png_sha256": "86986b9d614d37b31d332963eb979e2213b360d8e9fbbe09c9e86895cb813283",
+      "right_png_sha256": "2518b264942577a0d9b1e4f7787281953322f888ace50900df4c2d6e43c90d97",
+      "surface_scores_sha256": "db23271a57a1eac15135ff693ebd256602675765ff53af7d676726fcc94263be",
+      "exposure_age_s": 0.2833333480000011,
+      "positive_depth": 302950,
+      "directly_measured": 2745,
+      "directly_roadlike": 2702,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 13.633334044000001,
+      "stamp_ns": 13316667361,
+      "input_frame_index": 132,
+      "input_video_pts_us": 13183334,
+      "left_png_sha256": "0d9530883e22ebb57cfd7b2cee99ddef45d01f43b349aa4e63cc08e499d180ee",
+      "right_png_sha256": "4f77652ca9104adfeb2db6a4088bcab7b0d6b9b7bbc0f3a35a8962783fdcf3fa",
+      "surface_scores_sha256": "c1181de4fc65b3c963361d4652a19808351f48a7b07cb9c2c5260105a5e85b71",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 303500,
+      "directly_measured": 2743,
+      "directly_roadlike": 2684,
+      "excluded_cells": 5,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 13.866667389000002,
+      "stamp_ns": 13516667371,
+      "input_frame_index": 134,
+      "input_video_pts_us": 13383334,
+      "left_png_sha256": "5044926fcb4266c5ed308b8c6c46b070f2eb326460235999545fdb72b8586a92",
+      "right_png_sha256": "68a56cbd011d80f22bb25a344a18c716cd1e5d05588091737efae414012c5feb",
+      "surface_scores_sha256": "bf196a55317987fc0a90504323b436a8b98894ba9406f50c2a414add76e3ae71",
+      "exposure_age_s": 0.35000001800000113,
+      "positive_depth": 303488,
+      "directly_measured": 2751,
+      "directly_roadlike": 2694,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 14.100000735,
+      "stamp_ns": 13816667387,
+      "input_frame_index": 137,
+      "input_video_pts_us": 13683334,
+      "left_png_sha256": "13b8202d7ca20fe60c3527024fdf9a8e40a13985c376e16ae7b7e09fe3bffe7a",
+      "right_png_sha256": "e6e5444ec14ad8828fa1b579c47feb790cd43f32d96cdc12f115bdc7aaafaa57",
+      "surface_scores_sha256": "2a7c4a121e4d2bac518deb8a0bed372a9b4a162d939e7620d35ac910593a4c49",
+      "exposure_age_s": 0.2833333479999993,
+      "positive_depth": 304161,
+      "directly_measured": 2744,
+      "directly_roadlike": 2690,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 14.33333408,
+      "stamp_ns": 14016667397,
+      "input_frame_index": 139,
+      "input_video_pts_us": 13883334,
+      "left_png_sha256": "2a5eddd04c36c1f4adb8e297bfec7aa06d982768f8e675d032ac2b091fb386ea",
+      "right_png_sha256": "0e50daed508cba6140141277d8a21a54e8c4ea6c4f1d586049682bc86c941a16",
+      "surface_scores_sha256": "9c0b1fd965627ec65e020765fa37ad95440ca80b58310d3878fd26d060eb5852",
+      "exposure_age_s": 0.31666668299999934,
+      "positive_depth": 304687,
+      "directly_measured": 2740,
+      "directly_roadlike": 2672,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 14.566667426,
+      "stamp_ns": 14216667408,
+      "input_frame_index": 141,
+      "input_video_pts_us": 14083334,
+      "left_png_sha256": "44eb4e0247b3d6c1d76b6660b0492f12aa4df30eb0b8a03ef506b41761c539ee",
+      "right_png_sha256": "595610ad00c65a4ad4b15d88b9dcdf6e487b87f039f3bb8e4c98167a1cf49220",
+      "surface_scores_sha256": "7e3a8a6606aaecefa50b3949d8296045e120ccd77d58ad2cfeb9bcc51846f8e8",
+      "exposure_age_s": 0.35000001800000113,
+      "positive_depth": 305415,
+      "directly_measured": 2738,
+      "directly_roadlike": 2658,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 14.800000771,
+      "stamp_ns": 14516667423,
+      "input_frame_index": 144,
+      "input_video_pts_us": 14383334,
+      "left_png_sha256": "17587c053923388089a1c92775cc7a7f56ca59eb4529e29009ce8349aa6bf3a8",
+      "right_png_sha256": "4e5a59f9315c591f8e15df712de9729f2683540496bdd17e5099912e10d8fb0a",
+      "surface_scores_sha256": "0e4b84ef3c73f51012c702252ca3428d8d71f3c76a05d67c7a1f75d9b08a30c6",
+      "exposure_age_s": 0.2833333480000011,
+      "positive_depth": 304832,
+      "directly_measured": 2738,
+      "directly_roadlike": 2640,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 15.033334117,
+      "stamp_ns": 14716667434,
+      "input_frame_index": 146,
+      "input_video_pts_us": 14583334,
+      "left_png_sha256": "f99166d8a370f2ea6ef72d6028657d0f73a9c3848daef5ad589a16516cfaa5f8",
+      "right_png_sha256": "ff3751fe72f96190b153778c53d9653823ea1b8eb40d9988aa8506d587ea0a6f",
+      "surface_scores_sha256": "8735e554fdf27bc3e6f6520fc4c65a99c447ed03387102928a84fbd7560c0e94",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 306718,
+      "directly_measured": 2736,
+      "directly_roadlike": 2647,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 15.266667462000001,
+      "stamp_ns": 14916667444,
+      "input_frame_index": 148,
+      "input_video_pts_us": 14783334,
+      "left_png_sha256": "595a7666acac3ed5070380acef07dedbe31a7f96e29d81a0361f4ea60ea1c40f",
+      "right_png_sha256": "32922fdd31bbe35fffa43b23b6f0e4b4fa25bad13d1bd37072a9bc91c920cccb",
+      "surface_scores_sha256": "781e7834800f1190b4958dec45b4c838497ce9b9370d2af8b7bfcd8ab3a880bd",
+      "exposure_age_s": 0.35000001800000113,
+      "positive_depth": 305687,
+      "directly_measured": 2735,
+      "directly_roadlike": 2641,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 15.500000808000001,
+      "stamp_ns": 15216667460,
+      "input_frame_index": 151,
+      "input_video_pts_us": 15083334,
+      "left_png_sha256": "dc0540315bbae96fda459bb2a22c3ba7354e9c2dfce517fa6c9fcbb4760db591",
+      "right_png_sha256": "e5d564835f87472c9b689a5c0670a9232fc5d58fac06964c4b889f643fcaaba0",
+      "surface_scores_sha256": "1fb93ed4850a23f483d4eba53dd4067be409bc678a823e2ff97c19cf5143de2f",
+      "exposure_age_s": 0.2833333480000011,
+      "positive_depth": 305272,
+      "directly_measured": 2744,
+      "directly_roadlike": 2631,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 15.733334153000001,
+      "stamp_ns": 15416667470,
+      "input_frame_index": 153,
+      "input_video_pts_us": 15283334,
+      "left_png_sha256": "39f8bcca4d6f1f3606db583e53e629d644653cf9dcbe00a824c8501d4b0a257d",
+      "right_png_sha256": "ef394c8ff0dee92c098cd0fa94f9fe77e0920575348609c18225d33c8ec11689",
+      "surface_scores_sha256": "f7a034d55f36168b1b023c324156e87ebb4635ae30a4e55e4321ab2fe41fb4ff",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 305451,
+      "directly_measured": 2751,
+      "directly_roadlike": 2622,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 15.966667499000001,
+      "stamp_ns": 15616667481,
+      "input_frame_index": 155,
+      "input_video_pts_us": 15483334,
+      "left_png_sha256": "2c1d50d588646768ae30d485ff80a3669389d33b0d988a769e1c5e14fd678ee7",
+      "right_png_sha256": "02d638e6e2b5069a7ee147641a9c1544d166c2cf42f72fcfdab515425ce73a23",
+      "surface_scores_sha256": "84384907f2e0ebd8b1d4caefaf280aaa4e15ff9d555d08452aa6f8081391dd86",
+      "exposure_age_s": 0.35000001800000113,
+      "positive_depth": 305858,
+      "directly_measured": 2746,
+      "directly_roadlike": 2610,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 16.200000844,
+      "stamp_ns": 15916667496,
+      "input_frame_index": 158,
+      "input_video_pts_us": 15783334,
+      "left_png_sha256": "48512f8ce16637d56d8f6976f0ad876ede0a79b4e02fd5021e61d486a1205648",
+      "right_png_sha256": "24ced89cd040ad568a3dad1dd13835c23c3e295d5cebe805a372f37cdc820bb8",
+      "surface_scores_sha256": "88b53e394c20ee9f803e992bede83df47aacf57f12d9d46b1226bf0f9903f7ab",
+      "exposure_age_s": 0.2833333480000011,
+      "positive_depth": 306454,
+      "directly_measured": 2736,
+      "directly_roadlike": 2589,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 16.43333419,
+      "stamp_ns": 16116667507,
+      "input_frame_index": 160,
+      "input_video_pts_us": 15983334,
+      "left_png_sha256": "c7dbffc648ad7591adc8119bc3a15fc70f46c69190afdbd811cdb1b6586f590d",
+      "right_png_sha256": "643503140fe8e7c749addb50315f11d83c0f8613eaabbfc4d09fe42eb4009fb7",
+      "surface_scores_sha256": "5859007ccc72f0c7a53051fe8ca5ca25e401bf8f9a2e1bf4beda21ea6eb8be34",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 305661,
+      "directly_measured": 2754,
+      "directly_roadlike": 2579,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 16.666667535000002,
+      "stamp_ns": 16316667517,
+      "input_frame_index": 162,
+      "input_video_pts_us": 16183334,
+      "left_png_sha256": "862a31a69de9b05d17f4df6b51d2e6d5015d359685dce37fe18dd83d5768d71e",
+      "right_png_sha256": "b67eb0ace9d2cd24cd32e3d38f74c49c94d7cc41f74ddf9dbefcc6cd2983efe1",
+      "surface_scores_sha256": "66e1e0ae92c850e1d51cba90c78911945a1683b6b04dff4dd6084717e872a0fb",
+      "exposure_age_s": 0.3500000180000029,
+      "positive_depth": 307262,
+      "directly_measured": 2744,
+      "directly_roadlike": 2554,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 16.900000881,
+      "stamp_ns": 16616667533,
+      "input_frame_index": 165,
+      "input_video_pts_us": 16483334,
+      "left_png_sha256": "e2a424220b897ca848078408f85a19a036ec96890121749c7941cea2bf0d110f",
+      "right_png_sha256": "c7d646f2d4d4a81f2b0c6c81750c6d864897bc27c36c091731bd0c04531d450f",
+      "surface_scores_sha256": "f4b1eee1275053d3cca60dd3250a3f6a9acf9a5a986ea72e7c3cb4701f2b5fd0",
+      "exposure_age_s": 0.2833333479999993,
+      "positive_depth": 306715,
+      "directly_measured": 2749,
+      "directly_roadlike": 2524,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 17.133334226000002,
+      "stamp_ns": 16816667543,
+      "input_frame_index": 167,
+      "input_video_pts_us": 16683334,
+      "left_png_sha256": "9dd2f8e40f84fc34f818ec1938c32156d9bf1020104c93d9658f992240af4d63",
+      "right_png_sha256": "44bdab0bc624730575050c37bf8151df0f2f222aaaabcc571d831f292373c28e",
+      "surface_scores_sha256": "32b7f78458939d86ba4b8dbbaa09dbf00658e59780bd1839f8ca205d40cd7c6b",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 306410,
+      "directly_measured": 2742,
+      "directly_roadlike": 2502,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 17.366667572,
+      "stamp_ns": 17016667554,
+      "input_frame_index": 169,
+      "input_video_pts_us": 16883334,
+      "left_png_sha256": "e390f5dc82b8db11a57532c703b032cd2840a31369f1862c61775f6d68335db3",
+      "right_png_sha256": "1a5d431b171b39eceb6af219ed69bb7d177a8121c21625a39487f216b105f15d",
+      "surface_scores_sha256": "1f308f251bca3c93de245763fd2ac394f867f9ac64360a41f2db371a2b432b74",
+      "exposure_age_s": 0.35000001799999936,
+      "positive_depth": 305663,
+      "directly_measured": 2746,
+      "directly_roadlike": 2494,
+      "excluded_cells": 6,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 17.600000917000003,
+      "stamp_ns": 17316667569,
+      "input_frame_index": 172,
+      "input_video_pts_us": 17183334,
+      "left_png_sha256": "56331b0c96713c1434ded232eeabfb04d0cb90a96b413f395632b395a25c4d3e",
+      "right_png_sha256": "fdf7ea86e5400d0ff64d02fc1eb53176b6ace8c8e645b113a4bc49cf6111068c",
+      "surface_scores_sha256": "0b42c7632ba93d137e7d8684fc2704a049e34dea0343cbb192d539d4aa9cdf2f",
+      "exposure_age_s": 0.28333334800000287,
+      "positive_depth": 306116,
+      "directly_measured": 2740,
+      "directly_roadlike": 2450,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 17.833334263,
+      "stamp_ns": 17516667580,
+      "input_frame_index": 174,
+      "input_video_pts_us": 17383334,
+      "left_png_sha256": "b8aec9a0c346f92936e9118c2ef13f890a07cf0a45e8806355522149e11b98b4",
+      "right_png_sha256": "c650b3d8d56068bc8d79a29b20aaf43fd445384499bdc841f389305b25c33cc0",
+      "surface_scores_sha256": "34461d247bb5a56ece796fd145740afbb60a815766113a30e1492a3205b080b9",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 305734,
+      "directly_measured": 2744,
+      "directly_roadlike": 2432,
+      "excluded_cells": 4,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 18.066667608,
+      "stamp_ns": 17716667590,
+      "input_frame_index": 176,
+      "input_video_pts_us": 17583334,
+      "left_png_sha256": "6db074f5a0451713a1e8f6aef453eb9a5230dd3ce37b18fab6a8fbdc1fc8a6dd",
+      "right_png_sha256": "d19c264a3ec6478702727611e4ec89103e63150bd3f8b42caf5fd4604fb0b71e",
+      "surface_scores_sha256": "ace4db32a2f3844ca26cb47c0ee40a0ef512f556d49274359ce5fa7d34882901",
+      "exposure_age_s": 0.35000001799999936,
+      "positive_depth": 306032,
+      "directly_measured": 2746,
+      "directly_roadlike": 2412,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 18.300000954,
+      "stamp_ns": 18016667606,
+      "input_frame_index": 179,
+      "input_video_pts_us": 17883334,
+      "left_png_sha256": "cc7f28112469cc6ef0dbfba1d85abdff208e833d733abcb970d462fe83db6a35",
+      "right_png_sha256": "9e6569c2094c22cf43525a77c96e1748d6ce733b9f7b3d8e0b130c2dd5a73f65",
+      "surface_scores_sha256": "a708a71b3ae32f850a9b8698bc07568aa5b73b8974687671ebcb55d92801a534",
+      "exposure_age_s": 0.28333334800000287,
+      "positive_depth": 304594,
+      "directly_measured": 2745,
+      "directly_roadlike": 2385,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 18.533334299,
+      "stamp_ns": 18216667616,
+      "input_frame_index": 181,
+      "input_video_pts_us": 18083334,
+      "left_png_sha256": "04dc9358ac4febb579e3d9ac793b341d97b7e73e82887acfbe297339b5551a1b",
+      "right_png_sha256": "5271c0eeb8e68a145847ff19571db07c7afcb63686e9613e4b0dd796696c5721",
+      "surface_scores_sha256": "0279ac11a5cd1b24139a207f470205936618270000267dd82cb9cc219d8b074e",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 304895,
+      "directly_measured": 2747,
+      "directly_roadlike": 2347,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 18.766667645000002,
+      "stamp_ns": 18416667627,
+      "input_frame_index": 183,
+      "input_video_pts_us": 18283334,
+      "left_png_sha256": "678d0202c38ab378691d534f45733e0b89e4a8e0754df54834eedd86a7b0fa91",
+      "right_png_sha256": "08df2aa063761ae0a53137042e4bb43e43071fd0c812b3410136d2f3b3fdc9a3",
+      "surface_scores_sha256": "cf3196c0ded4ee6e0b57429607deea3611cdc7ea184d044c3c9158846ee254b7",
+      "exposure_age_s": 0.3500000180000029,
+      "positive_depth": 304020,
+      "directly_measured": 2742,
+      "directly_roadlike": 2334,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 19.00000099,
+      "stamp_ns": 18716667642,
+      "input_frame_index": 186,
+      "input_video_pts_us": 18583334,
+      "left_png_sha256": "1ebd76bda0b17c1eec95a4593c827ac47066942a4faa0ce550848cfc176938f2",
+      "right_png_sha256": "3f8f921a50884903cf9b42c214d2f3e8a45dfd57d9842bb1d6ba4a95b92fe999",
+      "surface_scores_sha256": "148f21282f0e1f87b5d749c47e8e3b0ff5854407e61b576983c9285031355747",
+      "exposure_age_s": 0.2833333479999993,
+      "positive_depth": 305700,
+      "directly_measured": 2742,
+      "directly_roadlike": 2294,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 19.233334336000002,
+      "stamp_ns": 18916667653,
+      "input_frame_index": 188,
+      "input_video_pts_us": 18783334,
+      "left_png_sha256": "b675a0a37a11cbd7c1a1afb1465d8564d9f89a6e815b61469341d16a1cd2fbbd",
+      "right_png_sha256": "406079f95fa9e54abfe02c0a623e2e4686a68e8b96cbd57b9ae1da76651e1635",
+      "surface_scores_sha256": "5eeb57a39d846b0fc9b3f3e841bcdfec5b56f61c3ca209ae0ab4c399fe709a21",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 304718,
+      "directly_measured": 2731,
+      "directly_roadlike": 2233,
+      "excluded_cells": 2,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 19.466667681,
+      "stamp_ns": 19116667663,
+      "input_frame_index": 190,
+      "input_video_pts_us": 18983334,
+      "left_png_sha256": "17f717ead1658db13141001f7631efe9f1cf160b184b66c3e18123578f7490e3",
+      "right_png_sha256": "1de3b0f33f4efe04b67df9125c2096a8e49319a01914284e0efde7cf3786b1c9",
+      "surface_scores_sha256": "c876ca868ee9f31316bdb825d290f1de4c377acf25e45682f61726c4e53b463c",
+      "exposure_age_s": 0.35000001799999936,
+      "positive_depth": 305022,
+      "directly_measured": 2743,
+      "directly_roadlike": 2238,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 19.700001027000003,
+      "stamp_ns": 19416667679,
+      "input_frame_index": 193,
+      "input_video_pts_us": 19283334,
+      "left_png_sha256": "bef2c1a6f02196c07e32589ad52ebaf9955c3e183259cdbae42d9cace4b36768",
+      "right_png_sha256": "d6421c347324a90eac645853cb347cbd1e95a02428090977602090937c71ff3a",
+      "surface_scores_sha256": "71dceefa8786a604aaf1cf95645acbd4771ff7ee31b5637dad5c18fc3a8a4a2e",
+      "exposure_age_s": 0.28333334800000287,
+      "positive_depth": 305782,
+      "directly_measured": 2739,
+      "directly_roadlike": 2131,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 19.933334372,
+      "stamp_ns": 19633334357,
+      "input_frame_index": 195,
+      "input_video_pts_us": 19500001,
+      "left_png_sha256": "660a2928b4facb822730745c6517b03aa1339850af10fad3cc0956c1c3c5ffe7",
+      "right_png_sha256": "086c5e5e8a451ec6d90d1f4bbc5abf411b53a9572d5934a07f442cd68bace0b0",
+      "surface_scores_sha256": "b7d50ff2306be4709bffc74d28fd90825444b40a61ff8756ac3e32ef717cd3ed",
+      "exposure_age_s": 0.30000001500000195,
+      "positive_depth": 307006,
+      "directly_measured": 2748,
+      "directly_roadlike": 2154,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 20.166667718000003,
+      "stamp_ns": 19816667700,
+      "input_frame_index": 197,
+      "input_video_pts_us": 19683334,
+      "left_png_sha256": "ca8edfc15e59bdabeef82816c0276a2dd7c31fdbbcbd1e736a28bcc2d2ec8c9f",
+      "right_png_sha256": "e6c9677aba0e852ef84de545b03479ae9c656365cb46a4c2408109b4ea68eb5d",
+      "surface_scores_sha256": "f2b223e4f2a30eaf41dd3e755147fe9df8871ae73264226df09ed1369ea2e5cd",
+      "exposure_age_s": 0.3500000180000029,
+      "positive_depth": 306226,
+      "directly_measured": 2747,
+      "directly_roadlike": 2083,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 20.400001063,
+      "stamp_ns": 20133334383,
+      "input_frame_index": 200,
+      "input_video_pts_us": 20000001,
+      "left_png_sha256": "32cbcb612efad19938dfc8a0f9d74f8392132598f8b22ef5a454a9e0bb427624",
+      "right_png_sha256": "0b75857ebc6617b533ae278b649b96ef9bb215f5a0f48e75193ddb03b04148a3",
+      "surface_scores_sha256": "9a497702988fd4224f226d98a996a5608a29a2b467ac3c082014590f8979cbf0",
+      "exposure_age_s": 0.26666668000000016,
+      "positive_depth": 307065,
+      "directly_measured": 2744,
+      "directly_roadlike": 1998,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 20.633334409,
+      "stamp_ns": 20316667726,
+      "input_frame_index": 202,
+      "input_video_pts_us": 20183334,
+      "left_png_sha256": "f2f42807c15ca1641b96e7eb10874ca9f88d9efcbd0029f4d78848c36df2cd58",
+      "right_png_sha256": "aaf8cc0a02c81aa92892ebad327a9d178e46e2e66e0259682da71c706ec3f777",
+      "surface_scores_sha256": "112850e80bd4b24e33455d5fa527943d3ccd8de5990d3e106a0e21c1958bc67c",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 307464,
+      "directly_measured": 2738,
+      "directly_roadlike": 1943,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 20.866667754,
+      "stamp_ns": 20516667736,
+      "input_frame_index": 204,
+      "input_video_pts_us": 20383334,
+      "left_png_sha256": "68abb1aacbba901a4689af7a4c4229fbd707a5165346e198dd4be6ad486caca5",
+      "right_png_sha256": "3476b80cf3782a2e33b05af4d94f620df9a907b499c810a3f62b408553ba0fbb",
+      "surface_scores_sha256": "8f11f34242bfca5f1330f957953601d8fd0da00318334506ef88ad2d3c3d04d2",
+      "exposure_age_s": 0.3500000180000029,
+      "positive_depth": 307888,
+      "directly_measured": 2756,
+      "directly_roadlike": 1938,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 21.1000011,
+      "stamp_ns": 20816667752,
+      "input_frame_index": 207,
+      "input_video_pts_us": 20683334,
+      "left_png_sha256": "325c6f2eb01ef2ca728dca38553e42daf1f5427c71d2abc3864191aae4892191",
+      "right_png_sha256": "c5b7569e2c37c8f818e68397e49850ecd2dae13ad824857d99965b22b8bc30ad",
+      "surface_scores_sha256": "45e0b791016bc403009e08d5d67ee0ac36f1ebaafbac8d3c9ccec36407d3c501",
+      "exposure_age_s": 0.2833333479999993,
+      "positive_depth": 308724,
+      "directly_measured": 2749,
+      "directly_roadlike": 1887,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 21.333334445000002,
+      "stamp_ns": 21016667762,
+      "input_frame_index": 209,
+      "input_video_pts_us": 20883334,
+      "left_png_sha256": "1ed2b7a6a8d8d7ad5a9fb4d0ccf94192d74d095e6dd4d2172d8d481db0ac9f20",
+      "right_png_sha256": "26b2a2ba48cf0683175f0aa1cf6bfeb07042c12eca8bb6b79d0e70c3fd35d3e4",
+      "surface_scores_sha256": "394b098fa3d446e4821b8a736bdf72fda9f029f0fab15cdf663a7648b04e2608",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 309478,
+      "directly_measured": 2743,
+      "directly_roadlike": 1805,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 21.566667791,
+      "stamp_ns": 21216667773,
+      "input_frame_index": 211,
+      "input_video_pts_us": 21083334,
+      "left_png_sha256": "a07228ec5889c8459e752620957a7d7626d4083a8355a488268d2fadd8efebee",
+      "right_png_sha256": "4f692631a73379cac0c2da18ae5e8b820f33000099b1c2eb459d7f09daaf1cc0",
+      "surface_scores_sha256": "3a9635e9d71b4d840cbf5f8d8558f81f40eecb6d76c71f0655dd53b032bb22aa",
+      "exposure_age_s": 0.35000001799999936,
+      "positive_depth": 309083,
+      "directly_measured": 2740,
+      "directly_roadlike": 1810,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 21.800001136000002,
+      "stamp_ns": 21516667788,
+      "input_frame_index": 214,
+      "input_video_pts_us": 21383334,
+      "left_png_sha256": "a9ed65696915a598f005e56e07cb31f4fa10b13975337226bff1cbd006e230e4",
+      "right_png_sha256": "45da2499038be8a852168b6d31a65a30c3b02cf9fd05b1809eff0908908a63bf",
+      "surface_scores_sha256": "96dc19a1b237594da42b8273e24553f1c739c81e65220bbb06f77347be35c664",
+      "exposure_age_s": 0.28333334800000287,
+      "positive_depth": 310374,
+      "directly_measured": 2755,
+      "directly_roadlike": 1712,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 22.033334482,
+      "stamp_ns": 21716667799,
+      "input_frame_index": 216,
+      "input_video_pts_us": 21583334,
+      "left_png_sha256": "907f3d73a90b121f91214a8c051608853efade14f2fd479b757a926345ef72e4",
+      "right_png_sha256": "de797eaca6bc45fc84739c6fb8f078f474fa224150c29e64aaaa0c929028e161",
+      "surface_scores_sha256": "bf7a7dfe1f2af9ea398ef743d57eb5c0c5fc2c5564f1de57d50692e8efc114d8",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 311041,
+      "directly_measured": 2755,
+      "directly_roadlike": 1708,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 22.266667827000003,
+      "stamp_ns": 21916667809,
+      "input_frame_index": 218,
+      "input_video_pts_us": 21783334,
+      "left_png_sha256": "4fc5f0542479358fcdc919f5b66a206411e0ec17eb51413d3a434880ca4d8949",
+      "right_png_sha256": "c4027433ddf32535e3163ea715715909484377221087c6ae1e9fe638efd91176",
+      "surface_scores_sha256": "c80c935112afd83b1d96a4f39b0e91b21af3ec8f0acd52adc59da23ae78fa8b7",
+      "exposure_age_s": 0.3500000180000029,
+      "positive_depth": 311466,
+      "directly_measured": 2757,
+      "directly_roadlike": 1705,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 22.500001173,
+      "stamp_ns": 22216667825,
+      "input_frame_index": 221,
+      "input_video_pts_us": 22083334,
+      "left_png_sha256": "7cf19982c505c16e3d2a9ff9b7ea97a021c29c1340aef2e93c6dbbc47e3b4775",
+      "right_png_sha256": "d9eb513145a64759034ddde6c0c49bf9cdfd88a8661bcc598ea574d1c2d70de0",
+      "surface_scores_sha256": "04eb16ccfc99d704ca28eb17c827b13f4fb304af47edee41afbc94423214706e",
+      "exposure_age_s": 0.28333334800000287,
+      "positive_depth": 311084,
+      "directly_measured": 2757,
+      "directly_roadlike": 1697,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 22.733334518000003,
+      "stamp_ns": 22416667835,
+      "input_frame_index": 223,
+      "input_video_pts_us": 22283334,
+      "left_png_sha256": "14f32299eb69203524c70a4a20747c85939bd87884be3149eb0e991b36ca5817",
+      "right_png_sha256": "0bd79de96dff51852b976d1acc140d20016a5ee96aaddfb35b4a790ff4815590",
+      "surface_scores_sha256": "23e007beb90101a7903584abcd9919d9251dc475601de903319d5f81ac1361c9",
+      "exposure_age_s": 0.31666668300000467,
+      "positive_depth": 311068,
+      "directly_measured": 2760,
+      "directly_roadlike": 1710,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 22.966667864,
+      "stamp_ns": 22616667846,
+      "input_frame_index": 225,
+      "input_video_pts_us": 22483335,
+      "left_png_sha256": "c2308aad1ba1a83277b34b16e6036c9fca1a4acbe4dd0e9a37f2b93f836872b8",
+      "right_png_sha256": "8352116239e12a264f4c1c57a097d720bdd98d471992c5b64aed9657cffc8cda",
+      "surface_scores_sha256": "e3a5b101b5dd4f341e057ab735a9ff359dd3120bfe7e9544f04b40f9064e19db",
+      "exposure_age_s": 0.3500000180000029,
+      "positive_depth": 310970,
+      "directly_measured": 2758,
+      "directly_roadlike": 1707,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 23.200001209,
+      "stamp_ns": 22916667861,
+      "input_frame_index": 228,
+      "input_video_pts_us": 22783335,
+      "left_png_sha256": "c558eb97b009f067d0c9c1ce8d1bec6864a75663f98d7077ed55bd61fa5ba46a",
+      "right_png_sha256": "35f3190ca62c25739a7e5ecf7050c2f01bedff402dbf49656839b06f30a64db4",
+      "surface_scores_sha256": "5cf5675c4415f8eefd2d2b4771d820755c8f3201f39dbd65ce49ca61a7a7364c",
+      "exposure_age_s": 0.2833333479999993,
+      "positive_depth": 310963,
+      "directly_measured": 2758,
+      "directly_roadlike": 1692,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 23.433334555000002,
+      "stamp_ns": 23116667872,
+      "input_frame_index": 230,
+      "input_video_pts_us": 22983335,
+      "left_png_sha256": "0af815628653df513db8c4d3f739f5e57c08ddc27244c5a9b1e6741f311dd50d",
+      "right_png_sha256": "1b30684c403cc27f015e246f4a7e5565d63a2198d3b467639ef7a220d5ded59e",
+      "surface_scores_sha256": "7040481047fce03c132f0d20e08cb81170f6b0342b44762ef6212db0ec5c8598",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 311160,
+      "directly_measured": 2757,
+      "directly_roadlike": 1702,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 23.6666679,
+      "stamp_ns": 23333334550,
+      "input_frame_index": 232,
+      "input_video_pts_us": 23200001,
+      "left_png_sha256": "e191d725dde8b245760e735c51234d63cc7bd99ce19666fff28a86965e5d3a53",
+      "right_png_sha256": "e8d40ec1f5142d92a1c986ddeb267e36293a6abbc08455d08a478e5288242f17",
+      "surface_scores_sha256": "4830be045b186a373264881749b5c442b01794f6000dfeac0f595e5190c20ac1",
+      "exposure_age_s": 0.3333333500000002,
+      "positive_depth": 310973,
+      "directly_measured": 2757,
+      "directly_roadlike": 1697,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 23.900001246000002,
+      "stamp_ns": 23633334565,
+      "input_frame_index": 235,
+      "input_video_pts_us": 23500001,
+      "left_png_sha256": "9d2c2f5c5483804a2904df4d6240fff6c0b0f99817e84c6e46ab4be4e2a3a7ee",
+      "right_png_sha256": "5b82c1139b7dc38dbff5c913a84c8be2305d9c064b8fd913ac5931bedb27429e",
+      "surface_scores_sha256": "5880ffe19dd84e160088978872e2303fc970e5bbeaf1a39fef445d370a7f682a",
+      "exposure_age_s": 0.2666666810000038,
+      "positive_depth": 311261,
+      "directly_measured": 2753,
+      "directly_roadlike": 1681,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 24.133334591,
+      "stamp_ns": 23816667908,
+      "input_frame_index": 237,
+      "input_video_pts_us": 23683335,
+      "left_png_sha256": "d78d7a713af6e9127d4742ee4b132a4b8156ad2807e5cf7cd4aa1593d8830a39",
+      "right_png_sha256": "12c72da36a2f9997f3ee6672c0b984ab2ae83b6d4ce4f402b27f6ed1dca00213",
+      "surface_scores_sha256": "ad273cace066b6230dbcf36d0bc35414a02f3e6fa44cc3a7bbccd1d9c7d66e83",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 311239,
+      "directly_measured": 2756,
+      "directly_roadlike": 1686,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 24.366667937000003,
+      "stamp_ns": 24016667919,
+      "input_frame_index": 239,
+      "input_video_pts_us": 23883335,
+      "left_png_sha256": "949d3e1a26dc6bf0286d81843d3f3344d4752819dd2a574f6a137c223eccb57b",
+      "right_png_sha256": "1375924b35824e159fec4cb1694e0e9cba0a45de0bb716a3b287c48e9a97bc0d",
+      "surface_scores_sha256": "9ffbdcd45132f6cb14605e671abfd828929c7437379406401d1d31590d58686d",
+      "exposure_age_s": 0.3500000180000029,
+      "positive_depth": 311115,
+      "directly_measured": 2757,
+      "directly_roadlike": 1692,
+      "excluded_cells": 2,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 24.600001282,
+      "stamp_ns": 24333334602,
+      "input_frame_index": 242,
+      "input_video_pts_us": 24200001,
+      "left_png_sha256": "d0fb645b3287ce187cfa601067abbd6b120958176bb44a202b01d835678ca6a8",
+      "right_png_sha256": "c64c43e9a1398df1a5d41fadf76556548734aab41eff9a2fa4afcc7cceef0e57",
+      "surface_scores_sha256": "80a1268babdf485c6beb33bf1b3206eebb38e864eca4e13dd663a7e7ae9675db",
+      "exposure_age_s": 0.26666668000000016,
+      "positive_depth": 310920,
+      "directly_measured": 2758,
+      "directly_roadlike": 1702,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 24.833334628000003,
+      "stamp_ns": 24516667945,
+      "input_frame_index": 244,
+      "input_video_pts_us": 24383335,
+      "left_png_sha256": "eb0ec226c77f42ab117bec38870c02a41e859671614a017478014c3c2af998d2",
+      "right_png_sha256": "1ec6e95ffd10dcc00c5c66aed9ff7531bd1003eab2033511335c5f56d62dfa6f",
+      "surface_scores_sha256": "5a3007f5dec70f40ea30f012d752c04254265b1ca2f20be1c93c96976d148cbb",
+      "exposure_age_s": 0.31666668300000467,
+      "positive_depth": 311436,
+      "directly_measured": 2758,
+      "directly_roadlike": 1693,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 25.066667973,
+      "stamp_ns": 24716667955,
+      "input_frame_index": 246,
+      "input_video_pts_us": 24583335,
+      "left_png_sha256": "f4f51b420910b47c1111552679ebacd3efc1737c405dd3cd963a18524a147ce3",
+      "right_png_sha256": "dab999ec9f046e8053b0ede040e930b5f2ac5f683be1e418f2044067130c8ddc",
+      "surface_scores_sha256": "c5f46f1fec558c56a7af3c3206a857833577e185757b7b1fc7fb06ff911a8a02",
+      "exposure_age_s": 0.3500000180000029,
+      "positive_depth": 311432,
+      "directly_measured": 2757,
+      "directly_roadlike": 1689,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 25.300001319000003,
+      "stamp_ns": 25016667971,
+      "input_frame_index": 249,
+      "input_video_pts_us": 24883335,
+      "left_png_sha256": "008be119abc8865e7d6c7408f30098d0f3e3a73e3e1ca0e19fa068453e5f4193",
+      "right_png_sha256": "d0c33a67107632ee2d7882f1fef435c07671cf150e80d579ef4e66eb6d88ae18",
+      "surface_scores_sha256": "aec7ec73f7f628b64ef19c2a6ea29fa9b50c65bcb04a7a9649f8676c164aae46",
+      "exposure_age_s": 0.28333334800000287,
+      "positive_depth": 311195,
+      "directly_measured": 2760,
+      "directly_roadlike": 1696,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 25.533334665,
+      "stamp_ns": 25216667981,
+      "input_frame_index": 251,
+      "input_video_pts_us": 25083335,
+      "left_png_sha256": "da3c8090c6fafe63a82200b9df0d321417d99164603603ddc8b33c540596b351",
+      "right_png_sha256": "c4f07137db6ec87f8eaf5c603796b16ba1e697c614ba02d977c42605e0c2c4de",
+      "surface_scores_sha256": "45dfebca357af6d5000c0c0a372acffd1a5154b65e465b322dee2ff5ad897fa5",
+      "exposure_age_s": 0.3166666840000012,
+      "positive_depth": 310910,
+      "directly_measured": 2757,
+      "directly_roadlike": 1702,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 25.76666801,
+      "stamp_ns": 25416667992,
+      "input_frame_index": 253,
+      "input_video_pts_us": 25283335,
+      "left_png_sha256": "6975ef18dd17447afae84609de4648468da7583765892e8aa71c92c8371d11a3",
+      "right_png_sha256": "f77e7c3f979f9530ca7690ae5b33779509dd96204e212fd03920aec3ea3aa9c0",
+      "surface_scores_sha256": "ed0dbde5a3eeac4e58a6b28ef2f9c00a9f109ff2700060e04c88513803d4ebb3",
+      "exposure_age_s": 0.35000001799999936,
+      "positive_depth": 310823,
+      "directly_measured": 2759,
+      "directly_roadlike": 1699,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 26.000001356000002,
+      "stamp_ns": 25716668007,
+      "input_frame_index": 256,
+      "input_video_pts_us": 25583335,
+      "left_png_sha256": "4fd4338959fb82f3cc7c94be60b1c8e00c83ac4f729396847e40b3a1de1c5725",
+      "right_png_sha256": "a14ce80f4a7e0374185ed06e3ed448b496a94085ec0a99c79d84cd2b611fdc09",
+      "surface_scores_sha256": "4229b86ab6e07947d601666fdc31252929f3d6464e3ad7f283441482174a1ffa",
+      "exposure_age_s": 0.28333334900000295,
+      "positive_depth": 311565,
+      "directly_measured": 2760,
+      "directly_roadlike": 1689,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 26.233334701,
+      "stamp_ns": 25916668018,
+      "input_frame_index": 258,
+      "input_video_pts_us": 25783335,
+      "left_png_sha256": "087181a87710bbd094ae49677dba9651a5e3262895e0a0ea520999f5dbdd58fa",
+      "right_png_sha256": "459e01e33ca0faee2071ad495f06ee9da98c158bc7cdfc5ad80144c1c04fad4a",
+      "surface_scores_sha256": "8d5fc98c400966be9d0f3a439a63f0a2c8bde7e0b6a5fda9c240a0dc3cd8e5e8",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 311056,
+      "directly_measured": 2758,
+      "directly_roadlike": 1687,
+      "excluded_cells": 0,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 26.466668047000002,
+      "stamp_ns": 26116668028,
+      "input_frame_index": 260,
+      "input_video_pts_us": 25983335,
+      "left_png_sha256": "09d6d051cce311e090aadc51b77fec0a14f49333d59b95748b084565b568f7dc",
+      "right_png_sha256": "3cac7e67c5ed6000baabfe01ee73814b4de7b7da29e220699a7b04896e334d3e",
+      "surface_scores_sha256": "0d363495599882b51ca16584c599fb7f16464229f98e72fea23718f8f6608d56",
+      "exposure_age_s": 0.350000019000003,
+      "positive_depth": 310838,
+      "directly_measured": 2758,
+      "directly_roadlike": 1692,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 26.700001392,
+      "stamp_ns": 26416668044,
+      "input_frame_index": 263,
+      "input_video_pts_us": 26283335,
+      "left_png_sha256": "9bf4061e92fff83debcd6ee7685aca9339c034a918b8ff6cda8fbea845f072d4",
+      "right_png_sha256": "98f217a43e0a94ca1d4b0a67f52f700d8ec5029e4bfa36db2d858bebd26ed290",
+      "surface_scores_sha256": "27c9cd33282c5d625c9666e4811461118e2db5c9578f59efd48e19ac8de004a9",
+      "exposure_age_s": 0.2833333479999993,
+      "positive_depth": 311399,
+      "directly_measured": 2757,
+      "directly_roadlike": 1691,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 26.933334738000003,
+      "stamp_ns": 26616668054,
+      "input_frame_index": 265,
+      "input_video_pts_us": 26483335,
+      "left_png_sha256": "3ec1220944174ffd8d2d5230f2b972e4d5c97854c0602981a67a8db3a564e550",
+      "right_png_sha256": "73b2ae6e9dbb9824acf2021f24486e7a00568edd84db903e8ff900ceb5c763ce",
+      "surface_scores_sha256": "76192789746a4967c4f03041851114d32646c8c625487136d05efe53537b4b74",
+      "exposure_age_s": 0.3166666840000012,
+      "positive_depth": 311236,
+      "directly_measured": 2760,
+      "directly_roadlike": 1692,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 27.166668083,
+      "stamp_ns": 26816668065,
+      "input_frame_index": 267,
+      "input_video_pts_us": 26683335,
+      "left_png_sha256": "8c4cf0269322a865c43499f4d98dca8056ad66bc5b83d92914161575cc2dc616",
+      "right_png_sha256": "fc67ddfff5d46aaff485596274c0f9eac0da48dc1962ad69793137f0c34c6e27",
+      "surface_scores_sha256": "a8b6ddc49984dfe2521ed2bc7d2780807fcf53c0bd461cc66e25e3e8843827f3",
+      "exposure_age_s": 0.35000001799999936,
+      "positive_depth": 311206,
+      "directly_measured": 2759,
+      "directly_roadlike": 1697,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 27.400001429000003,
+      "stamp_ns": 27116668080,
+      "input_frame_index": 270,
+      "input_video_pts_us": 26983335,
+      "left_png_sha256": "2b372d724b38454fd9dee4e0f5dfd0de58b5206f2cf34f4d5c2d406da929a225",
+      "right_png_sha256": "67ff6381c8313616b9a33c36f337d3dccea8283725fc19c0e70bc53e7feca8b3",
+      "surface_scores_sha256": "ad1488460068502fea7bb5b185cb8a4833471694736d0ad239e104c632b2e0a8",
+      "exposure_age_s": 0.28333334900000295,
+      "positive_depth": 311082,
+      "directly_measured": 2760,
+      "directly_roadlike": 1691,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 27.633334774,
+      "stamp_ns": 27316668091,
+      "input_frame_index": 272,
+      "input_video_pts_us": 27183335,
+      "left_png_sha256": "32dc2478a36fb914d4758c0c0df15eef8f38d5b21dfb0f8bf1d6e35a311222da",
+      "right_png_sha256": "eb4cc8b4f3d95e946f141d07a9709e4c48cc1509605a4a68c9e9e642f97562ff",
+      "surface_scores_sha256": "bef747aa2c7b8efc2464aee746ab36ea760d08c6642ba027dbd5cfe31a0920ed",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 311176,
+      "directly_measured": 2760,
+      "directly_roadlike": 1694,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 27.866668120000003,
+      "stamp_ns": 27516668101,
+      "input_frame_index": 274,
+      "input_video_pts_us": 27383335,
+      "left_png_sha256": "fa2a7935fcb2adc6496a4d80248c178814cb2705505afd95258bc88899ff19f5",
+      "right_png_sha256": "176fb7500be5399dd49114a60b53e1b8aa9b6196698facb9dc1a2326e8265420",
+      "surface_scores_sha256": "42f901b8c498f28141b896f9f599cd822dd8b562cdcd8d7f8c1bfdad0db85668",
+      "exposure_age_s": 0.350000019000003,
+      "positive_depth": 311340,
+      "directly_measured": 2759,
+      "directly_roadlike": 1690,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 28.100001465000002,
+      "stamp_ns": 27816668117,
+      "input_frame_index": 277,
+      "input_video_pts_us": 27683335,
+      "left_png_sha256": "2fc3831c49b14347c8fa8f1b53d8798561dd7cb1c615ead0855187ab64d253cf",
+      "right_png_sha256": "4aeef37f78c8d96682eb2e261896fd15b6452620e16c1094162298fd10848a7f",
+      "surface_scores_sha256": "29d89235e173c75c26a45f30703a5cb423f25a0f0ca176aeb85229bfc011c5d0",
+      "exposure_age_s": 0.28333334800000287,
+      "positive_depth": 311349,
+      "directly_measured": 2760,
+      "directly_roadlike": 1689,
+      "excluded_cells": 2,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 28.333334811,
+      "stamp_ns": 28016668127,
+      "input_frame_index": 279,
+      "input_video_pts_us": 27883335,
+      "left_png_sha256": "f08a271d0fc93268d981f2ff504694f9128acbec54d6bde3addb918cb104ff89",
+      "right_png_sha256": "106896b6da4d45116f00826d1b51c09238bbed0bcf65b724332472bf80f83b2a",
+      "surface_scores_sha256": "ff17e1de9ab865ab2a1148b1e30c2ec8b161487c71b5accb4246ecda5e2afaae",
+      "exposure_age_s": 0.3166666840000012,
+      "positive_depth": 311196,
+      "directly_measured": 2760,
+      "directly_roadlike": 1687,
+      "excluded_cells": 3,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 28.566668156000002,
+      "stamp_ns": 28216668138,
+      "input_frame_index": 281,
+      "input_video_pts_us": 28083335,
+      "left_png_sha256": "843e1e0abce5e45e57c27946a0a6a8f76e61e5df5dba641510c181ec93057406",
+      "right_png_sha256": "412c584e305440f30c66fc21f414e31f568fed83324388dcdef671fbc175e2bd",
+      "surface_scores_sha256": "c791956d33c21c135b396fdaa9a4d86adc87f38689fca24ad4f1dff9f38867f2",
+      "exposure_age_s": 0.3500000180000029,
+      "positive_depth": 311132,
+      "directly_measured": 2758,
+      "directly_roadlike": 1687,
+      "excluded_cells": 3,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 28.800001502,
+      "stamp_ns": 28516668153,
+      "input_frame_index": 284,
+      "input_video_pts_us": 28383335,
+      "left_png_sha256": "dab8bc5b19df066e71fc9f4571c6e38451e046584c4f19657cb08b09147af9ce",
+      "right_png_sha256": "0c7b1c3521e7a1b887d1f401cc5a3d4dfc25095785d3b111378f1fc93a0d16c1",
+      "surface_scores_sha256": "117a0e2708080657169280735038df9cbad93648fb184cb1c0455d1a42967010",
+      "exposure_age_s": 0.2833333489999994,
+      "positive_depth": 311226,
+      "directly_measured": 2760,
+      "directly_roadlike": 1690,
+      "excluded_cells": 3,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 29.033334847000003,
+      "stamp_ns": 28716668164,
+      "input_frame_index": 286,
+      "input_video_pts_us": 28583335,
+      "left_png_sha256": "c89cb149e05fe045f800820e2c54c80d2e2009db28fb65d4ed288f3929141711",
+      "right_png_sha256": "7e2e67924e5b9f2e50f03992181b90214054db0ff5d5f6119c7296fd3f6ab2ef",
+      "surface_scores_sha256": "b7caee46b6cb9423ec9807e1da04ea0013bcb7ca01335c8e73dd02bc0e7c8f54",
+      "exposure_age_s": 0.3166666830000011,
+      "positive_depth": 311753,
+      "directly_measured": 2760,
+      "directly_roadlike": 1690,
+      "excluded_cells": 3,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 29.266668193,
+      "stamp_ns": 28916668174,
+      "input_frame_index": 288,
+      "input_video_pts_us": 28783335,
+      "left_png_sha256": "219953228fcd6b7a64022c6ae90697077265b753a03a4035dedcca55bfb7703f",
+      "right_png_sha256": "deb02470cd6b93b734bb4d523384311b01e9df69e9920bc6bb01a53cd1d4b532",
+      "surface_scores_sha256": "071936c6b8c08010e24bfcdfe17bf3e332f8232e1357de893bbbd36f82c55e7a",
+      "exposure_age_s": 0.35000001899999944,
+      "positive_depth": 311531,
+      "directly_measured": 2758,
+      "directly_roadlike": 1691,
+      "excluded_cells": 3,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 29.500001538000003,
+      "stamp_ns": 29216668190,
+      "input_frame_index": 291,
+      "input_video_pts_us": 29083335,
+      "left_png_sha256": "2e202538789d41c6bcaf4fd873f739031a5e0b724d2bdd9082cb068fdfdbdf1c",
+      "right_png_sha256": "2daae9d3969a11869175b57a540c1563d633b4dd309b46fd044aa5c898f04fd0",
+      "surface_scores_sha256": "27725f75d81e42ca20723bdbda84af3ab8b89e3ee768f5200db902f4490eec3d",
+      "exposure_age_s": 0.28333334800000287,
+      "positive_depth": 311175,
+      "directly_measured": 2760,
+      "directly_roadlike": 1689,
+      "excluded_cells": 3,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 29.733334884,
+      "stamp_ns": 29416668200,
+      "input_frame_index": 293,
+      "input_video_pts_us": 29283335,
+      "left_png_sha256": "be1da66f210d558076460f396627933f49d9ec9af02b74477c587be2c28954db",
+      "right_png_sha256": "c31467a40cec8c9ad9bbaeb3ebe25c0967ece94d5619a5c1d3d6d092405bd024",
+      "surface_scores_sha256": "b09775102cb10fe9a6ec0eb73a273aa4a6b8b96737d5db32193aff4ec52816cf",
+      "exposure_age_s": 0.3166666840000012,
+      "positive_depth": 311085,
+      "directly_measured": 2757,
+      "directly_roadlike": 1681,
+      "excluded_cells": 1,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 29.966668229000003,
+      "stamp_ns": 29616668211,
+      "input_frame_index": 295,
+      "input_video_pts_us": 29483335,
+      "left_png_sha256": "720c9c192218b728e331cea2500a088237abb3c718d08053c3206c7ce5dc44d8",
+      "right_png_sha256": "d36ce2948468c2718cd8fde1b7cc032b5f849a6c675ca179d7df7417dd6fa072",
+      "surface_scores_sha256": "988b1010885fff091194fde620c7c82e98bbe79ded41553f834d133e062189f0",
+      "exposure_age_s": 0.3500000180000029,
+      "positive_depth": 311192,
+      "directly_measured": 2757,
+      "directly_roadlike": 1684,
+      "excluded_cells": 3,
+      "review_tracked": null,
+      "review_withdrawn": null
+    },
+    {
+      "sim_s": 30.200001575,
+      "stamp_ns": 29916668226,
+      "input_frame_index": 298,
+      "input_video_pts_us": 29783335,
+      "left_png_sha256": "953b81a54d9cb81329be40e006a51535a30c2b5e26f51d51d0b434be54d1d4f3",
+      "right_png_sha256": "9f320f10712ad69e3769f5388716cf63bd86260083b9eddfc1b46d7fb76ee17b",
+      "surface_scores_sha256": "f3a136a6b2e9919740c82ede5216c4738ada028b033f5764721d0bda5ce400f4",
+      "exposure_age_s": 0.28333334900000295,
+      "positive_depth": 311283,
+      "directly_measured": 2756,
+      "directly_roadlike": 1688,
+      "excluded_cells": 2,
+      "review_tracked": null,
+      "review_withdrawn": null
+    }
+  ],
+  "controller_events": [
+    {
+      "event": "mission_started",
+      "sim_s": 0.0,
+      "goal_xy": [
+        5.23205080756344,
+        3.5980762113643125
+      ],
+      "video_time_s": -0.13333334,
+      "frame_index": null,
+      "ros_sim_stamp_ns": null,
+      "mp4_pts_us": null,
+      "frame_alignment": "before_first_exposure"
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 0.0,
+      "reason": "missing_fresh_localized_measurements",
+      "pose_xy": null,
+      "sensor_stamps": {},
+      "video_time_s": -0.13333334,
+      "frame_index": null,
+      "ros_sim_stamp_ns": null,
+      "mp4_pts_us": null,
+      "frame_alignment": "before_first_exposure"
+    },
+    {
+      "event": "selected",
+      "sim_s": 1.333333402,
+      "kind": "measured_arc",
+      "xy": [
+        0.3995879949394722,
+        0.004880652042490254
+      ],
+      "pose_xy": [
+        -0.00037002470876079663,
+        -0.00014422201956578243
+      ],
+      "curvature_per_m": 0.0625,
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 3.5172717571258545,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 1.083333389,
+        "front_stereo": 0.916666714
+      },
+      "video_time_s": 1.200000062,
+      "frame_index": 12,
+      "ros_sim_stamp_ns": 1333333402,
+      "mp4_pts_us": 1200000,
+      "frame_alignment": "same_exposure",
+      "input_frame_index": 8,
+      "input_stamp_ns": 916666714,
+      "input_video_pts_us": 783333
+    },
+    {
+      "event": "selected",
+      "sim_s": 1.7333334230000002,
+      "kind": "measured_arc",
+      "xy": [
+        0.4266121574730369,
+        0.003962720704105851
+      ],
+      "pose_xy": [
+        0.026620730680993465,
+        0.0013438482624996105
+      ],
+      "curvature_per_m": 0.0,
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 3.4733266830444336,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 1.583333415,
+        "front_stereo": 1.433333408
+      },
+      "video_time_s": 1.600000083,
+      "frame_index": 16,
+      "ros_sim_stamp_ns": 1733333423,
+      "mp4_pts_us": 1600000,
+      "frame_alignment": "same_exposure",
+      "input_frame_index": 13,
+      "input_stamp_ns": 1433333408,
+      "input_video_pts_us": 1300000
+    },
+    {
+      "event": "selected",
+      "sim_s": 2.2000001140000003,
+      "kind": "measured_arc",
+      "xy": [
+        0.5181824369672088,
+        0.009389923437160046
+      ],
+      "pose_xy": [
+        0.11827937277349332,
+        0.001070903738128716
+      ],
+      "curvature_per_m": 0.0625,
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 3.340898036956787,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 2.083333441,
+        "front_stereo": 1.916666766
+      },
+      "video_time_s": 2.066666774,
+      "frame_index": 20,
+      "ros_sim_stamp_ns": 2116666777,
+      "mp4_pts_us": 1983333,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 18,
+      "input_stamp_ns": 1916666766,
+      "input_video_pts_us": 1783333
+    },
+    {
+      "event": "selected",
+      "sim_s": 2.7333334750000002,
+      "kind": "measured_arc",
+      "xy": [
+        0.5821707588269543,
+        0.0042978164093399095
+      ],
+      "pose_xy": [
+        0.18218887441514986,
+        0.0004909617520301411
+      ],
+      "curvature_per_m": 0.0,
+      "observed_horizon_m": 1.6,
+      "sampled_edge_gap_m": 3.239753007888794,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 2.483333462,
+        "front_stereo": 2.333333455
+      },
+      "video_time_s": 2.600000135,
+      "frame_index": 26,
+      "ros_sim_stamp_ns": 2733333475,
+      "mp4_pts_us": 2600000,
+      "frame_alignment": "same_exposure",
+      "input_frame_index": 22,
+      "input_stamp_ns": 2333333455,
+      "input_video_pts_us": 2200000
+    },
+    {
+      "event": "selected",
+      "sim_s": 3.183333499,
+      "kind": "measured_arc",
+      "xy": [
+        0.6688814221368181,
+        0.01165935371188813
+      ],
+      "pose_xy": [
+        0.26901955851192927,
+        0.0015520860936512025
+      ],
+      "curvature_per_m": 0.0625,
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 3.1879773139953613,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 2.983333488,
+        "front_stereo": 2.816666813
+      },
+      "video_time_s": 3.050000159,
+      "frame_index": 30,
+      "ros_sim_stamp_ns": 3133333496,
+      "mp4_pts_us": 3000000,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 27,
+      "input_stamp_ns": 2816666813,
+      "input_video_pts_us": 2683333
+    },
+    {
+      "event": "selected",
+      "sim_s": 3.600000187,
+      "kind": "measured_arc",
+      "xy": [
+        0.750932895771668,
+        0.01318711235908775
+      ],
+      "pose_xy": [
+        0.3510600633970927,
+        0.003523532845749064
+      ],
+      "curvature_per_m": 0.0625,
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 3.111783981323242,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 3.4833335150000004,
+        "front_stereo": 3.316666839
+      },
+      "video_time_s": 3.466666847,
+      "frame_index": 34,
+      "ros_sim_stamp_ns": 3516666850,
+      "mp4_pts_us": 3383334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 32,
+      "input_stamp_ns": 3316666839,
+      "input_video_pts_us": 3183333
+    },
+    {
+      "event": "selected",
+      "sim_s": 4.066666878,
+      "kind": "measured_arc",
+      "xy": [
+        0.8170006485204602,
+        0.021310334017860637
+      ],
+      "pose_xy": [
+        0.4173912273789613,
+        0.004607640244801252
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 3.062025308609009,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 3.8833335350000002,
+        "front_stereo": 3.71666686
+      },
+      "video_time_s": 3.9333335380000003,
+      "frame_index": 39,
+      "ros_sim_stamp_ns": 4016666876,
+      "mp4_pts_us": 3883334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 36,
+      "input_stamp_ns": 3716666860,
+      "input_video_pts_us": 3583334
+    },
+    {
+      "event": "selected",
+      "sim_s": 4.533333569,
+      "kind": "measured_arc",
+      "xy": [
+        0.9006974362097416,
+        0.02583932520776043
+      ],
+      "pose_xy": [
+        0.5011588051893876,
+        0.007521253073886666
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 3.011444568634033,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 4.383333561000001,
+        "front_stereo": 4.233333554
+      },
+      "video_time_s": 4.400000229,
+      "frame_index": 44,
+      "ros_sim_stamp_ns": 4516666902,
+      "mp4_pts_us": 4383334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 41,
+      "input_stamp_ns": 4233333554,
+      "input_video_pts_us": 4100000
+    },
+    {
+      "event": "selected",
+      "sim_s": 5.083333598,
+      "kind": "measured_arc",
+      "xy": [
+        0.9849169574205604,
+        0.022197643739342944
+      ],
+      "pose_xy": [
+        0.585111177976459,
+        0.009734148118350196
+      ],
+      "curvature_per_m": 0.0,
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 2.8844408988952637,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 4.883333588,
+        "front_stereo": 4.716666912
+      },
+      "video_time_s": 4.950000258,
+      "frame_index": 49,
+      "ros_sim_stamp_ns": 5016666928,
+      "mp4_pts_us": 4883334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 46,
+      "input_stamp_ns": 4716666912,
+      "input_video_pts_us": 4583334
+    },
+    {
+      "event": "selected",
+      "sim_s": 5.4666669510000006,
+      "kind": "measured_arc",
+      "xy": [
+        1.0491442997836729,
+        0.03697353332895261
+      ],
+      "pose_xy": [
+        0.6499433262125985,
+        0.012371660550101214
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 2.835207223892212,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 5.283333608,
+        "front_stereo": 5.116666933
+      },
+      "video_time_s": 5.3333336110000005,
+      "frame_index": 53,
+      "ros_sim_stamp_ns": 5433333616,
+      "mp4_pts_us": 5300000,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 50,
+      "input_stamp_ns": 5116666933,
+      "input_video_pts_us": 4983334
+    },
+    {
+      "event": "selected",
+      "sim_s": 5.983333645,
+      "kind": "measured_arc",
+      "xy": [
+        1.1332589834961884,
+        0.03856524605425424
+      ],
+      "pose_xy": [
+        0.7340058375723086,
+        0.014825092006613291
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 2.7585501670837402,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 41,
+        "edge": 0
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 5.783333634000001,
+        "front_stereo": 5.616666959
+      },
+      "video_time_s": 5.850000305,
+      "frame_index": 58,
+      "ros_sim_stamp_ns": 5916666975,
+      "mp4_pts_us": 5783334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 55,
+      "input_stamp_ns": 5616666959,
+      "input_video_pts_us": 5483334
+    },
+    {
+      "event": "selected",
+      "sim_s": 6.4833336710000005,
+      "kind": "measured_arc",
+      "xy": [
+        1.2161024323673835,
+        0.04648019716809521
+      ],
+      "pose_xy": [
+        0.817124923588671,
+        0.01848703848507531
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 1.5,
+      "sampled_edge_gap_m": 2.682088851928711,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 40,
+        "edge": 0
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 6.283333661,
+        "front_stereo": 6.116666985
+      },
+      "video_time_s": 6.350000331,
+      "frame_index": 63,
+      "ros_sim_stamp_ns": 6416667001,
+      "mp4_pts_us": 6283334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 60,
+      "input_stamp_ns": 6116666985,
+      "input_video_pts_us": 5983334
+    },
+    {
+      "event": "selected",
+      "sim_s": 6.950000362000001,
+      "kind": "measured_arc",
+      "xy": [
+        1.2813171741327984,
+        0.050880666978888045
+      ],
+      "pose_xy": [
+        0.8824930589993639,
+        0.02078092225649065
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 1.6,
+      "sampled_edge_gap_m": 2.5424399375915527,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 37,
+        "edge": 0
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 6.683333681000001,
+        "front_stereo": 6.516667006
+      },
+      "video_time_s": 6.816667022000001,
+      "frame_index": 68,
+      "ros_sim_stamp_ns": 6916667027,
+      "mp4_pts_us": 6783334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 64,
+      "input_stamp_ns": 6516667006,
+      "input_video_pts_us": 6383334
+    },
+    {
+      "event": "selected",
+      "sim_s": 7.333333715,
+      "kind": "measured_arc",
+      "xy": [
+        1.3632525662517485,
+        0.0584959964656973
+      ],
+      "pose_xy": [
+        0.9647035943022471,
+        0.024949217152089705
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.22627416253089905,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 20,
+        "edge": 16
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 7.183333707,
+        "front_stereo": 7.016667032
+      },
+      "video_time_s": 7.200000375,
+      "frame_index": 72,
+      "ros_sim_stamp_ns": 7316667048,
+      "mp4_pts_us": 7183334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 69,
+      "input_stamp_ns": 7016667032,
+      "input_video_pts_us": 6883334
+    },
+    {
+      "event": "selected",
+      "sim_s": 7.8000004060000006,
+      "kind": "measured_arc",
+      "xy": [
+        1.4467441140994464,
+        0.06492371030621698
+      ],
+      "pose_xy": [
+        1.0485023770591604,
+        0.027907655364394143
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.22627416253089905,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 19,
+        "edge": 17
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 7.6833337340000005,
+        "front_stereo": 7.516667058
+      },
+      "video_time_s": 7.6666670660000005,
+      "frame_index": 76,
+      "ros_sim_stamp_ns": 7716667069,
+      "mp4_pts_us": 7583334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 74,
+      "input_stamp_ns": 7516667058,
+      "input_video_pts_us": 7383334
+    },
+    {
+      "event": "selected",
+      "sim_s": 8.350000435,
+      "kind": "measured_arc",
+      "xy": [
+        1.514226845833419,
+        0.07174355006660497
+      ],
+      "pose_xy": [
+        1.1162397547444212,
+        0.03208318230686083
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.22627416253089905,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 16,
+        "edge": 19
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 8.083333754,
+        "front_stereo": 7.916667079
+      },
+      "video_time_s": 8.216667095,
+      "frame_index": 82,
+      "ros_sim_stamp_ns": 8316667100,
+      "mp4_pts_us": 8183334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 78,
+      "input_stamp_ns": 7916667079,
+      "input_video_pts_us": 7783334
+    },
+    {
+      "event": "selected",
+      "sim_s": 8.800000458000001,
+      "kind": "measured_arc",
+      "xy": [
+        1.5962236242501073,
+        0.08044246848871446
+      ],
+      "pose_xy": [
+        1.1984884917554686,
+        0.038330310816700214
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.22627416253089905,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 14,
+        "edge": 21
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 8.58333378,
+        "front_stereo": 8.416667105
+      },
+      "video_time_s": 8.666667118000001,
+      "frame_index": 86,
+      "ros_sim_stamp_ns": 8716667121,
+      "mp4_pts_us": 8583334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 83,
+      "input_stamp_ns": 8416667105,
+      "input_video_pts_us": 8283334
+    },
+    {
+      "event": "selected",
+      "sim_s": 9.283333817,
+      "kind": "measured_arc",
+      "xy": [
+        1.67758121494578,
+        0.08966048770200356
+      ],
+      "pose_xy": [
+        1.2800995993439535,
+        0.045219125179211755
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.22627416253089905,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 14,
+        "edge": 20
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 9.083333807,
+        "front_stereo": 8.933333799
+      },
+      "video_time_s": 9.150000477,
+      "frame_index": 91,
+      "ros_sim_stamp_ns": 9216667147,
+      "mp4_pts_us": 9083334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 88,
+      "input_stamp_ns": 8933333799,
+      "input_video_pts_us": 8800000
+    },
+    {
+      "event": "selected",
+      "sim_s": 9.66666717,
+      "kind": "measured_arc",
+      "xy": [
+        1.744306414726547,
+        0.09860662077621386
+      ],
+      "pose_xy": [
+        1.3471157604688837,
+        0.051635846727985074
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 13,
+        "edge": 20
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 9.483333827000001,
+        "front_stereo": 9.316667152
+      },
+      "video_time_s": 9.53333383,
+      "frame_index": 95,
+      "ros_sim_stamp_ns": 9616667168,
+      "mp4_pts_us": 9483334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 92,
+      "input_stamp_ns": 9316667152,
+      "input_video_pts_us": 9183334
+    },
+    {
+      "event": "selected",
+      "sim_s": 10.133333861,
+      "kind": "measured_arc",
+      "xy": [
+        1.8265243079262679,
+        0.1124876458708687
+      ],
+      "pose_xy": [
+        1.4296012277261,
+        0.06330698047549524
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 13,
+        "edge": 20
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 9.983333854000001,
+        "front_stereo": 9.816667178
+      },
+      "video_time_s": 10.000000521,
+      "frame_index": 100,
+      "ros_sim_stamp_ns": 10116667194,
+      "mp4_pts_us": 9983334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 97,
+      "input_stamp_ns": 9816667178,
+      "input_video_pts_us": 9683334
+    },
+    {
+      "event": "selected",
+      "sim_s": 10.666667222000001,
+      "kind": "measured_arc",
+      "xy": [
+        1.911117529886811,
+        0.12362362821662629
+      ],
+      "pose_xy": [
+        1.5144878249093707,
+        0.0721304580498062
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 12,
+        "edge": 20
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 10.48333388,
+        "front_stereo": 10.316667204
+      },
+      "video_time_s": 10.533333882,
+      "frame_index": 105,
+      "ros_sim_stamp_ns": 10616667220,
+      "mp4_pts_us": 10483334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 102,
+      "input_stamp_ns": 10316667204,
+      "input_video_pts_us": 10183334
+    },
+    {
+      "event": "selected",
+      "sim_s": 11.150000581,
+      "kind": "measured_arc",
+      "xy": [
+        1.9761185434572994,
+        0.13490733066394153
+      ],
+      "pose_xy": [
+        1.579931840391012,
+        0.08010983293105163
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 12,
+        "edge": 19
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 10.8833339,
+        "front_stereo": 10.733333893
+      },
+      "video_time_s": 11.016667241,
+      "frame_index": 110,
+      "ros_sim_stamp_ns": 11116667246,
+      "mp4_pts_us": 10983334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 106,
+      "input_stamp_ns": 10733333893,
+      "input_video_pts_us": 10600001
+    },
+    {
+      "event": "selected",
+      "sim_s": 11.533333934,
+      "kind": "measured_arc",
+      "xy": [
+        2.0586080715824653,
+        0.14820749485770618
+      ],
+      "pose_xy": [
+        1.6627944570177857,
+        0.09077708505972783
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 12,
+        "edge": 19
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 11.383333927,
+        "front_stereo": 11.216667251
+      },
+      "video_time_s": 11.400000594,
+      "frame_index": 114,
+      "ros_sim_stamp_ns": 11516667267,
+      "mp4_pts_us": 11383334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 111,
+      "input_stamp_ns": 11216667251,
+      "input_video_pts_us": 11083334
+    },
+    {
+      "event": "selected",
+      "sim_s": 12.000000625,
+      "kind": "measured_arc",
+      "xy": [
+        2.13988673643601,
+        0.16156981135030035
+      ],
+      "pose_xy": [
+        1.744545009929251,
+        0.10097617532327928
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 11,
+        "edge": 18
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 11.883333953000001,
+        "front_stereo": 11.716667277
+      },
+      "video_time_s": 11.866667285,
+      "frame_index": 118,
+      "ros_sim_stamp_ns": 11916667288,
+      "mp4_pts_us": 11783334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 116,
+      "input_stamp_ns": 11716667277,
+      "input_video_pts_us": 11583334
+    },
+    {
+      "event": "selected",
+      "sim_s": 12.466667316,
+      "kind": "measured_arc",
+      "xy": [
+        2.206523231401764,
+        0.17368380039989129
+      ],
+      "pose_xy": [
+        1.8117564242826654,
+        0.1094511183656449
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 6,
+        "edge": 32
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 12.283333973000001,
+        "front_stereo": 12.116667298
+      },
+      "video_time_s": 12.333333976,
+      "frame_index": 123,
+      "ros_sim_stamp_ns": 12416667314,
+      "mp4_pts_us": 12283334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 120,
+      "input_stamp_ns": 12116667298,
+      "input_video_pts_us": 11983334
+    },
+    {
+      "event": "selected",
+      "sim_s": 13.016667345,
+      "kind": "measured_arc",
+      "xy": [
+        2.2922271563729884,
+        0.1851377327547656
+      ],
+      "pose_xy": [
+        1.897379818494359,
+        0.121206155185964
+      ],
+      "curvature_per_m": 0.0625,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 6,
+        "edge": 32
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 12.783334,
+        "front_stereo": 12.633333992
+      },
+      "video_time_s": 12.883334005,
+      "frame_index": 129,
+      "ros_sim_stamp_ns": 13016667345,
+      "mp4_pts_us": 12883334,
+      "frame_alignment": "same_exposure",
+      "input_frame_index": 125,
+      "input_stamp_ns": 12633333992,
+      "input_video_pts_us": 12500001
+    },
+    {
+      "event": "selected",
+      "sim_s": 13.400000698000001,
+      "kind": "measured_arc",
+      "xy": [
+        2.3703060244662177,
+        0.19941461176977182
+      ],
+      "pose_xy": [
+        1.97611078256267,
+        0.13157820487141503
+      ],
+      "curvature_per_m": 0.0625,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 2,
+        "edge": 33
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 13.283334026,
+        "front_stereo": 13.11666735
+      },
+      "video_time_s": 13.266667358000001,
+      "frame_index": 132,
+      "ros_sim_stamp_ns": 13316667361,
+      "mp4_pts_us": 13183334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 130,
+      "input_stamp_ns": 13116667350,
+      "input_video_pts_us": 12983334
+    },
+    {
+      "event": "selected",
+      "sim_s": 13.933334060000002,
+      "kind": "measured_arc",
+      "xy": [
+        2.437025745989643,
+        0.21203001340863525
+      ],
+      "pose_xy": [
+        2.043197040162786,
+        0.142097064757669
+      ],
+      "curvature_per_m": 0.0625,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 2,
+        "edge": 37
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 13.683334046,
+        "front_stereo": 13.516667371
+      },
+      "video_time_s": 13.800000720000002,
+      "frame_index": 138,
+      "ros_sim_stamp_ns": 13916667392,
+      "mp4_pts_us": 13783334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 134,
+      "input_stamp_ns": 13516667371,
+      "input_video_pts_us": 13383334
+    },
+    {
+      "event": "selected",
+      "sim_s": 14.33333408,
+      "kind": "measured_arc",
+      "xy": [
+        2.5191242135601986,
+        0.2252737306260384
+      ],
+      "pose_xy": [
+        2.1248498556868802,
+        0.15783686590367302
+      ],
+      "curvature_per_m": 0.0,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 36
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 14.183334073000001,
+        "front_stereo": 14.016667397
+      },
+      "video_time_s": 14.20000074,
+      "frame_index": 142,
+      "ros_sim_stamp_ns": 14316667413,
+      "mp4_pts_us": 14183334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 139,
+      "input_stamp_ns": 14016667397,
+      "input_video_pts_us": 13883334
+    },
+    {
+      "event": "selected",
+      "sim_s": 14.850000774000002,
+      "kind": "measured_arc",
+      "xy": [
+        2.5994241769994244,
+        0.24673520742625066
+      ],
+      "pose_xy": [
+        2.2064260324674794,
+        0.1722763245799166
+      ],
+      "curvature_per_m": 0.0625,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 36
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 14.683334099000001,
+        "front_stereo": 14.516667423
+      },
+      "video_time_s": 14.716667434000001,
+      "frame_index": 147,
+      "ros_sim_stamp_ns": 14833334106,
+      "mp4_pts_us": 14700001,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 144,
+      "input_stamp_ns": 14516667423,
+      "input_video_pts_us": 14383334
+    },
+    {
+      "event": "selected",
+      "sim_s": 15.3500008,
+      "kind": "measured_arc",
+      "xy": [
+        2.6671584817729665,
+        0.25477215749467863
+      ],
+      "pose_xy": [
+        2.273426149415077,
+        0.18423953769350962
+      ],
+      "curvature_per_m": 0.0,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 35
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 15.083334119000002,
+        "front_stereo": 14.916667444
+      },
+      "video_time_s": 15.21666746,
+      "frame_index": 152,
+      "ros_sim_stamp_ns": 15316667465,
+      "mp4_pts_us": 15183334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 148,
+      "input_stamp_ns": 14916667444,
+      "input_video_pts_us": 14783334
+    },
+    {
+      "event": "selected",
+      "sim_s": 15.816667491,
+      "kind": "measured_arc",
+      "xy": [
+        2.749661466346025,
+        0.27545761546515746
+      ],
+      "pose_xy": [
+        2.356431423439882,
+        0.20217642172465522
+      ],
+      "curvature_per_m": 0.0,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.22627416253089905,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 35
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 15.583334146,
+        "front_stereo": 15.41666747
+      },
+      "video_time_s": 15.683334151,
+      "frame_index": 157,
+      "ros_sim_stamp_ns": 15816667491,
+      "mp4_pts_us": 15683334,
+      "frame_alignment": "same_exposure",
+      "input_frame_index": 153,
+      "input_stamp_ns": 15416667470,
+      "input_video_pts_us": 15283334
+    },
+    {
+      "event": "selected",
+      "sim_s": 16.283334182,
+      "kind": "measured_arc",
+      "xy": [
+        2.831204994036745,
+        0.29087613359892717
+      ],
+      "pose_xy": [
+        2.437758995293987,
+        0.2187634018983901
+      ],
+      "curvature_per_m": 0.0,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.22627416253089905,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 35
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 16.083334172,
+        "front_stereo": 15.916667496
+      },
+      "video_time_s": 16.150000842,
+      "frame_index": 161,
+      "ros_sim_stamp_ns": 16216667512,
+      "mp4_pts_us": 16083334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 158,
+      "input_stamp_ns": 15916667496,
+      "input_video_pts_us": 15783334
+    },
+    {
+      "event": "selected",
+      "sim_s": 16.733334206000002,
+      "kind": "measured_arc",
+      "xy": [
+        2.8960774410776184,
+        0.30146299869373644
+      ],
+      "pose_xy": [
+        2.502930590497927,
+        0.22773678979032283
+      ],
+      "curvature_per_m": 0.0,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.22627416253089905,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 34
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 16.483334193,
+        "front_stereo": 16.316667517
+      },
+      "video_time_s": 16.600000866000002,
+      "frame_index": 166,
+      "ros_sim_stamp_ns": 16716667538,
+      "mp4_pts_us": 16583334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 162,
+      "input_stamp_ns": 16316667517,
+      "input_video_pts_us": 16183334
+    },
+    {
+      "event": "selected",
+      "sim_s": 17.216667564,
+      "kind": "measured_arc",
+      "xy": [
+        2.9775959694035383,
+        0.3195320301838896
+      ],
+      "pose_xy": [
+        2.58458921075723,
+        0.24506265622168585
+      ],
+      "curvature_per_m": 0.0,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.22627416253089905,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 34
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 16.983334219,
+        "front_stereo": 16.816667543
+      },
+      "video_time_s": 17.083334224,
+      "frame_index": 171,
+      "ros_sim_stamp_ns": 17216667564,
+      "mp4_pts_us": 17083334,
+      "frame_alignment": "same_exposure",
+      "input_frame_index": 167,
+      "input_stamp_ns": 16816667543,
+      "input_video_pts_us": 16683334
+    },
+    {
+      "event": "selected",
+      "sim_s": 17.683334255000002,
+      "kind": "measured_arc",
+      "xy": [
+        3.057934134242177,
+        0.33857187892282864
+      ],
+      "pose_xy": [
+        2.6656599812416024,
+        0.26038840414741615
+      ],
+      "curvature_per_m": 0.0625,
+      "observed_horizon_m": 3.0,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 33
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 17.483334245,
+        "front_stereo": 17.316667569
+      },
+      "video_time_s": 17.550000915000002,
+      "frame_index": 175,
+      "ros_sim_stamp_ns": 17616667585,
+      "mp4_pts_us": 17483334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 172,
+      "input_stamp_ns": 17316667569,
+      "input_video_pts_us": 17183334
+    },
+    {
+      "event": "selected",
+      "sim_s": 18.150000946000002,
+      "kind": "measured_arc",
+      "xy": [
+        3.1234547390307115,
+        0.3431605214157236
+      ],
+      "pose_xy": [
+        2.7304261576034716,
+        0.26880640800367595
+      ],
+      "curvature_per_m": 0.0,
+      "observed_horizon_m": 0.9,
+      "sampled_edge_gap_m": 0.22627416253089905,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 17.883334266000002,
+        "front_stereo": 17.71666759
+      },
+      "video_time_s": 18.016667606000002,
+      "frame_index": 180,
+      "ros_sim_stamp_ns": 18116667611,
+      "mp4_pts_us": 17983334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 176,
+      "input_stamp_ns": 17716667590,
+      "input_video_pts_us": 17583334
+    },
+    {
+      "event": "selected",
+      "sim_s": 18.533334299,
+      "kind": "measured_arc",
+      "xy": [
+        3.2057163961382606,
+        0.36021860832584895
+      ],
+      "pose_xy": [
+        2.813166333249443,
+        0.2833782014686151
+      ],
+      "curvature_per_m": 0.0,
+      "observed_horizon_m": 0.9,
+      "sampled_edge_gap_m": 0.1599999964237213,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 18.383334292,
+        "front_stereo": 18.216667616
+      },
+      "video_time_s": 18.400000959,
+      "frame_index": 184,
+      "ros_sim_stamp_ns": 18516667632,
+      "mp4_pts_us": 18383334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 181,
+      "input_stamp_ns": 18216667616,
+      "input_video_pts_us": 18083334
+    },
+    {
+      "event": "selected",
+      "sim_s": 19.083334328000003,
+      "kind": "measured_arc",
+      "xy": [
+        3.2870973199176383,
+        0.37426591616044885
+      ],
+      "pose_xy": [
+        2.8942773840025935,
+        0.2988172717213332
+      ],
+      "curvature_per_m": 0.0,
+      "observed_horizon_m": 0.8,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 18.883334318000003,
+        "front_stereo": 18.716667642
+      },
+      "video_time_s": 18.950000988000003,
+      "frame_index": 189,
+      "ros_sim_stamp_ns": 19016667658,
+      "mp4_pts_us": 18883334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 186,
+      "input_stamp_ns": 18716667642,
+      "input_video_pts_us": 18583334
+    },
+    {
+      "event": "selected",
+      "sim_s": 19.533334352,
+      "kind": "measured_arc",
+      "xy": [
+        3.351854298324995,
+        0.3839045260600126
+      ],
+      "pose_xy": [
+        2.9591364546724384,
+        0.3079262707701853
+      ],
+      "curvature_per_m": 0.0,
+      "observed_horizon_m": 0.7000000000000001,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 19.283334339,
+        "front_stereo": 19.116667663
+      },
+      "video_time_s": 19.400001012,
+      "frame_index": 194,
+      "ros_sim_stamp_ns": 19516667684,
+      "mp4_pts_us": 19383334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 190,
+      "input_stamp_ns": 19116667663,
+      "input_video_pts_us": 18983334
+    },
+    {
+      "event": "selected",
+      "sim_s": 20.01666771,
+      "kind": "measured_arc",
+      "xy": [
+        3.431989229368893,
+        0.40517138366279076
+      ],
+      "pose_xy": [
+        3.0401201753710967,
+        0.3249821614496529
+      ],
+      "curvature_per_m": 0.0625,
+      "observed_horizon_m": 0.6000000000000001,
+      "sampled_edge_gap_m": 0.17888543009757996,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 19.783334365,
+        "front_stereo": 19.633334357
+      },
+      "video_time_s": 19.88333437,
+      "frame_index": 199,
+      "ros_sim_stamp_ns": 20016667710,
+      "mp4_pts_us": 19883334,
+      "frame_alignment": "same_exposure",
+      "input_frame_index": 195,
+      "input_stamp_ns": 19633334357,
+      "input_video_pts_us": 19500001
+    },
+    {
+      "event": "selected",
+      "sim_s": 20.483334401,
+      "kind": "measured_arc",
+      "xy": [
+        3.5140512088611993,
+        0.4190791445620043
+      ],
+      "pose_xy": [
+        3.121937501100608,
+        0.3400949244511655
+      ],
+      "curvature_per_m": 0.0625,
+      "observed_horizon_m": 0.6000000000000001,
+      "sampled_edge_gap_m": 0.1599999964237213,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 20.283334391,
+        "front_stereo": 20.133334383
+      },
+      "video_time_s": 20.350001061,
+      "frame_index": 203,
+      "ros_sim_stamp_ns": 20416667731,
+      "mp4_pts_us": 20283334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 200,
+      "input_stamp_ns": 20133334383,
+      "input_video_pts_us": 20000001
+    },
+    {
+      "event": "selected",
+      "sim_s": 20.933334425,
+      "kind": "measured_arc",
+      "xy": [
+        3.57702752615715,
+        0.4356163880627603
+      ],
+      "pose_xy": [
+        3.1861905851341357,
+        0.3506860932552344
+      ],
+      "curvature_per_m": 0.125,
+      "observed_horizon_m": 0.5,
+      "sampled_edge_gap_m": 0.1599999964237213,
+      "terminal": false,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      },
+      "sensor_stamps": {
+        "/sensors/lidar/points": 20.683334412,
+        "front_stereo": 20.516667736
+      },
+      "video_time_s": 20.800001085,
+      "frame_index": 208,
+      "ros_sim_stamp_ns": 20916667757,
+      "mp4_pts_us": 20783334,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 204,
+      "input_stamp_ns": 20516667736,
+      "input_video_pts_us": 20383334
+    },
+    {
+      "event": "safe_stop",
+      "sim_s": 21.183334438000003,
+      "reason": "no_observed_passage",
+      "pose_xy": [
+        3.2332189013507846,
+        0.36439602595492154
+      ],
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      },
+      "direct_near_ground_cells": 269,
+      "direct_near_hard_cells": 1,
+      "direct_near_surface_only_cells": 0,
+      "short_arcs_limited_by_measured_edges": 41,
+      "arcs_limited_by_surface_intersection": 7,
+      "sensor_stamps": {
+        "/sensors/lidar/points": 20.983334427000003,
+        "front_stereo": 20.816667752
+      },
+      "video_time_s": 21.050001098000003,
+      "frame_index": 210,
+      "ros_sim_stamp_ns": 21133334435,
+      "mp4_pts_us": 21000001,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 207,
+      "input_stamp_ns": 20816667752,
+      "input_video_pts_us": 20683334
+    },
+    {
+      "event": "failed",
+      "sim_s": 30.200001575,
+      "reason": "no_observed_passage",
+      "pose_xy": [
+        3.2897908045869757,
+        0.37746207275688715
+      ],
+      "terminal": true,
+      "continuous_stop_s": 9.100000475000002,
+      "candidate_limits": {
+        "ground": 0,
+        "edge": 41
+      },
+      "direct_near_ground_cells": 266,
+      "direct_near_hard_cells": 2,
+      "direct_near_surface_only_cells": 1,
+      "short_arcs_limited_by_measured_edges": 35,
+      "arcs_limited_by_surface_intersection": 15,
+      "sensor_stamps": {
+        "/sensors/lidar/points": 30.083334902,
+        "front_stereo": 29.916668226
+      },
+      "video_time_s": 30.066668235,
+      "frame_index": 300,
+      "ros_sim_stamp_ns": 30116668237,
+      "mp4_pts_us": 29983335,
+      "frame_alignment": "preceding_exposure",
+      "input_frame_index": 298,
+      "input_stamp_ns": 29916668226,
+      "input_video_pts_us": 29783335
+    }
+  ],
+  "source_hashes": {
+    "run_config.txt": "ba7bf4d35d5eb83a8b26485265aa4af8c832376da1a40410240441d89c0aa730",
+    "analysis/ground_truth.csv": "4b100db345f0bb0fa3c24029b870d2d60aaf45a382a650abd3159f1a517ee3b9",
+    "visual-slam/binding.json": "d62b29b421423d4771f929c497709a6184978a4d7fe664f2ddd1c714bd1a42f5",
+    "offtrail_decisions.jsonl": "fbb70445cb04da078c4f840f4f6e61de96f25662d20576a8d4361f777c9939cd",
+    "runtime/config/front_surface_readout.npz": "4191c38b9c221b20c350b4d57de2b18630f83b12af5c630fad9a11e315c36979"
+  },
+  "body_speed_threshold_m_s": 0.03,
+  "body_speed_samples": 3600,
+  "time_basis": "sim_s is the observation consumption or decision time. stamp_ns is the original optical exposure. The right PNG is paired by optical header; the controller also logged the left PNG digest."
+}

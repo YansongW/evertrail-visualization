@@ -1,0 +1,44 @@
+{
+  "run": "front180-review-off-200-102-r02",
+  "runtime_config": {
+    "scenario": "red_path_200_curb00",
+    "seed": "102",
+    "nav_mode": "online_goal",
+    "goal_x": "5.23205080756344",
+    "goal_y": "3.5980762113643125",
+    "total_frames": "3600",
+    "desired_speed_m_s": "0.3",
+    "max_speed_m_s": "0.5",
+    "max_accel_m_s2": "0.2",
+    "max_decel_m_s2": "0.4",
+    "EVERTRAIL_REVIEW_STEREO_EDGES": "0",
+    "EVERTRAIL_STEREO_OBSERVED_ROUTE": "0",
+    "LIVE_STEREO_TEXTURE": "local-material",
+    "STEREO_MOTION_GUARD": "off",
+    "LIVE_FRONT_STEREO": "1"
+  },
+  "control_odom": "/localization/stereo/odom",
+  "camera_input_topics": [
+    "/sensors/stereo/left/compressed",
+    "/sensors/stereo/right/compressed"
+  ],
+  "orb_binary_sha256": "7fc0d1fde3e5cbe9f5990912374bbe0054eab0178b2bd272fb130a923e49d2f2",
+  "orb_vocabulary_sha256": "f8dd027f7a6cb88129821341194d7f2c75b77b3394257ddd0d2229863d1a3570",
+  "orb_settings_sha256": "b5288878a9d15389dc4cd7395418e0b88b2fdb25830c0f200f1ec79ab58ced62",
+  "source_hashes": {
+    "run_config.txt": "ba7bf4d35d5eb83a8b26485265aa4af8c832376da1a40410240441d89c0aa730",
+    "analysis/ground_truth.csv": "4b100db345f0bb0fa3c24029b870d2d60aaf45a382a650abd3159f1a517ee3b9",
+    "visual-slam/binding.json": "d62b29b421423d4771f929c497709a6184978a4d7fe664f2ddd1c714bd1a42f5",
+    "offtrail_decisions.jsonl": "fbb70445cb04da078c4f840f4f6e61de96f25662d20576a8d4361f777c9939cd",
+    "runtime/config/front_surface_readout.npz": "4191c38b9c221b20c350b4d57de2b18630f83b12af5c630fad9a11e315c36979"
+  },
+  "review": {
+    "enabled": false,
+    "consumed_pairs": 125,
+    "review_events": 0,
+    "tracked_max": null,
+    "withdrawn_total": null,
+    "selected_arcs": 43,
+    "route_stop_events": 1
+  }
+}

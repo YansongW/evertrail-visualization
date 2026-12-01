@@ -6,6 +6,7 @@
 <video src="./ranger-nav2.mp4" controls playsinline preload="metadata"></video>
 <p>Isaac Sim 6.0.1 工作站的一趟局部目标试验。FAST-LIO 提供定位，Nav2 返回到点。录像含 80 张原生相机帧，按 2 Hz 播放，共 40 秒；物理步与仿真时间见画面。播放器可暂停和拖动进度。林道种子 102，运行 <code>ranger-20261121T132128.015285Z</code>。操作者提交的目标为 (2.0, 0.3) m，车体在仿真中行驶 1.979 m，结束时距目标 0.104 m。视频记录的是这一次固定运行。</p>
 <section id="red-path"><h2>无路沿配送的整车实测进展</h2>
+<p>同场障碍格重查 · <a href="./review-off-200.html">关闭重查</a> · <a href="./review-on-200.html">开启重查</a>。可在两趟原生双目录像上核对弯道实走轨迹，两趟任务均未送达。</p>
 <p><a href="./pedestrian-200.html">2.00 m 步道行人横穿 · 左目与四轮停车过程</a>。行人进入车体走廊后 0.717 s 停稳，行人清场后原任务未恢复、未送达。<a href="./pedestrian-viplanner-200.html">同场 ViPlanner 对照</a>未达到有效接近判据，实走 0.209 m，未送达。</p>
 <p>ViPlanner 原生左目与逐次转向提案 · <a href="./viplanner-200.html">2.00 m 路宽回放</a> · <a href="./viplanner-180.html">1.80 m 路宽回放</a>。每趟 40 次提案，均有 0 条路径送入 Nav2。</p>
 <p><a href="./red-clear-180-r02.html">1.80 m R02 逐趟双目回放</a> · <a href="./red-clear-180-r02.html#paired-widths">同版 1.80 / 2.00 m 实走轨迹对照</a> · 两个宽度各跑一次，均未送达。</p>

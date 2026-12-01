@@ -118,7 +118,7 @@ async function loadRun() {
     return;
   }
   byId('runManifest').hidden = false;
-  if (leftCamera) {
+  if (leftCamera || document.body.dataset.archive === 'download') {
     if (hasFile('download.json')) {
       getJson('download.json').then(entry => showArchive('publicArchive', entry)).catch(() => {});
     }

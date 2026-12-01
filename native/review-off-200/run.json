@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "run": "front180-review-off-200-102-r02",
+  "source_commit": "8263d7694e6ffdf8bd36085b4e051d2f4863be8a",
+  "public_archive": null,
+  "original_archive": null,
+  "source_clean": true,
+  "finished_utc": "2026-12-01T20:13:03Z",
+  "source": "Native Isaac Sim / ROS 2 single-run recording; evaluation RGB shares the left camera exposure.",
+  "vehicle": "AgileX Ranger official simulation URDF",
+  "scenario": "red_path_200_curb00",
+  "seed": 102,
+  "weather": "clear",
+  "appearance": "red_asphalt_gravel",
+  "road": {
+    "nominal_width_m": 2.0,
+    "measured_width_m": [
+      1.9999994039535522,
+      2.000000476837158
+    ],
+    "surface_z_span_m": 0.0,
+    "pavement_semantics": "red pavement with flush gravel shoulders"
+  },
+  "camera": {
+    "width": 848,
+    "height": 480,
+    "baseline_m": 0.05,
+    "mount_x_m": 0.65,
+    "mount_z_m": 0.6,
+    "pitch_deg": 65
+  },
+  "lidar": {
+    "frame": "base_link to lidar_frame",
+    "xyz_quat_xyzw": [
+      0.65,
+      0.0,
+      0.3,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "published_horizontal_fov_deg": 180,
+    "rear_points": 0
+  },
+  "localization": "Stereo ORB pose, Nav2; LiDAR costmaps; LIO diagnostic only.",
+  "operational_result": {
+    "no_observed_passage_sim_s": 21.183334438000003,
+    "continuous_stop_s_at_failure": 9.100000475000002,
+    "state": "failed",
+    "reason": "no_observed_passage",
+    "terminal_sim_s": 30.200001575,
+    "first_safe_stop_sim_s": 0.0,
+    "safe_stop_events": [
+      {
+        "sim_s": 0.0,
+        "reason": "missing_fresh_localized_measurements"
+      },
+      {
+        "sim_s": 21.183334438000003,
+        "reason": "no_observed_passage"
+      }
+    ],
+    "navigation_passed": false,
+    "goal_reached": false,
+    "ground_truth_used_for_control": false,
+    "terminal_event": "failed",
+    "safety_violation": null,
+    "process_exits": {
+      "sensor_exit_status": 0,
+      "goal_exit_status": 4,
+      "analysis_exit_status": 1,
+      "replay_exit_status": 0,
+      "evidence_exit_status": 0,
+      "overall_exit_status": 4,
+      "sensor_process_exit_status": 0
+    },
+    "overall_exit": 4,
+    "goal_process_exit": 4
+  },
+  "independent_score": {
+    "passed": false,
+    "checks": {
+      "first_visit_goal": true,
+      "sensor_only": true,
+      "monitoring": true,
+      "contact_free": true,
+      "physical_trace": true,
+      "full_envelope_clear": true,
+      "stopped": true,
+      "destination_only": true,
+      "reached": false,
+      "all_bends": false,
+      "no_oracle_mode": true,
+      "map_expanded": true,
+      "continuous_sensing": true
+    },
+    "true_planar_path_m": 3.3479316101487453,
+    "true_final_remaining_m": 3.757918722129235,
+    "terminal_5s_excursion_m": 0.0,
+    "outside_samples": 0,
+    "sampled_minimum_clearance_m": 0.2886792511788038,
+    "envelope_samples": 599,
+    "collision_count": 0,
+    "contact_frames": 3600,
+    "stream_gaps_s": {
+      "lidar": 0.15000000799999924,
+      "imu": 0.050000002,
+      "odom": 0.13333334,
+      "map": 0.5500000290000031
+    },
+    "maximum_stream_gaps_s": {
+      "lidar": 0.5,
+      "imu": 0.2,
+      "odom": 0.5,
+      "map": 2.0
+    }
+  },
+  "input_audits": {
+    "front180_inputs_passed": false,
+    "front180_checks": {
+      "one_forward_ranger": true,
+      "planner_inputs": true,
+      "live_graph": true,
+      "no_extra_sensor_cloud": true,
+      "main_scan_frame": true,
+      "positive_evidence": true,
+      "forward_returns_only": true,
+      "matched_stereo_height": true,
+      "stereo_pixel_graph": false,
+      "sampled_native_pairs": true,
+      "actual_pixel_consumption": true,
+      "calibrated_rig": true
+    },
+    "independent_visual_graph_checks": {
+      "visual_inputs": true,
+      "pose_authority": true,
+      "consumers": true,
+      "isolated_lio": true,
+      "dynamic_tf": true,
+      "static_tf": true,
+      "shadow_alive": true,
+      "command_authority": true,
+      "command_input": true,
+      "planner_scan": true
+    },
+    "evaluation_rgb": {
+      "rgb_saved": 599,
+      "recorded_left": 599,
+      "identical_luminance": 599,
+      "consumed": 125,
+      "saved_without_bag": 0
+    }
+  },
+  "counts": {
+    "scans": 599,
+    "finite_points": 2961003,
+    "rear_points": 0,
+    "imu_messages": 3600,
+    "recorded_left": 599,
+    "recorded_right": 599,
+    "paired": 599,
+    "logged_used_pairs": 125
+  },
+  "bag_message_counts": {
+    "/sensors/stereo/left/compressed": 599,
+    "/sensors/stereo/right/compressed": 599,
+    "/sensors/imu/data": 3600,
+    "/sensors/lidar/points": 599,
+    "/localization/stereo/odom": 599,
+    "/safety/stereo_cmd_vel": 3363,
+    "/clock": 3600
+  },
+  "stereo_video": {
+    "file": "stereo.mp4",
+    "bytes": 5929474,
+    "sha256": "f14c6eaac29244728288921c050826742bdb622c0e533fd2b429be189ce85224",
+    "frames": 599,
+    "width": 1696,
+    "height": 512,
+    "fps": 9.999999478428121,
+    "variable_frame_rate": true,
+    "codec": "H.264 / High",
+    "h264_level": 4.0,
+    "pixel_format": "yuv420p",
+    "first_stamp_ns": 133333340,
+    "last_stamp_ns": 59933336459,
+    "exposure_span_s": 59.800003119,
+    "duration_s": 59.900003,
+    "final_frame_hold_s": 0.1,
+    "max_absolute_pts_rounding_ns": 499,
+    "all_sample_pts_and_durations_verified": true,
+    "full_decode_verified": true,
+    "source_topics": [
+      "/sensors/stereo/left/compressed",
+      "/sensors/stereo/right/compressed"
+    ],
+    "native_pixels_per_eye": [
+      848,
+      480
+    ],
+    "layout": "Native left then right with a separate 32 px caption below the images."
+  },
+  "rgb_reference": {
+    "file": "rgb-left.mp4",
+    "bytes": 3107913,
+    "sha256": "d135265ad3fd8d0eed4a37f0c3ae1f8f38a3685fafa51a8ddbdf74d66f3bbc13",
+    "frames": 599,
+    "width": 848,
+    "height": 480,
+    "fps": 9.999999478428121,
+    "variable_frame_rate": true,
+    "codec": "H.264 / High",
+    "h264_level": 4.0,
+    "pixel_format": "yuv420p",
+    "first_stamp_ns": 133333340,
+    "last_stamp_ns": 59933336459,
+    "exposure_span_s": 59.800003119,
+    "duration_s": 59.900003,
+    "final_frame_hold_s": 0.1,
+    "max_absolute_pts_rounding_ns": 499,
+    "all_sample_pts_and_durations_verified": true,
+    "full_decode_verified": true,
+    "source": "Stamp-keyed evaluation-only RGB left frames saved in the same simulation; ORB consumed mono."
+  },
+  "frame_index": {
+    "file": "frame-index.csv.gz",
+    "bytes": 74931,
+    "sha256": "f65557871a1125c92a574d9661de7b9269f707ed071dc34cd87f02f9b622aaf0"
+  },
+  "stills": [
+    {
+      "file": "stereo-first.png",
+      "bytes": 438558,
+      "sha256": "cdd0ab41a68b46684d6ed2f3e8eb4238d438ccffbecef91bf12a2347b97c50f1"
+    },
+    {
+      "file": "stereo-last.png",
+      "bytes": 524376,
+      "sha256": "d26e1b0b7942e4effa415a3df48a317347857a49fe49ec91e73a1a6e97c9cbcf"
+    }
+  ],
+  "timing": {
+    "basis": "ROS optical header sim time relative to the first pair, rounded to nearest microsecond. End hold uses the median interval.",
+    "intervals": 598,
+    "interval_histogram_ns": {
+      "83333337": 26,
+      "83333338": 34,
+      "100000005": 371,
+      "100000006": 107,
+      "116666672": 12,
+      "116666673": 48
+    },
+    "interpolated_frames": 0,
+    "skipped_pairs": 0,
+    "repeated_frames": 0
+  },
+  "source_hashes": {
+    "evidence_manifest.json": "a2ddf1abc9060ff256ece578bb09ea38ba6c492011d52667035a0884b031fa5b",
+    "output/output_0.mcap": "c6281dd5caf376c8802d6c467711acb3fcf05afe834fa86a01bff9545d438b73",
+    "status": "b5a0a3be0560cebfebf4d27c4534f308366c897520306bf85c5d94ab1693d0c6",
+    "analysis/mission_metrics.json": "0710a49eeaa498773a1964d35f427d3fa3e83f1da1f7f6685f0c6173586cbde8",
+    "analysis/front180_inputs.json": "21189032730e0924a1ec33287151f1ae258d24eb209c8e9a125550468c792e3b",
+    "mission-progress.json": "2691251953bbee270e8876bcf709932c8c9d4b0f5c7c342c374e87713116e1b3",
+    "collisions.json": "b37252d0984ec62e7359540eb4023ec5beb186c1ade5992f7f7d6d31994dada3",
+    "validation.json": "f168e893c53774b1355420e5b0fe0004bd11d46a6cb60a279d32c5a4c80cb22c",
+    "stereo-camera.json": "de4acc7661a21802a96aefe9bd6099145b5b15074c00c4c7de819720047ab949",
+    "offtrail_decisions.jsonl": "fbb70445cb04da078c4f840f4f6e61de96f25662d20576a8d4361f777c9939cd",
+    "startup_provenance.json": "7416105a29b78422234fb8315ba08d6dd4c42ba5b10cb2a09e0a29165f0133ae",
+    "resolved_scene_spec.json": "5780d177c62fc8d2130d7f63379c1bfcdf64ca36afd2e9d516658248d1459359",
+    "front180-review-off-200-102-r02-rgb.json": "f466f512e87ff6ccdd7d3bd08cb0925f3df6ea228997efc2809297704c9dbf20",
+    "front180-review-off-200-102-r02-visual-graph.json": "99819c925cd7847f953524af041427cdd7018797fed84224c38cdb40f27cfa08",
+    "front180-review-off-200-102-r02-fov.json": "e59f0167c0eea1ec87db7f8c076c173c0a3b00619f73fca412488f057ed8ee0e",
+    "front180-review-off-200-102-r02-geometry.json": "9073ed6a98119150da999042709f9cb327d3967f49b51da12e460ac22ad6f656"
+  },
+  "encoder": "ffmpeg version 9.0.2",
+  "encoding": "Lossy video encoding using CPU libx264, CRF 23, preset fast, 8-bit yuv420p, VFR time base 1/1000000 s, faststart.",
+  "events": {
+    "file": "events.json",
+    "bytes": 127610,
+    "sha256": "8437ff9db64653f1abc2051c81a24b22c64693db236162012ea50d2cb38c3ed2"
+  },
+  "controller": {
+    "file": "controller.json",
+    "bytes": 1739,
+    "sha256": "112ee4c6b43287b5d19658b10354c73cd64a6a93b7768966d2d1e9db78d30108"
+  },
+  "review": {
+    "enabled": false,
+    "consumed_pairs": 125,
+    "review_events": 0,
+    "tracked_max": null,
+    "withdrawn_total": null,
+    "selected_arcs": 43,
+    "route_stop_events": 1
+  }
+}

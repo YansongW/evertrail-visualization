@@ -1,0 +1,13 @@
+.review-grid {display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:1.1rem;align-items:start}
+.review-grid h3 {margin:.3rem 0 .5rem;font-size:1rem}
+#pathMap {width:100%;display:block;border:1px solid var(--line);border-radius:5px;background:#142019}
+.map-controls {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.3rem;padding:.35rem 0}
+.map-controls label {display:flex;gap:.35rem;align-items:center}
+.map-controls input {accent-color:var(--mint)}
+.map-controls output,.record-panel output {font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+.record-panel {display:grid;grid-template-columns:auto minmax(7rem,1fr) auto;gap:.55rem .8rem;align-items:center;padding:.75rem .85rem;border:1px solid var(--line);border-radius:5px;background:var(--panel);margin:.6rem 0}
+.record-panel select {min-width:0;width:100%;padding:.4rem}
+.record-panel output {grid-column:1/-1}
+.review-actions {display:flex;gap:.4rem;flex-wrap:wrap}.review-actions button {padding:.4rem .6rem}
+.review-details summary {cursor:pointer;color:var(--lime);padding:.45rem 0}
+@media(max-width:780px){.review-grid {grid-template-columns:1fr}.record-panel{grid-template-columns:1fr}}
