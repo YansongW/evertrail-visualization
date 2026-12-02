@@ -85,6 +85,7 @@ function render() {
 function start() {
   if(!data || !initial || !Number.isFinite(video.duration))return;
   initial=false;
+  byId('controls').hidden=false;
   jump('map_confirmed');
 }
 async function boot() {
@@ -114,6 +115,6 @@ async function boot() {
   }
   for(const name of ['loadedmetadata','seeking','seeked','timeupdate','play'])video.addEventListener(name,render);
   video.addEventListener('loadedmetadata',start);
-  byId('loading').hidden=true; byId('controls').hidden=false;start();
+  byId('loading').hidden=true; start();
 }
 boot().catch(()=>{byId('loading').textContent='此趟原始门状态、启用证据或物理记录暂不可用。';});

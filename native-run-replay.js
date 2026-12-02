@@ -166,6 +166,28 @@ async function loadRun() {
   });
   for (const event of ['timeupdate','seeking','seeked']) video.addEventListener(event, positionAtPlaybackTime);
   video.hidden = false;
-  video.src = new URL(movie, directory);
+  const recordingUrl = new URL(movie, directory);
+  if (document.body.dataset.bufferRecording !== 'full') {
+    video.src = recordingUrl;
+    return;
+  }
+  // These short recordings support a jump to the last exposure on the first
+  // visit. A full GET avoids a second CDN range request for a distant keyframe.
+  videoStatus.textContent = '正在载入整段原始录像…';
+  try {
+    const response = await fetch(recordingUrl);
+    if (!response.ok) throw new Error('读取录像失败');
+    const bytes = await response.arrayBuffer();
+    if (bytes.byteLength !== camera.bytes) throw new Error('录像长度与运行清单不符');
+    if (globalThis.crypto?.subtle) {
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+      const hex = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
+      if (hex !== camera.sha256) throw new Error('录像与运行清单的 SHA-256 不符');
+    }
+    video.src = URL.createObjectURL(new Blob([bytes], {type: 'video/mp4'}));
+  } catch (error) {
+    videoStatus.hidden = false;
+    videoStatus.textContent = error.message + '。重新加载页面可重试。';
+  }
 }
 loadRun();

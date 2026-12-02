@@ -165,7 +165,9 @@ async function load() {
       frameCallback=video.requestVideoFrameCallback(frame);
     });
   }
-  byId('loading').hidden=true;byId('timeline').hidden=false;
+  byId('loading').hidden=true;
+  if (Number.isFinite(video.duration)) byId('timeline').hidden=false;
+  else video.addEventListener('loadedmetadata',()=>{byId('timeline').hidden=false;},{once:true});
   phaseChanged();refresh();
 }
 load().catch(()=>{byId('loading').textContent='当前无法读取此趟完整的原单与物理时序。';});
