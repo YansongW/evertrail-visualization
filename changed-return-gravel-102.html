@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN" data-files="run.json stereo.mp4 rgb-left.mp4 stereo-first.png stereo-last.png frame-index.csv.gz events.json motion.json telemetry.json startup-audit.json download.json">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>碎石断带 · 路面未确认 · EverTrail</title>
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./native-run-replay.css"><link rel="stylesheet" href="./edge-pedestrian-replay.css">
+  <style>
+  .cold-film { position:relative;min-height:7rem }
+  #noImage { position:absolute;inset:0;display:grid;place-content:center;background:#131b17;border:1px dashed var(--line);border-radius:5px;padding:.9rem;color:var(--muted);text-align:center }
+  .cold-film.before-camera video {visibility:hidden}
+  #gateCard {align-self:start}.cold-gate pre{font-size:.9rem}
+  .cold-gate dt,.cold-gate dd {font-variant-numeric:tabular-nums}
+  </style>
+</head>
+<body data-buffer-recording="full" data-run="front180-red-return-gravel-102-r03" data-media="./native/changed-return-gravel-102/" data-archive="download">
+<header><div class="brand">EverTrail</div><nav><a href="./runs.html">运行与下载</a><a href="./">交互地图</a></nav></header>
+<main>
+<section class="intro">
+  <p class="source">Isaac Sim · Ranger 整车 · 前置单雷达 180° · 原生左右导航相机</p>
+  <h1>碎石断带 · 路面未确认</h1>
+  <p class="identity"><code>front180-red-return-gravel-102-r03</code><span>布局 102 · 已知地点冷启动 · 1.80 m 铺装路</span></p>
+  <p class="reason"><strong>旧图已确认，车未起步，未送达。</strong>5 个铺装面被平齐的碎石替换，形成 0.50 m 断带。三次视觉几何核对未能给出位姿，1.933 s，新的前向雷达扫描核准了先前的雷达候选。规划器在 2.167 s 停车等待，11.267 s 以 <code>failed · unconfirmed_road_surface</code> 结束。</p>
+  <dl class="run-metrics"><div><dt>旧图定位误差</dt><dd>27.77 mm</dd></div>
+    <div><dt>朝向误差</dt><dd>0.170°</dd></div>
+    <div><dt>已选路径</dt><dd>0 条</dd></div><div><dt>非零驱动目标</dt><dd>0 / 3,600 步</dd></div></dl>
+</section>
+<section id="evidence" aria-labelledby="evidenceTitle"><h2 id="evidenceTitle">双目实录与原单状态</h2>
+  <div class="edge-split"><figure class="sensor"><h3>左右导航相机</h3><p id="videoStatus" class="waiting" role="status">正在读取本趟双目…</p>
+    <div class="cold-film" id="film"><video id="stereo" controls playsinline preload="metadata" hidden aria-label="同步左右目灰度录像"></video>
+    <div id="noImage" hidden>此刻尚无相机曝光</div></div><figcaption id="videoInfo">按原始 ROS 采集时戳播放。</figcaption>
+    <p id="rgbRow" hidden><a id="rgbLink">左目彩色评估旁路</a></p></figure>
+    <section class="proposals" aria-labelledby="statusTitle"><h3 id="statusTitle">当前时刻</h3><dl>
+      <div><dt>仿真时刻</dt><dd id="simClock">—</dd></div><div><dt>旧图定位</dt><dd id="mapState">—</dd></div>
+      <div><dt>执行门</dt><dd id="gate">—</dd></div><div><dt>原订单</dt><dd id="order">—</dd></div></dl>
+      <output id="stateStamp" class="digest"></output></section></div>
+  <div class="edge-controls" id="controls" hidden><div class="edge-select"><label for="phase">事件或规划曝光</label><select id="phase"></select>
+    <button id="atEvent" type="button">看事件时刻</button><button id="atFrame" type="button">看同期曝光</button><button id="atInput" type="button">看所用原图</button></div>
+    <output id="phaseStamp"></output><output id="viewMode"></output>
+    <div class="edge-shortcuts"><button id="lock" type="button">最初门锁</button><button id="confirm" type="button">确认旧图</button>
+      <button id="firstPlan" type="button">首次起步判断</button><button id="lastPlan" type="button">末次起步判断</button>
+      <button id="endOrder" type="button">原单终态</button><button id="endPhysics" type="button">末物理步</button></div></div>
+  <p id="loading" role="status">正在载入本趟时间轴…</p>
+  <div class="edge-state"><div><h3>车载候选路径 · 所选判断</h3><output id="onboard">—</output><output id="pathCells">—</output></div>
+    <div><h3>事后双目复算 · 同一曝光</h3><output id="patch">—</output><output id="counts">—</output></div></div>
+  <p>从选择框可查看控制器实际使用的 40 对双目。每次判断都区分原图采集时刻和结果发布时刻。右栏用事后测绘的区域核对原始双目观测，区域真值未送入规划器。帧号从 0 开始。</p>
+</section>
+<section class="more" id="physics" aria-labelledby="physicsTitle"><h2 id="physicsTitle">逐步轮速目标与车体真值</h2>
+  <dl class="edge-wheels"><div><dt>左前驱动目标</dt><dd id="fl">—</dd></div><div><dt>右前驱动目标</dt><dd id="fr">—</dd></div>
+    <div><dt>左后驱动目标</dt><dd id="rl">—</dd></div><div><dt>右后驱动目标</dt><dd id="rr">—</dd></div></dl>
+  <p id="command"></p><div class="telemetry"><span>物理步 · 真值位置</span><output id="bodySample">—</output></div>
+  <div class="telemetry"><span>599 个独立评分姿态 · 累计位移</span><output id="scoreSample">—</output></div><output id="readout" hidden></output>
+  <p>3,600 个物理步均无非零驱动目标。599 个评分姿态累计位移 0.305734 mm，末次距旧图目标 B 为 5.763361 m。外物接触与采样越界均为零。</p>
+</section><section class="more" id="comparison"><h2>与连续铺装的同位置核对</h2>
+  <p>原路与断带对照采用直行扫区内相同的 423 个格。原路的 40 帧中，每帧 423 格都有直接铺装证据。换成碎石后，每帧仍测到 423 个平地格，直接铺装证据只出现 13 / 16,920 格次，强路肩证据为零。末次 0.45 m 首条候选的 643 格中，488 格铺装未确认，原路为 2 格。</p>
+  <p>断带 R03 的五个替换面将铺装分成两个区域。较早的碎石 R02 实测只替换三个面、宽 0.30 m，未满足事先登记的 0.50 m。R03 的九连杆车体与断带最小采样间距为 0.090 m。本趟表明铺装观测发生变化，未证明车辆能够识别碎石断路并重新选路。</p><p>三趟均在布局 102 的同一初始车姿启动，实际曝光时刻随各趟处理节拍变化。每个条件各一趟，40 对光学输入为同一静止位置的重复观测。</p>
+  <p class="comparison-links"><a href="./runs.html#changed-return">三趟实际首张左目对照</a><a href="./known-return-102.html">连续铺装 · 基线回放</a><a href="./changed-return-crate-102.html">新增箱体 · 原生回放</a></p></section><section class="more" aria-labelledby="downloadTitle"><h2 id="downloadTitle">本趟记录与下载</h2>
+  <div class="archives"><div><h3>公开 ROS 2 运行包</h3><p>可匿名下载本趟原始话题与导出记录。</p><p id="publicArchiveStatus">正在读取公开包信息…</p>
+    <a id="publicArchiveLink" class="archive" hidden>下载公开运行包</a><p id="publicArchiveDigest" class="digest" hidden></p></div>
+    <div><h3>完整原始档案</h3><p>需要 EverTrail 主库访问权限。</p><p id="originalArchiveStatus">正在读取原包信息…</p>
+    <a id="originalArchiveLink" hidden>下载完整原包</a><p id="originalArchiveDigest" class="digest" hidden></p></div></div>
+  <p class="comparison-links"><a id="runManifest" hidden href="./native/changed-return-gravel-102/run.json">来源与传感器清单</a><a id="frameIndex" hidden href="./native/changed-return-gravel-102/frame-index.csv.gz">曝光时戳与原图哈希</a>
+    <a data-optional-file="startup-audit.json" hidden href="./native/changed-return-gravel-102/startup-audit.json">独立事后核对 · 40 对输入与实际场景几何</a>
+    <a data-optional-file="events.json" hidden href="./native/changed-return-gravel-102/events.json">启动判断、门状态与订单</a><a data-optional-file="motion.json" hidden href="./native/changed-return-gravel-102/motion.json">3,600 步驱动目标与真值</a>
+    <a data-optional-file="telemetry.json" hidden href="./native/changed-return-gravel-102/telemetry.json">599 个采样姿态及累计里程</a></p><p><a href="./runs.html">返回运行列表</a></p>
+</section>
+</main><script type="module" src="./changed-return.js"></script>
+</body></html>

@@ -9,6 +9,14 @@ main{max-width:1060px}main>section{margin:18px 0;padding:clamp(16px,3vw,30px)}h1
 <main>
 <h1>正式策略运行与下载</h1>
 <p>这里的编号对应实际启动过的整车仿真。每个包列出这趟实际录下的话题和控制器。交互地图中的“启动浏览器演示”使用独立的简化控制器，逐趟数据保存在地图页的“本机运行包”。</p>
+<section id="changed-return" class="panel" aria-labelledby="changed-return-title">
+<span class="label">Isaac Sim · 车头单台前向 180° 雷达 · 布局 102</span>
+<h2 id="changed-return-title">同一位置重新开机，路面变了会怎样？</h2>
+<p>三趟使用相同的旧图、车姿和目的地。原路和碎石断带都在确认路面时终止。固定箱体那趟，控制器报告通路受阻并保持停车。三趟各有 3,600 步四轮驱动记录，非零驱动目标均为 0，均未送达。</p>
+<figure style="margin:1rem 0"><a href="./assets/return-start-camera.png"><img src="./assets/return-start-camera.png" width="1800" height="592" style="display:block;width:100%;height:auto" alt="从左到右是连续铺装、碎石断带及固定箱体。三幅均为各趟控制器实际使用的首张左目图像。"></a><figcaption>各趟首张进入起步判断的左目曝光，依次为 1.317、1.817、1.317 秒。点击查看原图。</figcaption></figure>
+<p><a class="download" href="./known-return-102.html">连续铺装 · 原路基准</a>　<a class="download" href="./changed-return-gravel-102.html">0.50 m 碎石断带 · 录像与数据</a>　<a class="download" href="./changed-return-crate-102.html">固定箱体 · 录像与数据</a></p>
+<details><summary>较早的碎石 R02 有场景偏差</summary><p>该趟预登记断带长 0.50 m。封存场景实际只更换三个面，断带长 0.30 m，登记一致性检查失败。本组三趟对照使用实际更换五个面的碎石 R03。<a href="https://github.com/YansongW/evertrail/releases/download/artifacts-red-path-native-2026-12-01/front180-red-return-gravel-102-r02.tar.gz">较早 R02 完整原包（需主库权限）</a></p></details>
+</section>
 <section id="pedestrian-edge" class="panel" aria-labelledby="ped-edge-title">
 <span class="label">Isaac Sim · FAST-LIO2 控制位姿 · 2.00 m 无路沿步道</span>
 <h2 id="ped-edge-title">行人停在路边，或完全走上碎石</h2>

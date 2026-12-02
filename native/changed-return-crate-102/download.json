@@ -1,0 +1,10 @@
+{
+  "bytes": 414055412,
+  "sha256": "aae4563c06582565566914e79fa1be52372ac1d4b91019ff3028b48004ebb518",
+  "url": "https://github.com/YansongW/evertrail-visualization/releases/download/native-red-return-changes-102-r03-r02/front180-red-return-crate-102-r02-ros2-public-v1.tar.gz",
+  "original_archive": {
+    "url": "https://github.com/YansongW/evertrail/releases/download/artifacts-red-path-native-2026-12-01/front180-red-return-crate-102-r02.tar.gz",
+    "bytes": 967130563,
+    "sha256": "a8367c4de62eeba4d4d21f63b1e5c9c2bd08ac237aba61201c8933c30d7c1e83"
+  }
+}
