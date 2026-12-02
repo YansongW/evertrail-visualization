@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN" data-files="run.json stereo.mp4 rgb-left.mp4 stereo-first.png stereo-last.png frame-index.csv.gz events.json motion.json telemetry.json startup-audit.json download.json">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>旧图冷启动 · 布局 102 · EverTrail</title>
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./native-run-replay.css"><link rel="stylesheet" href="./edge-pedestrian-replay.css">
+  <style>
+  .cold-film { position:relative;min-height:7rem }
+  #noImage { position:absolute;inset:0;display:grid;place-content:center;background:#131b17;border:1px dashed var(--line);border-radius:5px;padding:.9rem;color:var(--muted);text-align:center }
+  .cold-film.before-camera video {visibility:hidden}
+  #gateCard {align-self:start}.cold-gate pre{font-size:.9rem}
+  .cold-gate dt,.cold-gate dd {font-variant-numeric:tabular-nums}
+  </style>
+</head>
+<body data-run="front180-red-return-known-102-r03" data-media="./native/known-return-102/" data-archive="download">
+<header><div class="brand">EverTrail</div><nav><a href="./runs.html">运行与下载</a><a href="./">交互地图</a></nav></header>
+<main>
+<section class="intro">
+  <p class="source">Isaac Sim · Ranger 整车 · 原生双目与车头前向 180° 雷达</p>
+  <h1>旧图冷启动 · 已定位，未起步</h1>
+  <p class="identity"><code>front180-red-return-known-102-r03</code><span>布局 102 · 已知林区 · 1.80 m 铺装路 · 源码 <code>8ca3bad5</code></span></p>
+  <p class="reason"><strong>确认了旧图，原任务未送达。</strong>1.367 s，系统使用 1.117 s 的双目曝光和雷达核对结果确认旧图位姿。1.600 s，规划器未能确认当前路面。四轮在全部 3,600 个物理步的驱动目标均为零，任务在 10.700 s 以 <code>unconfirmed_road_surface</code> 结束。</p>
+  <dl class="run-metrics"><div><dt>旧图位置误差</dt><dd>2.695 mm</dd></div><div><dt>旧图朝向误差</dt><dd>0.083°</dd></div>
+    <div><dt>599 个评分姿态累计</dt><dd>0.306 mm</dd></div><div><dt>距旧图目标 B</dt><dd>5.763 m</dd></div></dl>
+</section>
+<section id="evidence" aria-labelledby="evidenceTitle"><h2 id="evidenceTitle">回看确认使用的证据</h2>
+  <div class="edge-split"><figure class="sensor"><h3>左右导航相机 · 原生曝光</h3>
+    <p class="waiting" id="videoStatus" role="status">正在读取原生双目…</p>
+    <div class="cold-film" id="film"><video id="stereo" controls playsinline preload="metadata" hidden aria-label="原生导航双目，并排显示两眼同刻曝光"></video>
+      <div id="noImage" hidden>此时还没有原生相机曝光</div></div><figcaption id="videoInfo">左右眼按原始时间戳播放。</figcaption>
+    <p id="rgbRow" hidden><a id="rgbLink">查看左目彩色评估旁路</a></p>
+  </figure>
+  <section class="proposals cold-gate" id="gateCard" aria-labelledby="gateTitle"><h3 id="gateTitle">这个时刻的控制状态</h3>
+    <dl><div><dt>查看时间</dt><dd id="simClock">—</dd></div><div><dt>旧图定位</dt><dd id="alignment">—</dd></div>
+      <div><dt>执行门</dt><dd id="gate">—</dd></div><div><dt>原单</dt><dd id="order">—</dd></div></dl>
+    <output class="digest" id="gateStamp"></output>
+  </section></div>
+  <div class="edge-controls" id="controls" hidden>
+    <div class="edge-select"><label for="phase">实录事件</label><select id="phase"></select><button id="atEvent" type="button">查看事件时刻</button>
+      <button id="atFrame" type="button">查看同期双目</button><button id="atInput" type="button">查看决策输入原帧</button></div>
+    <output id="phaseStamp"></output><output id="viewMode"></output>
+    <div class="edge-shortcuts"><button id="firstGate" type="button">最初门锁</button><button id="confirm" type="button">确认旧图</button>
+      <button id="surface" type="button">路面未确认</button><button id="terminal" type="button">订单终止</button><button id="end" type="button">最后物理步</button></div>
+  </div><p id="loading" role="status">正在读取本趟事件与物理记录…</p>
+  <p>第一条门锁记录早于首张相机曝光。确认旧图时，相机已拍到第 12 帧，实际确认用的是此前采集的第 10 帧。事件时间、同期曝光和决策输入可分别查看。帧号从 0 开始。</p>
+</section>
+<section class="more" id="physics" aria-labelledby="physicsTitle"><h2 id="physicsTitle">车轮目标与真实车体运动</h2>
+  <dl class="edge-wheels"><div><dt>左前驱动目标</dt><dd id="fl">—</dd></div><div><dt>右前驱动目标</dt><dd id="fr">—</dd></div>
+    <div><dt>左后驱动目标</dt><dd id="rl">—</dd></div><div><dt>右后驱动目标</dt><dd id="rr">—</dd></div></dl>
+  <p id="command">等待已应用指令采样</p>
+  <div class="telemetry"><span>独立物理真值 · 逐步车体位置与速度</span><output id="bodySample">等待物理步</output></div>
+  <div class="telemetry"><span>按 599 个独立姿态重新累计 · 最近采样</span><output id="scoreSample">等待车体姿态</output></div>
+  <output id="readout" hidden></output>
+  <p>在 3,600 个物理步中，没有一步向任何驱动轮施加非零转速目标。599 个评分姿态从 0.150 s 起累计 0.305734 mm。全部 3,600 个物理步从 0.050 s 起累计 0.399740 mm。两组数字的采样起点和频率不同。目标 B 在旧图坐标 (5.232, 3.598) m，运行结束时车体距目标 5.763361 m。</p>
+</section>
+<section class="more" id="startup" aria-labelledby="startupTitle"><h2 id="startupTitle">三次启动判断</h2>
+  <div class="table-wrap"><table><thead><tr><th>判定时刻</th><th>所用双目</th><th>雷达核对</th><th>旧图状态</th></tr></thead><tbody id="decisionRows"></tbody></table></div>
+  <p>本趟在同一林区完成旧图确认，平移与朝向误差来自独立真值核查。随后的路面判断未通过，原单未选中任何局部路径。这里的误差与结果属于这一次运行，无法据此估计识别成功率。</p>
+</section>
+<section class="more" aria-labelledby="downloadTitle"><h2 id="downloadTitle">本趟记录与下载</h2>
+  <div class="archives"><div><h3>公开 ROS 2 运行包</h3><p>可匿名下载本趟原始话题与导出记录。</p><p id="publicArchiveStatus">正在读取公开包信息…</p>
+    <a id="publicArchiveLink" class="archive" hidden>下载公开运行包</a><p id="publicArchiveDigest" class="digest" hidden></p></div>
+    <div><h3>完整原始档案</h3><p>需要 EverTrail 主库访问权限。</p><p id="originalArchiveStatus">正在读取原包信息…</p>
+    <a id="originalArchiveLink" hidden>下载完整原包</a><p id="originalArchiveDigest" class="digest" hidden></p></div></div>
+  <p class="comparison-links"><a id="runManifest" hidden href="./native/known-return-102/run.json">来源与传感器清单</a><a id="frameIndex" hidden href="./native/known-return-102/frame-index.csv.gz">曝光时戳与原图哈希</a>
+    <a data-optional-file="startup-audit.json" hidden href="./native/known-return-102/startup-audit.json">独立事后核查 · 定位误差与真实运动</a>
+    <a data-optional-file="events.json" hidden href="./native/known-return-102/events.json">启动判断、门状态与订单</a><a data-optional-file="motion.json" hidden href="./native/known-return-102/motion.json">3,600 步驱动目标与真值</a>
+    <a data-optional-file="telemetry.json" hidden href="./native/known-return-102/telemetry.json">599 个采样姿态及累计里程</a></p><p><a href="./runs.html">返回运行列表</a></p>
+</section>
+</main><script type="module" src="./known-return.js"></script>
+</body></html>

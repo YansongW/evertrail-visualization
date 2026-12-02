@@ -1,0 +1,10 @@
+{
+  "bytes": 404184137,
+  "sha256": "504026ae8dc6d92e75b77dafbe16553e2bfcce4f9efd1230c4437be3be17d743",
+  "url": "https://github.com/YansongW/evertrail-visualization/releases/download/native-known-return-102-r03/front180-red-return-known-102-r03-ros2-public-v1.tar.gz",
+  "original_archive": {
+    "url": "https://github.com/YansongW/evertrail/releases/download/artifacts-red-path-native-2026-12-01/front180-red-return-known-102-r03.tar.gz",
+    "bytes": 960409547,
+    "sha256": "53ff655cf7d217a3c8ef0e92bc901b4cf01f7c03feb6e8fcb1be7b755421e9e8"
+  }
+}
