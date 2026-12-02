@@ -1,5 +1,10 @@
 {
   "url": "https://github.com/YansongW/evertrail-visualization/releases/download/native-stereo-review-200-102-r02/front180-review-on-200-102-r02-ros2-public-v1.tar.gz",
   "bytes": 409309452,
-  "sha256": "3b50e9d2987a2a3d2808fc5334761dc09921454368ebe11b9e0367c22a4697e0"
+  "sha256": "3b50e9d2987a2a3d2808fc5334761dc09921454368ebe11b9e0367c22a4697e0",
+  "original_archive": {
+    "url": "https://github.com/YansongW/evertrail/releases/download/artifacts-red-path-native-2026-12-01/front180-review-on-200-102-r02.tar.gz",
+    "bytes": 955764802,
+    "sha256": "eeacd057153e3336b7258d6d5c511e93999204140bab74a03fc3805ecc0a7c95"
+  }
 }

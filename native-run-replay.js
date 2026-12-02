@@ -120,7 +120,10 @@ async function loadRun() {
   byId('runManifest').hidden = false;
   if (leftCamera || document.body.dataset.archive === 'download') {
     if (hasFile('download.json')) {
-      getJson('download.json').then(entry => showArchive('publicArchive', entry)).catch(() => {});
+      getJson('download.json').then(entry => {
+        showArchive('publicArchive', entry);
+        if (entry.original_archive) showArchive('originalArchive', entry.original_archive);
+      }).catch(() => {});
     }
   } else {
     showArchive('publicArchive', run.public_archive);

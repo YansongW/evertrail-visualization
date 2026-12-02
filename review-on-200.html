@@ -64,7 +64,16 @@
   </section>
   <section class="more" aria-labelledby="downloadTitle">
     <h2 id="downloadTitle">本趟数据与下载</h2>
-    <p id="publicArchiveStatus">正在读取公开包信息…</p><a id="publicArchiveLink" class="archive" hidden>匿名下载本趟 ROS 2 运行包</a><p id="publicArchiveDigest" class="digest" hidden></p>
+    <div class="archives">
+      <div><h3>公开 ROS 2 任务包</h3><p>原始仿真话题、命令、轨迹及精选运行日志，可匿名下载。</p>
+        <p id="publicArchiveStatus">正在读取公开包信息…</p>
+        <a id="publicArchiveLink" class="archive" hidden>下载公开任务包</a><p id="publicArchiveDigest" class="digest" hidden></p>
+      </div>
+      <div><h3>完整项目原包</h3><p>完整开发与实验归档，需要 EverTrail 主库访问权限。</p>
+        <p id="originalArchiveStatus">正在读取主库归档信息…</p>
+        <a id="originalArchiveLink" hidden>下载完整项目原包</a><p id="originalArchiveDigest" class="digest" hidden></p>
+      </div>
+    </div>
     <p class="comparison-links"><a id="runManifest" hidden href="./native/review-on-200/run.json">运行与传感器清单</a>
       <a data-optional-file="controller.json" hidden href="./native/review-on-200/controller.json">控制与开关配置</a>
       <a data-optional-file="checks.json" hidden href="./native/review-on-200/checks.json">原始判据与运行时传感核查</a>
