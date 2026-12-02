@@ -52,7 +52,7 @@ function render() {
   const g=atOrBefore(data.gate_states,t,r=>r.sim_s),control=atOrBefore(data.controller_events,t,r=>r.sim_s);
   byId('gate').textContent=g?.state==='map_unconfirmed'?'旧图尚未确认':g?.state??'尚无门状态记录';
   byId('gateStamp').textContent=g?'最近门状态 '+seconds(g.sim_s)+' · '+g.state:'';
-  byId('order').textContent=control?.event==='failed'?'已失败 · '+control.reason:'尚未启动';
+  byId('order').textContent=control?.event==='failed'?'未启动 · 规划器已报 '+control.reason:'尚未启动';
   const row=atOrBefore(motion.rows,t,r=>r[0]);
   if(row) {
     for(const w of wheelIds)byId(w).textContent=row[columns['wheel_'+w+'_deg_s']].toFixed(2)+' °/s';
