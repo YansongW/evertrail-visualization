@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN" data-files="run.json stereo.mp4 rgb-left.mp4 stereo-first.png stereo-last.png frame-index.csv.gz events.json motion.json telemetry.json startup-audit.json download.json">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>错图冷启动 · 布局 613 · EverTrail</title>
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./native-run-replay.css"><link rel="stylesheet" href="./edge-pedestrian-replay.css">
+  <style>
+  .cold-film { position:relative;min-height:7rem }
+  #noImage { position:absolute;inset:0;display:grid;place-content:center;background:#131b17;border:1px dashed var(--line);border-radius:5px;padding:.9rem;color:var(--muted);text-align:center }
+  .cold-film.before-camera video {visibility:hidden}
+  #gateCard {align-self:start}.cold-gate pre{font-size:.9rem}
+  .cold-gate dt,.cold-gate dd {font-variant-numeric:tabular-nums}
+  </style>
+</head>
+<body data-buffer-recording="full" data-run="front180-red-return-lookalike-613-r03" data-media="./native/lookalike-return-613/" data-archive="download">
+<header><div class="brand">EverTrail</div><nav><a href="./runs.html">运行与下载</a><a href="./">交互地图</a></nav></header>
+<main>
+<section class="intro">
+  <p class="source">Isaac Sim · Ranger 整车 · 原生双目与车头前向 180° 雷达</p>
+  <h1>相似林区 · 旧图核验被拒绝</h1>
+  <p class="identity"><code>front180-red-return-lookalike-613-r03</code><span>布局 613 · 外观相近的另一林区 · 源码 <code>8ca3bad5</code></span></p>
+  <p class="reason"><strong>双目提出了 118 个通过视觉几何检查的候选位姿，前向雷达逐一否决。</strong>现场射线与保存地图的吻合率为 15.93% 至 20.45%。旧图始终未激活，原任务在 13.083 s 记录 <code>startup_map_unconfirmed</code>。原生传感器继续记录至本趟结束。</p>
+  <dl class="run-metrics"><div><dt>实际双目曝光</dt><dd>599 对</dd></div><div><dt>有据可查的局部位姿</dt><dd>599 个</dd></div>
+    <div><dt>雷达拒绝 / 视觉候选</dt><dd>118 / 118</dd></div><div><dt>非零驱动目标</dt><dd>0 / 3,600 步</dd></div></dl>
+</section>
+<section id="evidence" aria-labelledby="evidenceTitle"><h2 id="evidenceTitle">逐次核对双目候选与雷达判定</h2>
+  <div class="edge-split"><figure class="sensor"><h3>左右导航相机 · 原生曝光</h3>
+    <p class="waiting" id="videoStatus" role="status">正在读取原生双目…</p>
+    <div class="cold-film" id="film"><video id="stereo" controls playsinline preload="metadata" hidden aria-label="原生导航双目，并排显示两眼同刻曝光"></video>
+      <div id="noImage" hidden>此时还没有原生相机曝光</div></div><figcaption id="videoInfo">左右眼按原始时间戳播放。</figcaption>
+    <p id="rgbRow" hidden><a id="rgbLink">查看左目彩色评估旁路</a></p>
+  </figure>
+  <section class="proposals cold-gate" id="gateCard" aria-labelledby="gateTitle"><h3 id="gateTitle">当前实录时刻</h3>
+    <dl><div><dt>查看时间</dt><dd id="simClock">—</dd></div><div><dt>旧图状态</dt><dd id="alignment">—</dd></div>
+      <div><dt>执行门</dt><dd id="gate">—</dd></div><div><dt>原单</dt><dd id="order">—</dd></div></dl>
+    <output class="digest" id="gateStamp"></output>
+  </section></div>
+  <div class="edge-controls" id="controls" hidden>
+    <div class="edge-select"><label for="phase">事件或判定</label><select id="phase"></select><button id="atEvent" type="button">查看事件时刻</button>
+      <button id="atFrame" type="button">查看同期双目</button><button id="atInput" type="button">查看决策输入原帧</button></div>
+    <output id="phaseStamp"></output><output id="viewMode"></output>
+    <div class="edge-shortcuts"><button id="firstGate" type="button">门锁初态</button><button id="firstReject" type="button">首次雷达拒绝</button>
+      <button id="lastReject" type="button">最后一次拒绝</button><button id="terminal" type="button">规划器失败</button><button id="end" type="button">最后物理步</button></div>
+  </div><p id="loading" role="status">正在读取原生录像与启动判断…</p>
+  <div class="edge-state" id="check"><div><h3>所选判断使用的证据</h3><output id="vision">—</output><output id="ray">—</output></div>
+    <div><h3>原始雷达扫描</h3><output id="scan">—</output><output id="scanStamp">—</output></div></div>
+  <p>可切换判定发布时的同期画面和实际参与计算的较早曝光。帧号从 0 开始。第一条门锁记录早于相机首帧。</p>
+</section>
+<section class="more" id="physics" aria-labelledby="physicsTitle"><h2 id="physicsTitle">车轮目标与真实车体运动</h2>
+  <dl class="edge-wheels"><div><dt>左前驱动目标</dt><dd id="fl">—</dd></div><div><dt>右前驱动目标</dt><dd id="fr">—</dd></div>
+    <div><dt>左后驱动目标</dt><dd id="rl">—</dd></div><div><dt>右后驱动目标</dt><dd id="rr">—</dd></div></dl>
+  <p id="command">等待已应用指令采样</p>
+  <div class="telemetry"><span>独立物理真值 · 逐步车体位置与速度</span><output id="bodySample">等待物理步</output></div>
+  <div class="telemetry"><span>按 599 个独立姿态重新累计 · 最近采样</span><output id="scoreSample">等待车体姿态</output></div>
+  <output id="readout" hidden></output>
+  <p>全部 3,600 个物理步的四轮驱动设定均为零。599 个评分姿态累计 0.305734 mm。保存的目标 B 没有被激活，车体没有向其行驶。</p>
+</section>
+<section class="more" id="startup" aria-labelledby="startupTitle"><h2 id="startupTitle">与已知地点的冷启动对照</h2>
+  <p>两趟加载相同保存地图和目标。布局 102 在 1.367 s 激活旧图，定位误差 2.695 mm、0.083°；随后因为路面未确认，配送失败。布局 613 的第一次判断缺少完整雷达扫描，其后 118 个视觉候选都有扫描可供核对，全部被拒绝，旧图保持锁定。每种条件各一趟，无法估计识别率。</p>
+  <p><a href="./known-return-102.html">对照回放 · 已知林区的旧图定位与路面停车</a></p>
+  <h3>原始连接与发布核查</h3><p>启动链的 9 项连接检查全部通过，其中 activation 项核对激活话题连接。实录中没有旧图激活事件。原判未同时观察到雷达的三个指定消费者，也未通过地图发布项。独立评分保留了这些结果。</p>
+</section>
+<section class="more" aria-labelledby="downloadTitle"><h2 id="downloadTitle">本趟记录与下载</h2>
+  <div class="archives"><div><h3>公开 ROS 2 运行包</h3><p>可匿名下载本趟原始话题与导出记录。</p><p id="publicArchiveStatus">正在读取公开包信息…</p>
+    <a id="publicArchiveLink" class="archive" hidden>下载公开运行包</a><p id="publicArchiveDigest" class="digest" hidden></p></div>
+    <div><h3>完整原始档案</h3><p>需要 EverTrail 主库访问权限。</p><p id="originalArchiveStatus">正在读取原包信息…</p>
+    <a id="originalArchiveLink" hidden>下载完整原包</a><p id="originalArchiveDigest" class="digest" hidden></p></div></div>
+  <p class="comparison-links"><a id="runManifest" hidden href="./native/lookalike-return-613/run.json">来源与传感器清单</a><a id="frameIndex" hidden href="./native/lookalike-return-613/frame-index.csv.gz">曝光时戳与原图哈希</a>
+    <a data-optional-file="startup-audit.json" hidden href="./native/lookalike-return-613/startup-audit.json">独立事后核查 · 118 次射线拒绝与车体运动</a>
+    <a data-optional-file="events.json" hidden href="./native/lookalike-return-613/events.json">启动判断、门状态与订单</a><a data-optional-file="motion.json" hidden href="./native/lookalike-return-613/motion.json">3,600 步驱动目标与真值</a>
+    <a data-optional-file="telemetry.json" hidden href="./native/lookalike-return-613/telemetry.json">599 个采样姿态及累计里程</a></p><p><a href="./runs.html">返回运行列表</a></p>
+</section>
+</main><script type="module" src="./lookalike-return.js"></script>
+</body></html>

@@ -1,0 +1,87 @@
+{
+  "run": "front180-red-return-lookalike-613-r03",
+  "source_manifest_sha256": "a5d2b28c8b2950a7a183e3ae2ae9c0c86e54ed4212d3b69e8e0ae42287f7a733",
+  "independent_score_sha256": "a04f6ead6ec148f8a72176b42d95eecb3690c386a397e77a45961486c1c4ff57",
+  "source_revision": "8ca3bad53dae09b13c256973d2e4b655d0dcce36",
+  "same_forest": false,
+  "map_binding_sha256": "9bf81db364f94b155f4393ecfd9812246631335d24dcfc3e9518fc5e4e104847",
+  "target_frame_count": 3600,
+  "max_abs_wheel_target_deg_s": {
+    "fl": 0.0,
+    "fr": 0.0,
+    "rl": 0.0,
+    "rr": 0.0
+  },
+  "pose_samples": 599,
+  "sampled_body_travel_m": 0.00030573389328704756,
+  "activation": null,
+  "goal_error_m": null,
+  "optical_pairs": 599,
+  "local_poses": 599,
+  "startup_decisions": 119,
+  "visual_evidence": {
+    "no_paired_scan": 1,
+    "stereo_geometry_verified": 118
+  },
+  "front_lidar_test": {
+    "ray_rejected": 118
+  },
+  "ray_match_fraction_range": [
+    0.1592741935483871,
+    0.20449897750511248
+  ],
+  "last_order_state": "failed",
+  "terminal_s": 13.083334015,
+  "stop_reason": "startup_map_unconfirmed",
+  "runtime_graph_checks": {
+    "startup_inputs": true,
+    "local_inputs": true,
+    "gate_inputs": true,
+    "activation": true,
+    "control": true,
+    "isolated": true,
+    "dynamic_tf": true,
+    "static_tf": true,
+    "gated_commands": true
+  },
+  "original_front_input_checks": {
+    "one_forward_ranger": true,
+    "planner_inputs": false,
+    "live_graph": false,
+    "no_extra_sensor_cloud": true,
+    "main_scan_frame": true,
+    "positive_evidence": true,
+    "forward_returns_only": true,
+    "matched_stereo_height": false,
+    "stereo_pixel_graph": false,
+    "sampled_native_pairs": true,
+    "actual_pixel_consumption": false,
+    "calibrated_rig": true
+  },
+  "fov_checks": {
+    "recorded_sensor_mount": true,
+    "configured_lio_input": true,
+    "configured_marking_and_clearing": true,
+    "paired_samples": true,
+    "body_frame_fov": true,
+    "maps_published": false
+  },
+  "original_mission_checks": {
+    "first_visit_goal": false,
+    "sensor_only": true,
+    "monitoring": true,
+    "contact_free": true,
+    "physical_trace": true,
+    "full_envelope_clear": true,
+    "stopped": true,
+    "destination_only": true,
+    "reached": false,
+    "all_bends": false,
+    "no_oracle_mode": false,
+    "map_expanded": false,
+    "continuous_sensing": false
+  },
+  "contacts": 0,
+  "sampled_boundary_violations": 0,
+  "basis": "Activation, the ray-match results and inherited checks are from the sealed independent evaluation. Wheel targets and the 599-pose cumulative motion were recomputed from the recorded physics steps and dynamics.csv."
+}
