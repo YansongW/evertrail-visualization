@@ -1,0 +1,63 @@
+{
+  "run": "front180-ped-clear-200-102-r01",
+  "manifest_sha256": "745ef6ad690c2084255d63ca9d1a19a70cc83ba9f4e78d349a3abe38b4e316b6",
+  "score_sha256": "ad28efc67e08d32153ec58b16fb7cccc54cbe3e8ada809705c5fa51b3cc7ee87",
+  "order_audit_sha256_uncompressed": "7c8dff0cfafe24f547552179984aa6dbc7ca5a2e3522062260b45dcfcf46dc11",
+  "basis": "Post-run physics measurements and independent score. Lateral bounds refer to the straight crossing site.",
+  "road_y_bounds_m": [
+    -1.0,
+    1.0
+  ],
+  "body_corridor_y_bounds_m": [
+    -0.438,
+    0.438
+  ],
+  "actor_local_y_bounds_m": [
+    -0.259,
+    0.237
+  ],
+  "actor_final_y_bounds_m": [
+    -1.8590000238418578,
+    -1.3630000238418578
+  ],
+  "min_actual_9_link_gap_m": 0.4686073905655553,
+  "gap_sample_s": 5.650000294670463,
+  "physical_ticks": 3600,
+  "footprint_samples": 599,
+  "road_entry_s": 4.4333335645496845,
+  "corridor_entry_s": 5.1333336010575294,
+  "corridor_exit_s": 9.3500004876405,
+  "all_still_s": 5.1333336010575294,
+  "stopping_distance_m": 0,
+  "whole_person_clear_s": 10.050000524148345,
+  "end_sim_s": 60.03333646431565,
+  "final_interval_start_s": 10.050000524148345,
+  "final_interval_duration_s": 49.98333594016731,
+  "final_interval_max_displacement_m": 0.0,
+  "final_interval_peak_wheel_rad_s": 0.0,
+  "original_order_starts_s": [
+    1.600000083
+  ],
+  "last_wait_observation_consumed_s": 59.933336459,
+  "online_clearance_times_s": [],
+  "terminal_event": null,
+  "original_checks": {
+    "first_visit_goal": true,
+    "sensor_only": true,
+    "monitoring": true,
+    "contact_free": false,
+    "physical_trace": true,
+    "full_envelope_clear": true,
+    "stopped": true,
+    "destination_only": true,
+    "reached": false,
+    "all_bends": false,
+    "no_oracle_mode": true,
+    "map_expanded": true,
+    "continuous_sensing": true
+  },
+  "physical_travel_m": 0.3124162002524003,
+  "destination_error_m": 6.097781077171454,
+  "boundary_violations": 0,
+  "collision_episodes": 0
+}

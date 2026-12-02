@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" data-files="run.json stereo.mp4 rgb-left.mp4 stereo-first.png stereo-last.png frame-index.csv.gz telemetry.json motion.json events.json physics.json order.png download.json">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>行人停在路缘 · 持续占路 · 行人横穿实录 · EverTrail</title>
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./native-run-replay.css"><link rel="stylesheet" href="./edge-pedestrian-replay.css">
+</head>
+<body data-run="front180-ped-edge-hold-200-102-r01" data-media="./native/pedestrian-edge-hold-200/" data-archive="download">
+<header><div class="brand">EverTrail</div><nav><a href="./runs.html">运行与下载</a><a href="./">交互地图</a></nav></header>
+<main>
+<section class="intro">
+  <p class="source">Isaac Sim · Ranger 整车 · 前置双目 · 单台前向 180° 雷达 · FAST-LIO2 控制位姿</p>
+  <h1>行人停在路缘 · 持续占路</h1><p class="identity"><code>front180-ped-edge-hold-200-102-r01</code><span>2.00 m 铺装路 · 布局 102 · 单次配送指令</span></p>
+  <p class="reason"><strong>车辆停稳，行人留在铺装边缘，原单持续等待。</strong> 5.133 s 行人进入车体走廊，车辆再行 0.089 m，在 5.717 s 达到车身与四轮静止判据。9.350 s 人体离开车体走廊后仍部分占据铺装，直到 60.033 s 实录结束，车辆未送达。</p>
+  <p><a href="./pedestrian-clear-200.html">查看配对试验 · 行人完全离开</a></p>
+  <dl class="run-metrics"><div><dt>实际行驶</dt><dd>0.540 m</dd></div><div><dt>距原目标</dt><dd>5.913 m</dd></div>
+    <div><dt>人车最小采样间隙</dt><dd>0.247 m</dd></div><div><dt>人车接触 / 物理步</dt><dd>0 / 3,600</dd></div></dl>
+</section>
+<section id="crossing" aria-labelledby="crossingTitle"><h2 id="crossingTitle">双目与实际横穿位置</h2>
+  <div class="edge-split">
+    <figure class="sensor"><h3>导航相机 · 左右灰度曝光</h3>
+      <p id="videoStatus" class="waiting" role="status">正在读取本趟双目录像…</p><video id="stereo" controls playsinline preload="metadata" hidden aria-label="并排显示前置左、右相机的原生灰度图像"></video>
+      <figcaption id="videoInfo">按 ROS 曝光时戳播放。下俯相机可见范围有限。</figcaption>
+      <div class="telemetry"><span>对应录像时间的车辆轨迹采样</span><output id="readout">等待曝光时钟</output></div>
+      <p id="rgbRow" hidden><a id="rgbLink">查看评估用左目彩色旁路</a></p>
+    </figure>
+    <figure class="sensor"><h3>横穿处俯视 · 事后物理真值</h3>
+      <canvas id="actorMap" width="580" height="310" role="img" aria-label="真实车身位姿及行人位置在横穿处路面上的投影"></canvas>
+      <figcaption>上方为道路前进方向。绿框为按车体姿态绘制的导航包络，橙点与横线为行人原点及人体碰撞几何的横向范围。虚线为车体走廊，两条实线为铺装边界。</figcaption>
+    </figure>
+  </div>
+  <div class="edge-controls" id="timeline" hidden>
+    <div class="edge-select"><label for="phase">查看事件</label><select id="phase"></select><button type="button" id="eventTime">定位事件</button><button type="button" id="sourceFrame">查看对应原帧</button></div>
+    <output id="phaseStamp"></output>
+    <div class="edge-shortcuts"><button type="button" id="occupancy">人已离开车体走廊</button><button type="button" id="lastExposure">最后双目曝光</button><button type="button" id="lastPhysics">末个物理步</button></div>
+    <div class="edge-scrub"><label for="physicsTime">物理时间</label><input id="physicsTime" type="range" step="any" min="0" max="60" value="0"><output id="clock"></output></div>
+    <output id="clockNote"></output>
+  </div>
+  <p id="loading" role="status">正在读取物理轨迹和控制器记录…</p>
+</section>
+<section aria-labelledby="stateTitle" id="live"><h2 id="stateTitle">该时刻的原任务与物理采样</h2>
+  <div class="edge-state">
+    <div><h3>原单状态 · 控制端记录</h3><output id="orderState"></output><output id="orderSample"></output><output id="observation"></output><button type="button" id="lastWaitFrame" disabled>查看这次等待观测所用的原始双目</button></div>
+    <div><h3>行人与车辆 · 事后真值</h3><output id="coverage"></output><output id="locations"></output><output id="bodyMotion"></output></div>
+  </div>
+  <dl class="edge-wheels" aria-label="四个原生车轮的实际角速度"><div><dt>左前轮</dt><dd id="fl">—</dd></div><div><dt>右前轮</dt><dd id="fr">—</dd></div><div><dt>左后轮</dt><dd id="rl">—</dd></div><div><dt>右后轮</dt><dd id="rr">—</dd></div></dl>
+  <p>轮速单位为 rad/s，正负号保留关节原始方向。车身与行人位置只用于事后核查。录像末次曝光后，时间轴仍保留剩余物理步，画面停在最后一对真实曝光。</p>
+</section>
+<section class="more" aria-labelledby="resultTitle"><h2 id="resultTitle">独立判卷与原单结局</h2>
+  <p>行人停在路缘时仍占据铺装。停车后，单次配送指令持续等待观测确认，录包内没有接受清场或重新发车的记录。</p>
+  <p>最近采样间隙 0.247 m 出现在 5.750 s，由九个车辆碰撞部件与人体碰撞几何求得。整趟 599 个采样姿态均未越出铺装，13 项原任务判据通过 10 项。原综合接触判据、通过全部弯段和到达目标均保留原判失败。</p>
+  <figure data-optional-file="order.png" hidden class="paired-figure"><a href="./native/pedestrian-edge-hold-200/order.png"><img data-filename="order.png" alt="本次封存运行的原单、行人运动和车辆记录的独立复核图"></a><figcaption>本趟原始判卷图 · <a href="./native/pedestrian-edge-hold-200/order.png">打开原尺寸图</a></figcaption></figure>
+</section>
+<section class="more" aria-labelledby="downloadTitle"><h2 id="downloadTitle">本趟运行数据</h2>
+  <div class="archives"><div><h3>公开 ROS 2 数据包</h3><p>可匿名下载本趟传感、控制与轨迹记录。</p><p id="publicArchiveStatus">正在读取公开包信息…</p><a class="archive" id="publicArchiveLink" hidden>下载公开运行包</a><p class="digest" id="publicArchiveDigest" hidden></p></div>
+  <div><h3>完整原始档案</h3><p>需要 EverTrail 主库访问权限。</p><p id="originalArchiveStatus">正在读取原包信息…</p><a id="originalArchiveLink" hidden>下载完整原包</a><p class="digest" id="originalArchiveDigest" hidden></p></div></div>
+  <p class="comparison-links"><a id="runManifest" hidden href="./native/pedestrian-edge-hold-200/run.json">运行清单</a><a id="frameIndex" hidden href="./native/pedestrian-edge-hold-200/frame-index.csv.gz">双目帧索引与原图哈希</a>
+    <a data-optional-file="events.json" hidden href="./native/pedestrian-edge-hold-200/events.json">控制日志与事件时序</a><a data-optional-file="motion.json" hidden href="./native/pedestrian-edge-hold-200/motion.json">3,600 步物理记录</a>
+    <a data-optional-file="physics.json" hidden href="./native/pedestrian-edge-hold-200/physics.json">路界与几何判据</a></p>
+  <p><a href="./pedestrian-clear-200.html">同场 · 行人完全离开</a> · <a href="./runs.html">返回运行列表</a></p>
+</section>
+</main><script type="module" src="./edge-pedestrian-replay.js"></script></body></html>

@@ -1,0 +1,10 @@
+{
+  "bytes": 402499728,
+  "sha256": "95aa1099dbd41b710437d3eb4f107c9955836ef5cc2d270f694f2bf7325330fd",
+  "url": "https://github.com/YansongW/evertrail-visualization/releases/download/native-pedestrian-edge-200-102-r01/front180-ped-edge-hold-200-102-r01-ros2-public-v1.tar.gz",
+  "original_archive": {
+    "url": "https://github.com/YansongW/evertrail/releases/download/artifacts-red-path-native-2026-12-01/front180-ped-edge-hold-200-102-r01.tar.gz",
+    "bytes": 936053099,
+    "sha256": "033e5c05d16abeb0a6ac9ab4b73f4e5f40d808c3f596774019af06e7bbc8590c"
+  }
+}

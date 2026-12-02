@@ -1,0 +1,20 @@
+.edge-split {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.1rem}
+.edge-split h3,.edge-state h3 {margin:.25rem 0 .5rem;font-size:1rem}
+#actorMap {display:block;width:100%;border-radius:.4rem;background:#18231e}
+.edge-controls,.edge-state>div,.edge-wheels {padding:.8rem 1rem;border:1px solid var(--line);border-radius:6px;background:var(--panel);margin:.7rem 0}
+.edge-select,.edge-shortcuts,.edge-scrub {display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .7rem}
+.edge-select select {flex:1;min-width:12rem;padding:.38rem}
+.edge-select button,.edge-shortcuts button {padding:.4rem .65rem}
+.edge-controls output,.edge-state output {display:block;font-variant-numeric:tabular-nums}
+#phaseStamp,#clockNote,#orderSample,#observation,.edge-scrub label {color:var(--muted);font-size:.9rem}
+#phaseStamp {margin:.35rem 0 .8rem}
+.edge-scrub {margin:.8rem 0 .2rem}
+.edge-scrub input {flex:1;accent-color:var(--mint)}
+.edge-state {display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.edge-state >div {margin:0}
+.edge-wheels {display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.edge-wheels>div {display:block;border:0}
+.edge-wheels dd {text-align:left;font-variant-numeric:tabular-nums;margin:0}
+#orderState,#coverage {color:var(--mint)}
+@media(max-width:740px){.edge-split,.edge-state{grid-template-columns:1fr}.edge-wheels{grid-template-columns:repeat(2,1fr)}.edge-select select{min-width:60%;max-width:100%}.edge-shortcuts{gap:.35rem}.edge-scrub input{min-width:7rem}}
+#lastWaitFrame {margin-top:.5rem;padding:.35rem .6rem;text-align:start}

@@ -1,0 +1,63 @@
+{
+  "run": "front180-ped-edge-hold-200-102-r01",
+  "manifest_sha256": "a22667efa3bcc824b64af81a05eb921079f7d3efb4eac6ba81853b59eff41c0b",
+  "score_sha256": "1a35deac78f5cbf429981cbbd40befc4df300c167d0d5481e297f7a4358fed2b",
+  "order_audit_sha256_uncompressed": "215b2be9a0a07b1109e26c25db1c41d4e03d266a5d7dfcc9a0da7685ab6af7ee",
+  "basis": "Post-run physics measurements and independent score. Lateral bounds refer to the straight crossing site.",
+  "road_y_bounds_m": [
+    -1.0,
+    1.0
+  ],
+  "body_corridor_y_bounds_m": [
+    -0.438,
+    0.438
+  ],
+  "actor_local_y_bounds_m": [
+    -0.259,
+    0.237
+  ],
+  "actor_final_y_bounds_m": [
+    -1.1090000238418578,
+    -0.6130000238418579
+  ],
+  "min_actual_9_link_gap_m": 0.24707769677814895,
+  "gap_sample_s": 5.750000299885869,
+  "physical_ticks": 3600,
+  "footprint_samples": 599,
+  "road_entry_s": 4.4333335645496845,
+  "corridor_entry_s": 5.1333336010575294,
+  "corridor_exit_s": 9.3500004876405,
+  "all_still_s": 5.716666964814067,
+  "stopping_distance_m": 0.08932668367847374,
+  "whole_person_clear_s": null,
+  "end_sim_s": 60.03333646431565,
+  "final_interval_start_s": 9.3500004876405,
+  "final_interval_duration_s": 50.68333597667515,
+  "final_interval_max_displacement_m": 0.0,
+  "final_interval_peak_wheel_rad_s": 0.0,
+  "original_order_starts_s": [
+    1.7000000880000001
+  ],
+  "last_wait_observation_consumed_s": 60.033336464,
+  "online_clearance_times_s": [],
+  "terminal_event": null,
+  "original_checks": {
+    "first_visit_goal": true,
+    "sensor_only": true,
+    "monitoring": true,
+    "contact_free": false,
+    "physical_trace": true,
+    "full_envelope_clear": true,
+    "stopped": true,
+    "destination_only": true,
+    "reached": false,
+    "all_bends": false,
+    "no_oracle_mode": true,
+    "map_expanded": true,
+    "continuous_sensing": true
+  },
+  "physical_travel_m": 0.5396961057742444,
+  "destination_error_m": 5.912697002763039,
+  "boundary_violations": 0,
+  "collision_episodes": 0
+}

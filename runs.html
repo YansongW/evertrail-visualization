@@ -9,6 +9,12 @@ main{max-width:1060px}main>section{margin:18px 0;padding:clamp(16px,3vw,30px)}h1
 <main>
 <h1>正式策略运行与下载</h1>
 <p>这里的编号对应实际启动过的整车仿真。每个包列出这趟实际录下的话题和控制器。交互地图中的“启动浏览器演示”使用独立的简化控制器，逐趟数据保存在地图页的“本机运行包”。</p>
+<section id="pedestrian-edge" class="panel" aria-labelledby="ped-edge-title">
+<span class="label">Isaac Sim · FAST-LIO2 控制位姿 · 2.00 m 无路沿步道</span>
+<h2 id="ped-edge-title">行人停在路边，或完全走上碎石</h2>
+<p>两趟都有一个原订单。边缘组的行人始终有部分身体压着路面，车体和四轮在行人进入车身通道后 0.583 秒停稳。清场组的行人在 10.050 秒完全走上碎石，<strong>此后 49.983 秒内，车身平面位移和四轮转速均为零</strong>。两趟录制结束时原订单仍在等待，均未送达。</p>
+<p><a class="download" href="./pedestrian-edge-hold-200.html">仍占铺装 · 原生双目与停车</a>　<a class="download" href="./pedestrian-clear-200.html">完全清场 · 观看余下 50 秒</a></p>
+</section>
 <section id="obstacle-review" class="panel" aria-labelledby="review-title">
 <span class="label">Isaac Sim · 双目控制位姿 · 布局 102</span>
 <h2 id="review-title">2.00 m 弯道 · 障碍格重查开关对照</h2>
