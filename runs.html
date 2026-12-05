@@ -1,14 +1,15 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EverTrail · 正式策略运行与下载</title>
+<title>EverTrail · 运行记录与下载</title>
 <link rel="stylesheet" href="./style.css">
 <style>
 main{max-width:1060px}main>section{margin:18px 0;padding:clamp(16px,3vw,30px)}h1{margin:16px 0}p{margin:10px 0;color:#d5dfd5}a{color:var(--lime)}.charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.charts figure{margin:0}.charts img{width:100%;border-radius:5px}.charts figcaption,.digest{color:var(--muted);font-size:12px}.digest,code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:7px 4px;border-bottom:1px solid var(--line)}.download{display:inline-block;background:var(--lime);color:#18211c;border-radius:5px;padding:8px 13px;text-decoration:none;font-weight:650}.download:hover{color:#18211c}.reason{color:#f1c594}.label{color:var(--mint)}@media(max-width:600px){.charts{grid-template-columns:1fr}table{font-size:12px}}
 </style>
 <header><div class="brand">EverTrail</div><nav><a href="./">返回交互地图</a></nav></header>
 <main>
-<h1>正式策略运行与下载</h1>
-<p>这里的编号对应实际启动过的整车仿真。每个包列出这趟实际录下的话题和控制器。交互地图中的“启动浏览器演示”使用独立的简化控制器，逐趟数据保存在地图页的“本机运行包”。</p>
+<h1>运行记录与下载</h1>
+<p>这里的编号对应实际启动过的整车仿真。导航试验列出实际录下的话题和控制器。底盘接入试验提供车体与四轮时序。交互地图中的“启动浏览器演示”使用独立的简化控制器，逐趟数据保存在地图页的“本机运行包”。</p>
+<p><a href="#chassis">底盘接入 · 营地固定车外录像</a></p>
 <section id="changed-return" class="panel" aria-labelledby="changed-return-title">
 <span class="label">Isaac Sim · 车头单台前向 180° 雷达 · 布局 102</span>
 <h2 id="changed-return-title">同一位置重新开机，路面变了会怎样？</h2>
@@ -80,6 +81,15 @@ main{max-width:1060px}main>section{margin:18px 0;padding:clamp(16px,3vw,30px)}h1
 </tbody></table>
 <p><a class="download" id="downloadNative">读取原生运行包</a>　<a href="./native/run.json">运行清单</a>　<a href="./native/config.json">配置</a>　<a href="./native/events.jsonl">事件日志</a>　<a href="https://github.com/YansongW/evertrail/releases/download/artifacts-stereo-drive-2026-11-29/front180-visual-clear-180-102-r01.tar.gz">项目完整原包（需仓库权限）</a></p>
 <p id="digest" class="digest">加载公开包校验值…</p>
+</section>
+<section id="chassis" class="panel" aria-labelledby="chassis-title">
+<span class="label">底盘接入 · Isaac Sim · 开环直行</span>
+<h2 id="chassis-title">Datdonjae 营地 1 区 · 空载 Ranger 起步与停车</h2>
+<p>车辆先静置 2 秒，再按 0.20 m/s 的预设指令直行 3 秒，最后发出停车指令并记录 5 秒。车体起点至终点的平面净位移为 <strong>0.590 m</strong>。固定车外相机拍摄了 10 秒，共 100 帧，无叠字。</p>
+<p>在 60 Hz 的 600 次采样中，按车身和轮组九个部件计算的整车轮廓均处于仿真铺装范围内。最后一秒的 60 个车姿相同，四轮实测角速度均为零。</p>
+<p>本趟场景没有行人，未运行 ROS 定位或自主导航。Vulkan 使用 GPU 0 渲染，PhysX CUDA 上下文初始化失败。</p>
+<p>以下封存材料均需 EverTrail 主库读取权限。</p>
+<p><a class="download" href="https://github.com/YansongW/evertrail/releases/download/datdonjae-zone1-exterior-r01/simulation.mp4">车外录像 MP4</a>　<a href="https://github.com/YansongW/evertrail/releases/download/datdonjae-zone1-exterior-r01/datdonjae-zone1-native-exterior-r01.tar.gz">完整运行包 · 100 张原帧、四轮与车体时序</a>　<a href="https://github.com/YansongW/evertrail/blob/16bb5abc0934250e74198c0e9c0c880002908862/assets/datdonjae-zone-1/native-exterior-r01/README.md">测量报告与 SHA-256</a></p>
 </section>
 <section class="panel" aria-labelledby="browser-batch-title">
 <span class="label">浏览器模型批跑 · 独立于 ROS 整车试验</span>
